@@ -1,0 +1,112 @@
+/* `.page-heading .full-width-slider` from the theme (app.css / app-fix.css). */
+.heading {
+  position: relative;
+  max-width: 1472px;
+  margin: 0 auto;
+}
+
+.stage {
+  display: grid;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  height: 600px;
+  background-size: 150% auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition-property: opacity;
+  transition-timing-function: ease;
+  cursor: pointer;
+}
+
+.active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.mobile {
+  display: none;
+  width: 100%;
+}
+
+.dots {
+  position: absolute;
+  z-index: 2;
+  bottom: 3%;
+  right: 10%;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  margin: 3px;
+}
+
+.dots button {
+  display: block;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid #b5b3b3;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.23;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  cursor: pointer;
+}
+
+.dots .dotActive button {
+  opacity: 1;
+}
+
+@media (max-width: 1199px) {
+  .slide {
+    height: 450px;
+  }
+}
+
+@media (max-width: 960px) {
+  .slide {
+    height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide {
+    height: 300px;
+  }
+}
+
+@media (max-width: 767px) {
+  .slide {
+    background-size: contain;
+  }
+}
+
+@media (max-width: 639px) {
+  .slide {
+    height: auto;
+    padding: 9px 0 10px;
+    background: none !important;
+  }
+
+  .mobile {
+    display: block;
+  }
+}

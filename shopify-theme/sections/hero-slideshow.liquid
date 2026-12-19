@@ -1,0 +1,142 @@
+{%- comment -%}
+  `.page-heading .full-width-slider`: full-width fade slideshow, autoplay, dots bottom-right, no arrows.
+  Desktop artwork is a background (≥ 640px); the portrait mobile artwork is an <img> below 640px.
+{%- endcomment -%}
+{%- assign slide_count = section.blocks.size -%}
+<section
+  class="hero-slideshow"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.label | escape }}"
+  data-hero-slideshow
+  data-autoplay="{{ section.settings.autoplay_speed | times: 1000 }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="hero-slideshow__stage" data-hero-stage>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign desktop = block.settings.image
+        assign mobile = block.settings.mobile_image | default: block.settings.image
+        assign href = block.settings.link | default: '#'
+        assign loading = 'lazy'
+        if forloop.first
+          assign loading = 'eager'
+        endif
+      -%}
+      <a
+        href="{{ href }}"
+        class="hero-slideshow__slide{% if forloop.first %} is-active{% endif %}{% if desktop == blank %} hero-slideshow__slide--placeholder{% endif %}"
+        {% if desktop != blank %}
+          style="background-image: url('{{ desktop | image_url: width: 2400 }}');"
+        {% endif %}
+        {% unless forloop.first %}
+          aria-hidden="true" tabindex="-1"
+        {% endunless %}
+        aria-label="{{ block.settings.alt | escape }}"
+        data-hero-slide
+        {{ block.shopify_attributes }}
+      >
+        {%- if mobile != blank -%}
+          {{
+            mobile
+            | image_url: width: 1200
+            | image_tag:
+              class: 'hero-slideshow__mobile',
+              loading: loading,
+              widths: '640,960,1200',
+              sizes: '100vw',
+              alt: '',
+              draggable: 'false'
+          }}
+        {%- endif -%}
+        {%- if desktop == blank -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'hero-slideshow__placeholder' }}
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if slide_count > 1 -%}
+    <ul class="hero-slideshow__dots" role="tablist">
+      {%- for block in section.blocks -%}
+        <li{% if forloop.first %} class="is-active"{% endif %} role="presentation">
+          <button
+            type="button"
+            role="tab"
+            aria-label="{{ 'general.slide_of' | t: index: forloop.index, count: slide_count }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-hero-dot="{{ forloop.index0 }}"
+          >
+            {{ forloop.index }}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero slideshow",
+  "tag": "div",
+  "class": "section-hero-slideshow",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "default": "Featured"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Change slides every",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 3
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image",
+          "info": "2560 x 1040px. Headline copy is part of the artwork."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image",
+          "info": "Portrait, shown below 640px. Defaults to the desktop image."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "default": "New season"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero slideshow",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

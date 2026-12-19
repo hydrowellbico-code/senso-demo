@@ -1,0 +1,121 @@
+/* #drop-down-wrapper (app-fix.css) — fadeIn(100) / panels fade(300) like app.js */
+.wrapper {
+  position: absolute;
+  z-index: 1000;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-height: 263px;
+  padding: 53px 0;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.05s linear, visibility 0s linear 0.05s;
+}
+
+/* White strip that bridges the gap between the nav items and the panel. */
+.wrapper::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  background-color: #fff;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.1s linear;
+}
+
+.panel {
+  position: absolute;
+  top: 53px;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0s linear 0.3s;
+}
+
+.panelActive {
+  position: relative;
+  top: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+}
+
+.row {
+  display: flex;
+  max-width: 71.375rem;
+  margin: 0 auto;
+}
+
+.column {
+  flex: 0 0 auto;
+  margin-bottom: 30px;
+  padding-right: var(--gutter);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 19.6px;
+  text-transform: uppercase;
+}
+
+.links {
+  margin: 0 0 1rem;
+  list-style: none;
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+.links a,
+.title a {
+  display: inline-block;
+}
+
+.tile {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: var(--gutter);
+}
+
+.tile:last-child {
+  padding-right: 0;
+}
+
+/* Foundation flex columns: flex-basis 0 on the content box, so padding sits outside the shared width. */
+.tile {
+  box-sizing: content-box;
+}
+
+.panel[id="shop-by"] .tileMiddle {
+  padding-left: 70px;
+}
+
+.panel[id="shop-by"] .row {
+  min-height: 230px;
+}
+
+.panel[id="accessories"] .row {
+  min-height: 253px;
+}
+
+.panel[id="sale"] .row {
+  min-height: 224px;
+}
+
+.tile a {
+  display: block;
+}
+
+.tile img {
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,16 @@
+{% doc %}
+  "Shop now, pay later with afterpay  Find out more" line. The button opens the shared #AfterpayPopup
+  rendered once by layout/theme.liquid.
+
+  @param {string} [class] - Extra class on the <p>
+
+  @example
+  {% render 'afterpay-info' %}
+{% enddoc %}
+<p class="afterpay-line {{ class }}">
+  {{ 'afterpay.line' | t }}
+  {% render 'icon', icon: 'afterpay', class: 'afterpay-line__logo' %}
+  <button type="button" class="link-underline afterpay-line__more" data-modal-open="AfterpayPopup">
+    {{- 'afterpay.more' | t -}}
+  </button>
+</p>

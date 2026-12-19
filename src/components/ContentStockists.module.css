@@ -1,0 +1,231 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* .stockists-container */
+.container {
+  padding: 0;
+  border-top: 1px solid #e6e6e6;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 3vw;
+  }
+}
+
+.container button {
+  margin: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-book);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------- region tabs (desktop) ---------- */
+.regionTabs {
+  display: none;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #e6e6e6;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .regionTabs {
+    display: flex;
+  }
+}
+
+.tab button {
+  position: relative;
+  display: block;
+  padding: 0 3px 20px;
+  color: #a4a4a4;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.tab button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  border-bottom: 4px solid #000;
+  transition: width 0.3s;
+}
+
+.tab button:hover,
+.tab .tabActive {
+  color: #000;
+}
+
+.tab .tabActive::after {
+  width: 100%;
+}
+
+/* ---------- region dropdown (below 1024px) ---------- */
+/* Dropkick select sits right on the container rule */
+.regionSelect {
+  padding-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .regionSelect {
+    display: none;
+  }
+}
+
+.regionSelect select {
+  width: 100%;
+  height: 38px;
+  padding: 0 34px 0 12px;
+  border: 1px solid #4e4646;
+  border-radius: 0;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 6px;
+  color: #000;
+  font-family: var(--font-book);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  appearance: none;
+}
+
+/* ---------- list + image ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 2rem;
+}
+
+.listCol,
+.imageCol {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .listCol,
+  .imageCol {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+.panel {
+  padding: 0 0 1rem;
+  background: #fefefe;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 0 1rem 1rem;
+  }
+}
+
+.subTabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subTabs button {
+  display: block;
+  padding: 0 10px 20px;
+  color: #a4a4a4;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+@media (max-width: 640px) {
+  .subTabs li:first-child button {
+    padding-left: 0;
+  }
+}
+
+.subTabs button:hover,
+.subTabs .subActive {
+  color: #000;
+}
+
+/* .example-tabs3: the stockists, flowing in columns */
+.list {
+  margin: 0 0 16px;
+  padding: 0;
+  column-count: 2;
+  column-gap: 2vw;
+  list-style: none;
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .list {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 640px) {
+  .subTabs + .list {
+    padding-top: 5px;
+  }
+}
+
+.list li {
+  break-inside: avoid;
+  line-height: 1.6;
+}
+
+.list a,
+.list span {
+  display: inline-block;
+  padding: 20px 24px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: underline;
+}
+
+.list span {
+  text-decoration: none;
+}
+
+.list a:hover {
+  text-decoration: none;
+}
+
+.image {
+  width: 100%;
+  height: 80vh;
+  min-height: 300px;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .image {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .image {
+    margin-top: 2rem;
+  }
+}

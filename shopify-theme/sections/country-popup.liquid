@@ -1,0 +1,90 @@
+{%- if settings.country_popup_enable -%}
+  <div class="modal reveal-modal" id="CountryPopup" hidden data-country-popup data-modal>
+    <div class="reveal-modal__overlay" data-country-dismiss></div>
+    <div
+      class="reveal reveal--country"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="CountryPopupTitle-{{ section.id }}"
+      tabindex="-1"
+    >
+      <h3 id="CountryPopupTitle-{{ section.id }}" class="reveal__country-title">
+        {{- section.settings.heading | default: 'Select your country:' | escape -}}
+      </h3>
+      <div class="reveal__country-text">{{ section.settings.text }}</div>
+      <form class="reveal__country-form" data-country-form>
+        <label class="sr-only" for="CountrySelect-{{ section.id }}">{{ 'country_popup.region' | t }}</label>
+        <div class="select-wrap">
+          <select id="CountrySelect-{{ section.id }}" class="select-wrap__select" name="region">
+            {%- for block in section.blocks -%}
+              <option value="{{ block.settings.code | escape }}" data-url="{{ block.settings.url }}" {{ block.shopify_attributes }}>
+                {{- block.settings.label | escape -}}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+        <button type="submit" class="button reveal__go">{{ 'country_popup.go' | t }}</button>
+      </form>
+      <button type="button" class="reveal__close" data-country-dismiss>
+        {% render 'icon', icon: 'close-thin', class: 'reveal__close-icon' %}
+        <span class="sr-only">{{ 'general.close_modal' | t }}</span>
+      </button>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Country popup",
+  "class": "section-country-popup",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shown once per browser after the delay set in Theme settings > Country popup. Regions with a URL redirect there; the others just close the popup."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Select your country:"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>You can choose to visit your local site, or <br/>continue to SENSO Australia.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "region",
+      "name": "Region",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Australia & New Zealand"
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "Code",
+          "default": "AU"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Redirect URL",
+          "info": "Leave empty to stay on this store."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Country popup"
+    }
+  ]
+}
+{% endschema %}

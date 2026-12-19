@@ -1,0 +1,229 @@
+.container {
+  max-width: 1270px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Breadcrumb (large screens only, like Foundation's show-for-large). */
+.breadcrumbWrap {
+  display: none;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+  font-size: 11px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #979797;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: ">";
+  margin: 0 6px;
+  color: #cacaca;
+}
+
+.breadcrumbs a {
+  position: relative;
+  display: inline-block;
+  color: #979797;
+}
+
+.breadcrumbs a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 100%;
+  height: 1px;
+  background: #979797;
+  transition: transform 0.3s ease-in-out;
+}
+
+.breadcrumbs a:hover::before {
+  transform: scaleX(0);
+}
+
+/* Product section */
+.section {
+  position: relative;
+  padding-bottom: 50px;
+}
+
+.prevNext {
+  position: absolute;
+  top: 100px;
+  left: 20px;
+  right: 19px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.prevNext a {
+  pointer-events: auto;
+  font-size: 25px;
+  line-height: 35.5px;
+}
+
+.mobileHeader {
+  padding: 20px 15px;
+  text-align: center;
+}
+
+.mobileHeader h5 {
+  margin: 0 0 8px;
+  font-size: 12.35px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.mobileHeader h1 {
+  margin: 0 0 8px;
+  font-size: 28.6px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.mobileHeader h3 {
+  margin: 0 0 15px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mobileHeader h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* .product-gallery-wrapper: padding 30px 0 below 1024px */
+.galleryColumn {
+  min-width: 0;
+  padding: 30px 15px;
+}
+
+.infoColumn {
+  min-width: 0;
+  padding: 0 15px;
+}
+
+/* You may also like */
+.alsoLike {
+  border-top: 1px solid #e7e7e7;
+  padding: 17.55px 0 11.7px;
+}
+
+.alsoLikeTitle {
+  margin: 5.85px 15px 15px;
+  font-size: 19.5px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1270px;
+  margin: 0 auto;
+}
+
+.gridItem {
+  min-width: 0;
+  padding: 0 15px;
+}
+
+/* The theme's ".single-product .sale.product-sale-tag" also hits the card badges here: in flow, larger. */
+.gridItem [class*="ProductCard-module"][class*="__badge"] {
+  position: relative;
+  top: 10px;
+  left: auto;
+  display: inline-block;
+  width: fit-content;
+  margin: 5px 0 20px;
+  padding: 8px;
+  font-size: 11px;
+  line-height: 15.62px;
+}
+
+@media (min-width: 640px) {
+  .alsoLikeTitle {
+    font-size: 34px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .breadcrumbWrap {
+    display: block;
+    padding-top: 17px;
+    margin-bottom: 46px;
+  }
+
+  .mobileHeader {
+    display: none;
+  }
+
+  .prevNext {
+    top: 200px;
+    left: 3%;
+    right: 5%;
+  }
+
+  .row {
+    flex-direction: row;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .galleryColumn {
+    padding: 0 15px;
+    flex: 0 0 58.3333%;
+    max-width: 58.3333%;
+  }
+
+  .infoColumn {
+    flex: 0 0 41.6667%;
+    max-width: 41.6667%;
+    padding-top: 0;
+  }
+
+  .alsoLike {
+    padding: 61px 0 40px;
+  }
+
+  .alsoLikeTitle {
+    margin: 0 15px 26px;
+    font-size: 47.6px;
+  }
+
+  .grid {
+    padding: 0;
+  }
+
+  .gridItem {
+    padding: 0 15px;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-wishlist",
+      "settings": {
+        "title": "Wishlist",
+        "empty_text": "No products added to the wishlist",
+        "shop_url": "shopify://collections/new-arrivals"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

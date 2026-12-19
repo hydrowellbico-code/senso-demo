@@ -1,0 +1,154 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+<section class="cp cp-insta">
+  <div class="cp-row">
+    <ul class="cp-insta__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign main = block.settings.product
+          assign tile_url = block.settings.link
+          if tile_url == blank and main != blank
+            assign tile_url = main.url
+          endif
+        -%}
+        <li class="cp-insta__entry" {{ block.shopify_attributes }}>
+          <a
+            href="{{ tile_url | default: '#' }}"
+            class="cp-insta__tile"
+            aria-label="{{ block.settings.caption | escape }}{% if main != blank %} — {{ main.title | escape }}{% endif %}"
+          >
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 600
+                | image_tag: widths: '200,300,400,600', sizes: '(min-width: 640px) 17vw, 33vw', loading: 'lazy', alt: '', class: 'cp-insta__image'
+              }}
+            {%- elsif main != blank and main.featured_media -%}
+              {%- liquid
+                assign tile_media = main.featured_media
+                if block.settings.use_second_image
+                  if main.metafields.senso.hover_image.value != blank
+                    assign tile_media = main.metafields.senso.hover_image.value
+                  elsif main.media.size > 1
+                    assign tile_media = main.media[1]
+                  endif
+                endif
+              -%}
+              {{
+                tile_media
+                | image_url: width: 600
+                | image_tag: widths: '200,300,400,600', sizes: '(min-width: 640px) 17vw, 33vw', loading: 'lazy', alt: '', class: 'cp-insta__image'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'cp-insta__image' }}
+            {%- endif -%}
+            <span class="cp-insta__overlay" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="cp-insta__icon" focusable="false">
+                <path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/>
+              </svg>
+              <span class="cp-insta__products">
+                {%- for item in (1..3) -%}
+                  {%- liquid
+                    case item
+                      when 1
+                        assign tagged_product = block.settings.product
+                      when 2
+                        assign tagged_product = block.settings.product_2
+                      when 3
+                        assign tagged_product = block.settings.product_3
+                    endcase
+                  -%}
+                  {%- if tagged_product != blank -%}
+                    {%- assign tagged_colour = tagged_product.metafields.senso.colour.value -%}
+                    <span>
+                      {{- tagged_product.title | escape -}}
+                      {%- if tagged_colour != blank %} - {{ tagged_colour | escape }}{% endif -%}
+                    </span>
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if block.settings.product == blank and block.settings.caption != blank -%}
+                  <span>{{ block.settings.caption | escape }}</span>
+                {%- endif -%}
+              </span>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop Instagram grid",
+  "tag": "div",
+  "class": "section-instagram-grid",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Six square posts per row on desktop, three on mobile. Each post links to its first tagged product."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Defaults to the tagged product image."
+        },
+        {
+          "type": "checkbox",
+          "id": "use_second_image",
+          "label": "Use the product hover image when no image is picked",
+          "info": "senso.hover_image metafield, else the second product image.",
+          "default": true
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Tagged product"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Second tagged product"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Third tagged product"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Defaults to the tagged product."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Instagram grid",
+      "blocks": [
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" }
+      ]
+    }
+  ]
+}
+{% endschema %}

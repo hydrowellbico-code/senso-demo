@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_breadcrumbs": true,
+        "show_sidebar": true,
+        "sidebar_title": "Important Links"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

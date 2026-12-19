@@ -1,0 +1,123 @@
+/* Theme ".feature_block.cats-cols" cards (Our Story tiles, Careers job cards). */
+
+.section {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+/* .cats-cols .card: 1rem bottom margin from 640px, text #0a0a0a */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  background: #fefefe;
+  color: #0a0a0a;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .card {
+    margin-bottom: 16px;
+  }
+}
+
+@media (min-width: 640px) {
+  .card {
+    border: 1px solid #e7e7e7;
+  }
+}
+
+.thumb {
+  display: block;
+  overflow: hidden;
+}
+
+.faux {
+  position: relative;
+  padding-top: 85%;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.8s ease;
+}
+
+.thumb:hover .faux {
+  transform: scale(1.2);
+}
+
+.cardSection {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  /* The theme's max-width:1023px rule (40px) comes after its 639px/480px ones, so it wins on phones too. */
+  padding: 40px;
+}
+
+@media (min-width: 1024px) {
+  .cardSection {
+    padding: 50px;
+  }
+}
+
+.cardTitle {
+  flex: 1 0 auto;
+  margin: 0 0 0.5em;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 1.9em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .cardTitle {
+    font-size: 2.1em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cardTitle {
+    font-size: 2.4em;
+  }
+}
+
+.cardTitle a {
+  color: #000;
+}
+
+.cardText {
+  flex: 1 0 auto;
+  margin: 0 0 1em;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .cardText {
+    margin-bottom: 2em;
+    font-size: 14px;
+  }
+}
+
+.moreLink {
+  display: inline-block;
+  border-bottom: 2px solid #040404;
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.42;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: border-color 0.3s;
+}
+
+@media (min-width: 640px) {
+  .moreLink {
+    font-size: 14px;
+  }
+}
+
+.moreLink:hover {
+  border-bottom-color: transparent;
+}

@@ -1,0 +1,73 @@
+{% doc %}
+  Product price markup.
+  - layout 'card' (default): `.price` paragraph — sale shows struck regular + red current price, ranges show "min – max",
+    followed by the currency suffix ("AUD", Theme settings > Cart).
+  - layout 'product': `.product-price` span — red sale price first, struck regular after it (product page / quick view),
+    no suffix unless show_currency: true.
+
+  @param {product} product - Product to price
+  @param {variant} [variant] - Price a specific variant instead of the product range
+  @param {string} [layout] - 'card' (default) or 'product'
+  @param {boolean} [show_currency] - Force the currency suffix on/off
+  @param {string} [class] - Extra class on the wrapper
+
+  @example
+  {% render 'price', product: product %}
+  {% render 'price', product: product, variant: product.selected_or_first_available_variant, layout: 'product' %}
+{% enddoc %}
+{%- liquid
+  if variant != blank
+    assign price = variant.price
+    assign compare = variant.compare_at_price | default: 0
+    assign varies = false
+  else
+    assign price = product.price
+    assign compare = product.compare_at_price | default: 0
+    assign varies = product.price_varies
+  endif
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+
+  assign suffix = false
+  if layout == 'product'
+    if show_currency == true
+      assign suffix = true
+    endif
+  elsif settings.show_currency_code and show_currency != false
+    assign suffix = true
+  endif
+  assign suffix_text = settings.currency_suffix | default: cart.currency.iso_code
+-%}
+{%- if layout == 'product' -%}
+  <span class="product-price {{ class }}" data-price>
+    {%- if on_sale -%}
+      <ins class="product-price__sale">{{ price | money_without_trailing_zeros }}</ins>
+      <del class="product-price__regular">
+        <span class="sr-only">{{ 'products.product.original_price' | t }}</span>
+        {{- compare | money_without_trailing_zeros -}}
+      </del>
+    {%- elsif varies -%}
+      {{ product.price_min | money_without_trailing_zeros }} – {{ product.price_max | money_without_trailing_zeros }}
+    {%- else -%}
+      {{ price | money_without_trailing_zeros }}
+    {%- endif -%}
+    {%- if suffix %} <span class="price__currency">{{ suffix_text }}</span>{% endif -%}
+  </span>
+{%- else -%}
+  <p class="price {{ class }}" data-price>
+    <span class="price__amount">
+      {%- if on_sale -%}
+        <del><span class="sr-only">{{ 'products.product.regular_price' | t }}</span>{{ compare | money_without_trailing_zeros }}</del>
+        {{ ' ' -}}
+        <ins><span class="sr-only">{{ 'products.product.sale_price' | t }}</span>{{ price | money_without_trailing_zeros }}</ins>
+      {%- elsif varies -%}
+        {{ product.price_min | money_without_trailing_zeros }} – {{ product.price_max | money_without_trailing_zeros }}
+      {%- else -%}
+        {{ price | money_without_trailing_zeros }}
+      {%- endif -%}
+    </span>
+    {%- if suffix %} <span class="price__currency">{{ suffix_text }}</span>{% endif -%}
+  </p>
+{%- endif -%}

@@ -1,0 +1,304 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Senso",
+    "theme_version": "1.0.0",
+    "theme_author": "Senso",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the bundled SENSO wordmark."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Desktop logo width",
+        "min": 100,
+        "max": 300,
+        "step": 5,
+        "unit": "px",
+        "default": 200
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "label": "Mobile logo width",
+        "min": 60,
+        "max": 200,
+        "step": 5,
+        "unit": "px",
+        "default": 100
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 x 32px .png recommended"
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": "Button background",
+        "default": "#282828"
+      },
+      {
+        "type": "color",
+        "id": "color_button_hover",
+        "label": "Button hover background",
+        "default": "#808080"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders and rules",
+        "default": "#e7e7e7"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale price",
+        "default": "#d0021b"
+      },
+      {
+        "type": "color",
+        "id": "color_price",
+        "label": "Product card price",
+        "default": "#695b5b"
+      },
+      {
+        "type": "color",
+        "id": "color_badge",
+        "label": "Product badge background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_bg",
+        "label": "Announcement bar background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_text",
+        "label": "Announcement bar text",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Fonts load from Google Fonts. Montserrat and Playfair Display stand in for the licensed Gotham and Butler faces."
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "Body and heading font",
+        "options": [
+          { "value": "Montserrat", "label": "Montserrat" },
+          { "value": "Jost", "label": "Jost" },
+          { "value": "Raleway", "label": "Raleway" },
+          { "value": "Work Sans", "label": "Work Sans" }
+        ],
+        "default": "Montserrat"
+      },
+      {
+        "type": "select",
+        "id": "font_serif",
+        "label": "Accent serif font",
+        "options": [
+          { "value": "Playfair Display", "label": "Playfair Display" },
+          { "value": "Cormorant Garamond", "label": "Cormorant Garamond" },
+          { "value": "Libre Baskerville", "label": "Libre Baskerville" }
+        ],
+        "default": "Playfair Display"
+      },
+      {
+        "type": "range",
+        "id": "font_body_size",
+        "label": "Base font size",
+        "min": 12,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "default": 14
+      }
+    ]
+  },
+  {
+    "name": "Announcement",
+    "settings": [
+      {
+        "type": "text",
+        "id": "free_shipping_text",
+        "label": "Free shipping text",
+        "default": "FREE SHIPPING WORLDWIDE (EXCLUSIONS APPLY)"
+      },
+      {
+        "type": "url",
+        "id": "free_shipping_link",
+        "label": "Free shipping link"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cart_ajax",
+        "label": "Add to cart without leaving the page",
+        "info": "Shows the \"was successfully added to your cart\" modal.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_currency_code",
+        "label": "Show currency code after prices",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "currency_suffix",
+        "label": "Currency code text",
+        "default": "AUD"
+      }
+    ]
+  },
+  {
+    "name": "Products",
+    "settings": [
+      {
+        "type": "text",
+        "id": "size_option_name",
+        "label": "Size option name",
+        "default": "Size"
+      },
+      {
+        "type": "text",
+        "id": "availability_option_name",
+        "label": "Availability option name",
+        "info": "Variant option whose value is \"Now\" for in-stock items, or a month (e.g. \"March 2027\") for pre-orders.",
+        "default": "Available"
+      },
+      {
+        "type": "text",
+        "id": "availability_now_value",
+        "label": "In-stock availability value",
+        "default": "Now"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_sizes",
+        "label": "Show in-stock sizes on product card hover",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "wishlist_url",
+        "label": "Wishlist page",
+        "info": "Create a page with the handle \"wishlist\" and the page.wishlist template."
+      }
+    ]
+  },
+  {
+    "name": "Newsletter",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "newsletter_heading",
+        "label": "Heading",
+        "default": "For exclusive discounts and launch updates, join SENSO and enjoy 10% off your first order"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_button",
+        "label": "Button label",
+        "default": "Sign up"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_success",
+        "label": "Success message",
+        "default": "Thank you for subscribing! Check your inbox for your 10% off code."
+      }
+    ]
+  },
+  {
+    "name": "Country popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "country_popup_enable",
+        "label": "Show country popup",
+        "info": "Shown once per browser. Edit the regions in the Footer group > Country popup section.",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "country_popup_delay",
+        "label": "Delay before showing",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "s",
+        "default": 5
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/senso/"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest",
+        "default": "https://au.pinterest.com/senso/"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok",
+        "default": "https://www.tiktok.com/@sensoshoes"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook",
+        "default": "https://www.facebook.com/senso.brand/"
+      }
+    ]
+  }
+]

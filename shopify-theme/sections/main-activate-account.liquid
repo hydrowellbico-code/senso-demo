@@ -1,0 +1,60 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <div class="acc-wrap">
+    <section class="acc-section">
+      <div class="acc-grid">
+        <div class="acc-col acc-col--single">
+          <div class="acc-box">
+            <h1 class="acc-heading">{{ 'customer.activate_account.title' | t }}</h1>
+            <p>{{ 'customer.activate_account.text' | t }}</p>
+            {%- form 'activate_customer_password', novalidate: 'novalidate' -%}
+              {%- if form.errors -%}
+                <div class="cp-error" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <label for="ActivatePassword" class="cp-sr-only">{{ 'customer.reset_password.password' | t }}</label>
+              <input
+                id="ActivatePassword"
+                type="password"
+                name="customer[password]"
+                placeholder="{{ 'customer.reset_password.password' | t }}"
+                autocomplete="new-password"
+                class="acc-control"
+                required
+              >
+              <label for="ActivatePasswordConfirm" class="cp-sr-only">
+                {{- 'customer.reset_password.password_confirm' | t -}}
+              </label>
+              <input
+                id="ActivatePasswordConfirm"
+                type="password"
+                name="customer[password_confirmation]"
+                placeholder="{{ 'customer.reset_password.password_confirm' | t }}"
+                autocomplete="new-password"
+                class="acc-control"
+                required
+              >
+              <div class="acc-actions">
+                <button type="submit" name="decline" class="cp-button cp-button--hollow">
+                  {{- 'customer.activate_account.cancel' | t -}}
+                </button>
+                <button type="submit" class="cp-button">{{ 'customer.activate_account.submit' | t }}</button>
+              </div>
+            {%- endform -%}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Activate account",
+  "tag": "div",
+  "class": "section-main-activate-account",
+  "settings": []
+}
+{% endschema %}

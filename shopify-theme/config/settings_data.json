@@ -1,0 +1,42 @@
+{
+  "current": {
+    "logo_width": 200,
+    "logo_width_mobile": 100,
+    "color_text": "#000000",
+    "color_background": "#ffffff",
+    "color_button": "#282828",
+    "color_button_hover": "#808080",
+    "color_border": "#e7e7e7",
+    "color_sale": "#d0021b",
+    "color_price": "#695b5b",
+    "color_badge": "#000000",
+    "color_announcement_bg": "#000000",
+    "color_announcement_text": "#ffffff",
+    "font_body": "Montserrat",
+    "font_serif": "Playfair Display",
+    "font_body_size": 14,
+    "free_shipping_text": "FREE SHIPPING WORLDWIDE (EXCLUSIONS APPLY)",
+    "cart_ajax": true,
+    "show_currency_code": true,
+    "currency_suffix": "AUD",
+    "size_option_name": "Size",
+    "availability_option_name": "Available",
+    "availability_now_value": "Now",
+    "card_show_sizes": true,
+    "newsletter_heading": "For exclusive discounts and launch updates, join SENSO and enjoy 10% off your first order",
+    "newsletter_button": "Sign up",
+    "newsletter_success": "Thank you for subscribing! Check your inbox for your 10% off code.",
+    "country_popup_enable": true,
+    "country_popup_delay": 5,
+    "social_instagram_link": "https://www.instagram.com/senso/",
+    "social_pinterest_link": "https://au.pinterest.com/senso/",
+    "social_tiktok_link": "https://www.tiktok.com/@sensoshoes",
+    "social_facebook_link": "https://www.facebook.com/senso.brand/"
+  },
+  "presets": {
+    "Default": {
+      "logo_width": 200,
+      "logo_width_mobile": 100
+    }
+  }
+}

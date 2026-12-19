@@ -1,0 +1,62 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <section class="cp-grid">
+    <div class="cp-main">
+      {% render 'content-breadcrumb', current: article.title %}
+      <article class="cp-content">
+        <h2 class="cp-title">{{ article.title | escape }}</h2>
+        <p class="cp-meta">
+          {{- article.published_at | time_tag: format: 'date' -}}
+          {%- if section.settings.show_author %} · {{ article.author | escape }}{% endif -%}
+        </p>
+        {%- if article.image and section.settings.show_image -%}
+          {{
+            article.image
+            | image_url: width: 1600
+            | image_tag:
+              widths: '600,800,1000,1300,1600',
+              sizes: '(min-width: 1270px) 777px, (min-width: 1024px) 66vw, 100vw',
+              class: 'cp-article__image'
+          }}
+        {%- endif -%}
+        <div class="cp-rich">{{ article.content }}</div>
+      </article>
+    </div>
+    <div class="cp-aside">
+      <aside class="cp-sidebar">
+        <div class="cp-widget">
+          <h4 class="cp-widget__title">{{ blog.title | escape }}</h4>
+          <ul class="cp-widget__list">
+            {%- for item in blog.articles limit: 6 -%}
+              <li><a href="{{ item.url }}" class="cp-underline">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "tag": "div",
+  "class": "section-main-article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

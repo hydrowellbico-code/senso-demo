@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "main": {
+      "type": "hours-table",
+      "blocks": {
+        "day_1": {
+          "type": "day",
+          "settings": {
+            "day": "Monday",
+            "hours": "9.30 am – 5:30 pm"
+          }
+        },
+        "day_2": {
+          "type": "day",
+          "settings": {
+            "day": "Tuesday",
+            "hours": "9.30 am – 5:30 pm"
+          }
+        },
+        "day_3": {
+          "type": "day",
+          "settings": {
+            "day": "Wednesday",
+            "hours": "9.30 am – 5:30 pm"
+          }
+        },
+        "day_4": {
+          "type": "day",
+          "settings": {
+            "day": "Thursday",
+            "hours": "9.30 am – 6 pm"
+          }
+        },
+        "day_5": {
+          "type": "day",
+          "settings": {
+            "day": "Friday",
+            "hours": "9.30 am – 6 pm"
+          }
+        },
+        "day_6": {
+          "type": "day",
+          "settings": {
+            "day": "Saturday",
+            "hours": "9.30 am – 6 pm"
+          }
+        },
+        "day_7": {
+          "type": "day",
+          "settings": {
+            "day": "Sunday",
+            "hours": "10 am – 5.30 pm"
+          }
+        }
+      },
+      "block_order": [
+        "day_1",
+        "day_2",
+        "day_3",
+        "day_4",
+        "day_5",
+        "day_6",
+        "day_7"
+      ],
+      "settings": {
+        "title": "Sydney Boutique",
+        "fallback_asset": "page-sydney-boutique.webp",
+        "image_alt": "SENSO Sydney boutique, 22 Glenmore Rd, Paddington",
+        "show_page_content": false,
+        "table_caption": "Opening hours",
+        "address": "22 Glenmore Rd, Paddington NSW 2021",
+        "phone_label": "Phone:",
+        "phone": "(02) 8090 9430",
+        "phone_link": "+61280909430"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

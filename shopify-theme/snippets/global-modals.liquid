@@ -1,0 +1,88 @@
+{% doc %}
+  Page-wide dialogs rendered once from layout/theme.liquid:
+  - #AddedToCart: "<NAME> WAS SUCCESSFULLY ADDED TO YOUR CART." (filled by theme.js after /cart/add.js)
+  - #QuickView: YITH-style quick view shell (body fetched from /products/<handle>?view=quick-view)
+  - #AfterpayPopup: Afterpay info popup (opened by any [data-modal-open="AfterpayPopup"])
+
+  Any element with data-modal-open="<id>" opens the matching .modal; [data-modal-close] closes it.
+
+  @example
+  {% render 'global-modals' %}
+{% enddoc %}
+<div class="modal reveal-modal" id="AddedToCart" hidden data-modal>
+  <div class="reveal-modal__overlay" data-modal-close></div>
+  <div
+    class="reveal reveal--added"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="AddedToCartTitle"
+    tabindex="-1"
+  >
+    <h3
+      id="AddedToCartTitle"
+      class="reveal__added-title"
+      data-added-title
+      data-template="{{ 'added_to_cart.title' | t: title: '[title]' | escape }}"
+    ></h3>
+    <div class="reveal__added-buttons">
+      <button type="button" class="button" data-modal-close>{{ 'added_to_cart.continue' | t }}</button>
+      <a href="{{ routes.cart_url }}" class="button">{{ 'added_to_cart.view_cart' | t }}</a>
+    </div>
+    <button type="button" class="reveal__close reveal__close--added" data-modal-close>
+      {% render 'icon', icon: 'close-thin', class: 'reveal__close-icon' %}
+      <span class="sr-only">{{ 'added_to_cart.close' | t }}</span>
+    </button>
+  </div>
+</div>
+
+<div class="modal quick-view" id="QuickView" hidden data-modal>
+  <div class="quick-view__overlay" data-modal-close></div>
+  <div class="quick-view__wrapper" role="dialog" aria-modal="true" aria-label="{{ 'products.product.quick_view' | t }}">
+    <div class="quick-view__main">
+      <div class="quick-view__head">
+        <button type="button" class="quick-view__close" data-modal-close aria-label="{{ 'general.close' | t }}">
+          {% render 'icon', icon: 'close-round' %}
+        </button>
+      </div>
+      <div class="quick-view__body" data-quick-view-body>
+        <p class="quick-view__loading">{{ 'general.loading' | t }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal afterpay-popup" id="AfterpayPopup" hidden data-modal>
+  <div class="afterpay-popup__overlay" data-modal-close></div>
+  <div class="afterpay-popup__dialog" role="dialog" aria-modal="true" aria-label="Afterpay">
+    <button type="button" class="afterpay-popup__close" data-modal-close>
+      X<span class="sr-only"> {{ 'general.close' | t }}</span>
+    </button>
+    {% render 'icon', icon: 'afterpay', class: 'afterpay-popup__logo' %}
+    <h1 class="afterpay-popup__title">{{ 'afterpay.title' | t }}</h1>
+    <ul class="afterpay-popup__perks">
+      <li>
+        <img src="{{ 'afterpay-pay-over-time.webp' | asset_url }}" alt="" width="105" height="105" loading="lazy">
+        <h6>{{ 'afterpay.perk_1_title' | t }}</h6>
+        <p>{{ 'afterpay.perk_1_text' | t }}</p>
+      </li>
+      <li>
+        <img src="{{ 'afterpay-no-hidden-fees.webp' | asset_url }}" alt="" width="105" height="105" loading="lazy">
+        <h6>{{ 'afterpay.perk_2_title' | t }}</h6>
+        <p>{{ 'afterpay.perk_2_text' | t }}</p>
+      </li>
+      <li>
+        <img src="{{ 'afterpay-no-card-application.webp' | asset_url }}" alt="" width="105" height="105" loading="lazy">
+        <h6>{{ 'afterpay.perk_3_title' | t }}</h6>
+        <p>{{ 'afterpay.perk_3_text' | t }}</p>
+      </li>
+    </ul>
+    <div class="afterpay-popup__bottom">
+      <p>
+        {{ 'afterpay.checkout' | t }}<br>
+        <a class="link-underline" href="https://www.afterpay.com/en-AU/terms-of-service" target="_blank" rel="noopener noreferrer">
+          {{- 'afterpay.terms' | t -}}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

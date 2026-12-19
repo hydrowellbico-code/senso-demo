@@ -1,0 +1,153 @@
+.drawer {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .drawer {
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: -240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 240px;
+    height: 100%;
+    padding: 50px 0 30px;
+    overflow-y: auto;
+    background-color: #fff;
+    transition: left 0.3s ease;
+  }
+
+  .open {
+    left: 0;
+  }
+
+  .overlay {
+    position: fixed;
+    z-index: 998;
+    inset: 0;
+    display: block;
+    background-color: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .overlayOpen {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 39;
+  top: 24px;
+  right: 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+
+.closeIcon {
+  display: block;
+  width: 16px;
+  height: 21px;
+}
+
+.list {
+  list-style: none;
+}
+
+.item {
+  position: relative;
+}
+
+.item + .item {
+  border-top: 1px solid rgba(151, 151, 151, 0.11);
+}
+
+.link {
+  display: block;
+  padding: 15px 25px;
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 1.6px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* span.sub-menu-toggle: 26px "+" on a 20px line, 17px wide */
+.toggle {
+  position: absolute;
+  top: 16px;
+  right: 1rem;
+  width: 17px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  font-weight: var(--fw-light);
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.subMenu {
+  display: none;
+  margin-left: 20px;
+  padding-left: 20px;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.subMenuOpen {
+  display: block;
+}
+
+.subLink {
+  display: block;
+  padding: 10px 20px 10px 0;
+  font-size: 14px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.footer {
+  padding: 30px 25px 0;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0 0 1px;
+}
+
+.socialLink {
+  display: block;
+  padding: 0 5px;
+}
+
+.socialLink:hover {
+  opacity: 0.6;
+}
+
+.socialIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.logo {
+  display: block;
+  width: 90px;
+}

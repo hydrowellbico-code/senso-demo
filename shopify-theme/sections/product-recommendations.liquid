@@ -1,0 +1,70 @@
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-product-recommendations.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign limit = section.settings.products_to_show
+  assign intent = section.settings.intent
+-%}
+<product-recommendations
+  class="pdp-recs-wrap"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}&intent={{ intent }}"
+>
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <section class="pdp-recs">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-recs__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="pdp-recs__grid">
+        {%- for item in recommendations.products -%}
+          <div class="pdp-recs__item">
+            {% render 'product-card', product: item, quick_view: true %}
+          </div>
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+</product-recommendations>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "tag": "div",
+  "class": "section-product-recommendations",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Recommendations are generated automatically by Shopify (Search & Discovery app) and get better over time."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Type",
+      "options": [
+        { "value": "related", "label": "Related" },
+        { "value": "complementary", "label": "Complementary" }
+      ],
+      "default": "related"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product recommendations"
+    }
+  ]
+}
+{% endschema %}

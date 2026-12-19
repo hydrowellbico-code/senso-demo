@@ -1,0 +1,91 @@
+/* .content.boutique-content */
+.content {
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding-right: 0;
+  }
+}
+
+.content h2 {
+  margin-bottom: 3rem;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+
+/* .boutique-main-section .v-delim: centred opening hours, address pinned to the bottom */
+.aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  font-size: 16px;
+}
+
+.hours {
+  margin: auto;
+  padding: 14px 0;
+}
+
+@media (min-width: 640px) {
+  .hours {
+    padding: 44px 0;
+  }
+}
+
+/* width="281" attribute: a minimum, the padded cells grow it (301px live) */
+.table {
+  min-width: 281px;
+  margin: 0 auto 30px;
+  border-collapse: collapse;
+  background: #fefefe;
+  text-align: center;
+}
+
+.table td {
+  padding: 10px 15px;
+  line-height: 1.42;
+}
+
+.address {
+  padding: 14px 0;
+}
+
+@media (min-width: 625px) {
+  /* section.sec-2: absolute at its static x, 44px vertical padding */
+  .address {
+    position: absolute;
+    bottom: 50px;
+    width: 100%;
+    padding: 44px 0;
+  }
+}
+
+.address > * {
+  width: 82%;
+  margin: 0 auto;
+}
+
+.address h4 {
+  margin-bottom: 8px;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  text-align: left;
+  text-transform: none;
+}
+
+.address > :last-child {
+  text-align: left;
+}
+
+.address a {
+  color: inherit;
+}

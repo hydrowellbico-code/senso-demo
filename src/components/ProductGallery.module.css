@@ -1,0 +1,168 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Thumbnails: a row under the slider on small screens, a column on the left on large ones. */
+.menu {
+  order: 2;
+  display: flex;
+  align-items: center;
+  padding: 30px 0 0 10px;
+}
+
+.thumb {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 88px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.thumb button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.thumb button.thumbActive {
+  border: 1px solid #979797;
+  opacity: 0.24;
+}
+
+/* .gallery-menu > div.active.smallimg a */
+@media (max-width: 1023px) {
+  .thumb button.thumbActive {
+    padding: 10px 0;
+  }
+}
+
+.thumb img {
+  width: 100%;
+  height: 30px;
+  object-fit: contain;
+}
+
+.mainWrap {
+  order: 1;
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+}
+
+.slide a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.openZoom {
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 30px;
+  margin: 30px auto 0;
+  padding: 0 10px 0 32px;
+  border: 1px solid #aeaeae;
+  border-radius: 3px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  line-height: 28px;
+  letter-spacing: 0.5px;
+  color: #aeaeae;
+  text-align: center;
+  cursor: pointer;
+}
+
+.openZoom img {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    flex-direction: row;
+  }
+
+  .menu {
+    order: 0;
+    flex: 0 0 132px;
+    flex-direction: column;
+    padding: 0 30px 0 10px;
+  }
+
+  .thumb {
+    flex: none;
+    max-width: none;
+    padding: 20px 0;
+  }
+
+  .thumb img {
+    height: 72px;
+  }
+
+  /* .gallery-main is stretched to the thumbnail column and centres the slick track vertically. */
+  .mainWrap {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 25px;
+  }
+
+  .slide {
+    height: auto;
+    min-height: 360px;
+    justify-content: flex-start;
+  }
+
+  .slide a {
+    max-width: 450px;
+    height: auto;
+  }
+
+  .slide img {
+    height: auto;
+  }
+
+  .openZoom {
+    display: none;
+  }
+}

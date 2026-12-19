@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "heading": "Your Shopping Bag",
+        "help_text": "Need help? <b><a href=\"/pages/contact\">Chat with support</a></b>",
+        "show_gift": true,
+        "gift_threshold": 300,
+        "gift_product": "senso-tote",
+        "gift_heading": "Receive a Senso Tote Bag",
+        "gift_text": "Free for all orders over $300 AUD"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

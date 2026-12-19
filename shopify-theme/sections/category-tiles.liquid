@@ -1,0 +1,111 @@
+{%- comment -%}
+  `.feature_block.cats-cols`: 3 tiles per row on desktop; centre-mode slider with dots below 1024px.
+{%- endcomment -%}
+<section class="category-tiles" {{ section.shopify_attributes }}>
+  <div
+    class="carousel category-tiles__carousel"
+    aria-roledescription="carousel"
+    aria-label="{{ section.settings.label | escape }}"
+    data-carousel
+    data-carousel-dots
+  >
+    <div class="carousel__list" data-carousel-list>
+      <div class="carousel__track" data-carousel-track>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign href = block.settings.link | default: '#'
+            assign more = block.settings.link_label
+            if more == blank
+              assign more = 'general.view_styles' | t | upcase
+            endif
+          -%}
+          <div class="carousel__slide category-tiles__slide" data-carousel-slide {{ block.shopify_attributes }}>
+            <div class="category-tiles__card">
+              <a href="{{ href }}" class="category-tiles__thumb" title="{{ block.settings.title | escape }}" draggable="false">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 900
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '450,600,900',
+                      sizes: '(min-width: 1024px) 33vw, 80vw',
+                      alt: block.settings.title,
+                      draggable: 'false'
+                  }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'category-tiles__placeholder' }}
+                {%- endif -%}
+              </a>
+              <div class="category-tiles__body">
+                <h3 class="category-tiles__title">
+                  <a href="{{ href }}" title="{{ block.settings.title | escape }}">{{ block.settings.title | escape }}</a>
+                </h3>
+                <a href="{{ href }}" class="category-tiles__more" title="{{ more | escape }}">{{ more | escape }}</a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    <ul class="carousel__dots category-tiles__dots" role="tablist" data-carousel-dots-list hidden></ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category tiles",
+  "tag": "div",
+  "class": "section-category-tiles",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "default": "Shop by category"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "886 x 754px"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "HEELS"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "VIEW STYLES"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "NEW ARRIVALS" } },
+        { "type": "tile", "settings": { "title": "HEELS" } },
+        { "type": "tile", "settings": { "title": "BALLET FLATS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

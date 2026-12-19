@@ -1,0 +1,38 @@
+{% doc %}
+  Google Fonts link + CSS custom properties generated from the theme settings.
+  Rendered in every layout before base.css.
+
+  @example
+  {% render 'theme-styles' %}
+{% enddoc %}
+{%- liquid
+  assign body_family = settings.font_body | default: 'Montserrat'
+  assign serif_family = settings.font_serif | default: 'Playfair Display'
+  assign body_query = body_family | replace: ' ', '+'
+  assign serif_query = serif_family | replace: ' ', '+'
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family={{ body_query }}:wght@300;400;500;600;700&family={{ serif_query }}:ital@0;1&display=swap"
+  rel="stylesheet"
+>
+<style>
+  :root {
+    --font-gotham: '{{ body_family }}';
+    --font-butler: '{{ serif_family }}';
+    --base-font-size: {{ settings.font_body_size | default: 14 }}px;
+    --black: {{ settings.color_text }};
+    --white: {{ settings.color_background }};
+    --button-bg: {{ settings.color_button }};
+    --button-hover: {{ settings.color_button_hover }};
+    --border: {{ settings.color_border }};
+    --sale: {{ settings.color_sale }};
+    --card-price: {{ settings.color_price }};
+    --badge-bg: {{ settings.color_badge }};
+    --announcement-bg: {{ settings.color_announcement_bg }};
+    --announcement-text: {{ settings.color_announcement_text }};
+    --logo-width: {{ settings.logo_width }}px;
+    --logo-width-mobile: {{ settings.logo_width_mobile }}px;
+  }
+</style>

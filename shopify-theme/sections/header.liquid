@@ -1,0 +1,369 @@
+{%- liquid
+  assign main_menu = section.settings.menu
+  assign mobile_menu = section.settings.mobile_menu | default: section.settings.menu
+  assign wishlist_url = settings.wishlist_url | default: '/pages/wishlist'
+  if customer
+    assign account_url = routes.account_url
+    assign account_label = 'header.my_account' | t
+  else
+    assign account_url = routes.account_login_url
+    assign account_label = 'header.sign_in' | t
+  endif
+-%}
+<header class="site-header" data-header data-section-id="{{ section.id }}">
+  {%- comment -%} Black announcement bar (.head-top) {%- endcomment -%}
+  <div class="site-header__top">
+    <div class="container site-header__top-row">
+      <div class="site-header__announcement">
+        {%- if settings.free_shipping_link != blank -%}
+          <a href="{{ settings.free_shipping_link }}">{{ settings.free_shipping_text | escape }}</a>
+        {%- else -%}
+          {{ settings.free_shipping_text | escape }}
+        {%- endif -%}
+      </div>
+      <div class="site-header__top-links">
+        <ul class="site-header__top-menu">
+          {%- comment -%} Shopify only allows /collections defaults on url settings, so the contact page is the fallback here. {%- endcomment -%}
+          <li>
+            <a href="{{ section.settings.help_link | default: '/pages/contact' }}" title="{{ 'header.help' | t }}">{{ 'header.help' | t }}</a>
+          </li>
+          {%- if shop.customer_accounts_enabled -%}
+            <li>
+              <a href="{{ account_url }}" title="{{ account_label }}">{{ account_label }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+        {%- if section.settings.show_social -%}
+          {% render 'social-links',
+            class: 'site-header__social',
+            item_class: 'site-header__social-link',
+            icon_class: 'site-header__social-icon'
+          %}
+        {%- endif -%}
+      </div>
+    </div>
+    <form class="site-header__mobile-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="sr-only" for="MobileSearch-{{ section.id }}">{{ 'header.search' | t }}</label>
+      <button type="submit" class="site-header__mobile-search-button">
+        {% render 'icon', icon: 'search-thin', class: 'site-header__mobile-search-icon' %}
+        <span class="sr-only">{{ 'header.search' | t }}</span>
+      </button>
+      <input type="hidden" name="type" value="product">
+      <input
+        id="MobileSearch-{{ section.id }}"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'header.search' | t }}"
+        autocomplete="off"
+        class="site-header__mobile-search-field"
+      >
+    </form>
+  </div>
+
+  {%- comment -%} Search / logo / wishlist + cart (.head-middle) {%- endcomment -%}
+  <div class="site-header__middle">
+    <div class="container site-header__middle-row">
+      <div class="site-header__toggle-col">
+        <button
+          type="button"
+          class="site-header__menu-toggle"
+          aria-controls="MobileMenu"
+          aria-expanded="false"
+          data-mobile-menu-open
+        >
+          {% render 'icon', icon: 'bars', class: 'site-header__menu-icon' %}
+          <span class="sr-only">{{ 'accessibility.open_menu' | t }}</span>
+        </button>
+      </div>
+      <div class="site-header__search-col">
+        <form class="site-header__search" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="sr-only" for="HeaderSearch-{{ section.id }}">{{ 'header.search_site' | t }}</label>
+          <input type="hidden" name="type" value="product">
+          <input
+            id="HeaderSearch-{{ section.id }}"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'header.search_site' | t }}"
+            class="site-header__search-field"
+          >
+          <button type="submit" class="site-header__search-button">
+            {% render 'icon', icon: 'search', class: 'site-header__search-icon' %}
+            <span class="sr-only">{{ 'header.search' | t }}</span>
+          </button>
+        </form>
+      </div>
+      <div class="site-header__logo-col">
+        {%- if request.page_type == 'index' -%}<h1 class="site-header__logo-heading">{%- endif -%}
+        <a href="{{ routes.root_url }}" class="site-header__logo" title="{{ shop.name | escape }}">
+          {% render 'logo', width: settings.logo_width, loading: 'eager' %}
+        </a>
+        {%- if request.page_type == 'index' -%}</h1>{%- endif -%}
+      </div>
+      <div class="site-header__right-col">
+        <div class="site-header__right">
+          <div class="site-header__wishlist">
+            <a href="{{ wishlist_url }}" title="{{ 'header.wishlist' | t }}">
+              {% render 'icon', icon: 'heart', class: 'site-header__heart' %}
+              <span class="sr-only">{{ 'header.wishlist' | t }}</span>
+            </a>
+          </div>
+          <div class="site-header__cart-col">
+            {% render 'mini-cart' %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Main navigation + mega menu (.head-nav / #drop-down-wrapper) {%- endcomment -%}
+  {%- if main_menu != blank -%}
+    <div class="site-nav-area" data-mega-area>
+      <nav class="site-nav" aria-label="{{ 'accessibility.main_navigation' | t }}">
+        <ul class="site-nav__list">
+          {%- for link in main_menu.links -%}
+            <li class="site-nav__item" data-mega-trigger="{% if link.links.size > 0 %}{{ link.handle }}{% endif %}">
+              <a
+                href="{{ link.url }}"
+                class="hover-line"
+                {% if link.links.size > 0 %}
+                  aria-haspopup="true" aria-expanded="false"
+                {% endif %}
+              >
+                {{- link.title -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="mega-menu" id="drop-down-wrapper" aria-hidden="true" data-mega-wrapper>
+        {%- for top in main_menu.links -%}
+          {%- if top.links.size > 0 -%}
+            {%- liquid
+              assign top_key = top.title | handleize
+              assign panel_middle = nil
+              for block in section.blocks
+                if block.type == 'panel_image'
+                  assign block_key = block.settings.menu_item | handleize
+                  if block_key == top_key
+                    assign panel_middle = block
+                  endif
+                endif
+              endfor
+
+              assign has_grandchildren = false
+              for child in top.links
+                if child.links.size > 0
+                  assign has_grandchildren = true
+                endif
+              endfor
+            -%}
+            <div class="mega-menu__panel" id="mega-{{ top.handle }}" data-mega-panel="{{ top.handle }}" inert>
+              <div class="mega-menu__row">
+                {%- if has_grandchildren -%}
+                  {%- for column in top.links -%}
+                    <div class="mega-menu__column">
+                      <h4 class="mega-menu__title">
+                        {%- if column.url != blank and column.url != '#' -%}
+                          <a href="{{ column.url }}" class="hover-line">{{ column.title }}</a>
+                        {%- else -%}
+                          {{ column.title }}
+                        {%- endif -%}
+                      </h4>
+                      <ul class="mega-menu__links">
+                        {%- for item in column.links -%}
+                          {%- render 'mega-menu-link',
+                            item: item,
+                            column_title: column.title,
+                            blocks: section.blocks,
+                            panel_middle: panel_middle
+                          -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endfor -%}
+                {%- else -%}
+                  <div class="mega-menu__column">
+                    <h4 class="mega-menu__title">
+                      <a href="{{ top.url }}" class="hover-line">{{ top.title }}</a>
+                    </h4>
+                    <ul class="mega-menu__links">
+                      {%- for item in top.links -%}
+                        {%- render 'mega-menu-link',
+                          item: item,
+                          column_title: top.title,
+                          blocks: section.blocks,
+                          panel_middle: panel_middle
+                        -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+                <div class="mega-menu__tile mega-menu__tile--middle" data-tile-middle></div>
+                <div class="mega-menu__tile" data-tile-right></div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Off-canvas drawer (< 1024px) {%- endcomment -%}
+  <div
+    id="MobileMenu"
+    class="mobile-menu"
+    aria-hidden="true"
+    inert
+    data-mobile-menu
+  >
+    <button type="button" class="mobile-menu__close" data-mobile-menu-close>
+      {% render 'icon', icon: 'xmark', class: 'mobile-menu__close-icon' %}
+      <span class="sr-only">{{ 'accessibility.close_menu' | t }}</span>
+    </button>
+    {%- if mobile_menu != blank -%}
+      <nav aria-label="{{ 'accessibility.mobile_navigation' | t }}">
+        <ul class="mobile-menu__list">
+          {%- for link in mobile_menu.links -%}
+            <li class="mobile-menu__item">
+              <a href="{{ link.url }}" class="mobile-menu__link">{{ link.title }}</a>
+              {%- if link.links.size > 0 -%}
+                <button
+                  type="button"
+                  class="mobile-menu__toggle"
+                  aria-expanded="false"
+                  aria-controls="MobileSub-{{ section.id }}-{{ forloop.index }}"
+                  data-mobile-sub-toggle
+                >
+                  <span aria-hidden="true" data-symbol>+</span>
+                  <span class="sr-only">{{ 'accessibility.expand' | t: title: link.title }}</span>
+                </button>
+                <ul class="mobile-menu__sub" id="MobileSub-{{ section.id }}-{{ forloop.index }}">
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}" class="mobile-menu__sub-link">{{ child.title }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+    <div class="mobile-menu__footer">
+      {% render 'social-links',
+        class: 'mobile-menu__social',
+        item_class: 'mobile-menu__social-link',
+        icon_class: 'mobile-menu__social-icon'
+      %}
+      <a href="{{ routes.root_url }}" class="mobile-menu__logo">
+        {%- render 'logo', width: 90 -%}
+      </a>
+    </div>
+  </div>
+  <div class="mobile-menu__overlay" data-mobile-menu-close aria-hidden="true"></div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu",
+      "info": "3 levels: top links (NEW ARRIVALS, SHOP BY STYLE…) > mega menu columns (SHOP, HEELS…) > column links. A top link whose children have no children shows a single column."
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile menu",
+      "info": "Optional. Defaults to the main menu (2 levels shown)."
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "\"Help?\" link",
+      "info": "Defaults to /pages/contact."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons in the top bar",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Announcement text, logo and social links live in Theme settings. Add \"Mega menu image\" blocks to show image tiles that change as customers hover the menu links."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel_image",
+      "name": "Mega menu middle image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Title of the top link this panel belongs to, e.g. SHOP BY STYLE.",
+          "default": "SHOP BY STYLE"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "480 x 440px"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        }
+      ]
+    },
+    {
+      "type": "link_image",
+      "name": "Mega menu image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Menu link",
+          "info": "Title of the column link that shows this image on hover, e.g. Low Heels. Use \"Column > Link\" to disambiguate, e.g. HEELS > Shop All.",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "480 x 440px"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Defaults to the menu link."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_middle",
+          "label": "Hide the middle image for this link",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

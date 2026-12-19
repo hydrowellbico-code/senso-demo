@@ -1,0 +1,113 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-content-slider.js' | asset_url }}" defer="defer"></script>
+
+<section class="cp cp-cards">
+  <div class="cp-slider" role="region" aria-label="{{ section.settings.label | escape }}" data-card-slider>
+    <div class="cp-slider__track" data-slider-track>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign subject = block.settings.subject | default: block.settings.title | url_encode | replace: '+', '%20'
+          assign apply_url = block.settings.link
+          if apply_url == blank
+            assign apply_url = 'mailto:' | append: section.settings.email | append: '?subject=' | append: subject
+          endif
+        -%}
+        <div class="cp-slider__slide" {{ block.shopify_attributes }}>
+          <div class="cp-card">
+            <div class="cp-card__section">
+              <h3 class="cp-card__title">{{ block.settings.title | escape }}</h3>
+              <p class="cp-card__text">{{ block.settings.text | escape }}</p>
+              <a href="{{ apply_url }}" class="cp-card__more" title="{{ section.settings.button_label | escape }}">
+                {{- section.settings.button_label | escape -}}
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <ul class="cp-slider__dots">
+        {%- for block in section.blocks -%}
+          <li>
+            <button
+              type="button"
+              aria-label="{{ 'general.slide_of' | t: index: forloop.index, count: forloop.length }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-slider-dot="{{ forloop.index0 }}"
+            ></button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Job cards",
+  "tag": "div",
+  "class": "section-job-cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Open positions"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Application email",
+      "default": "enquiries@senso.com.au"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Apply"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "job",
+      "name": "Job",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Job title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Describe the position."
+        },
+        {
+          "type": "text",
+          "id": "subject",
+          "label": "Email subject",
+          "info": "Defaults to the title."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Apply link",
+          "info": "Replaces the email link."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Job cards",
+      "blocks": [
+        { "type": "job" },
+        { "type": "job" },
+        { "type": "job" }
+      ]
+    }
+  ]
+}
+{% endschema %}

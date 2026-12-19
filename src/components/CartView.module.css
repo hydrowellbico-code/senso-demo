@@ -1,0 +1,506 @@
+/* page-cart.php — values mirror the live theme rules (app.css / custom.css / Foundation) for .shopping-bag-section. */
+
+/* .page-content > .row.show-for-large > .columns > hr.clear-line (1px rule under the nav row). */
+.clearRow {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.clearLine {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.section {
+  padding-bottom: 80px;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* .columns.large-9 */
+.column {
+  flex: 0 0 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+/* .row.section-heading > .columns.large-10.text-center */
+.heading {
+  margin: 0 -15px;
+  padding: 70px 15px 35px;
+  text-align: center;
+}
+
+.heading h2 {
+  margin-bottom: 0.2em;
+}
+
+.heading p {
+  margin: 0 0 16px;
+}
+
+.rule {
+  clear: both;
+  max-width: var(--container);
+  height: 0;
+  margin: 20px auto;
+  border: 0;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+/* Theme .button inside the bag: 15px side padding. */
+.button {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* .button.small.hollow — "Back to shop" */
+.hollow,
+.hollow:hover,
+.hollow:focus-visible {
+  border: 1px solid #e7e7e7;
+  background-color: transparent;
+  color: #000;
+}
+
+.hollow:hover,
+.hollow:focus-visible {
+  border-color: #000;
+}
+
+/* WooCommerce notices: "“Senso Tote” removed. Undo?" */
+.notice {
+  margin-top: 30px;
+  padding: 7px;
+  background: #000;
+  color: #fff;
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.undo {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Empty cart */
+.returnToShop {
+  margin: 0 0 16px;
+}
+
+.returnToShop .button {
+  margin-bottom: 16px;
+}
+
+/* .products-table */
+.table {
+  width: 100%;
+  margin-bottom: 26px;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.table tr {
+  border-bottom: 1px solid #ebebeb;
+}
+
+.table td {
+  padding: 42px 15px 35px;
+  vertical-align: middle;
+}
+
+.table td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.prodImg {
+  display: inline-block;
+  max-width: 190px;
+}
+
+.prodImg img {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: auto;
+}
+
+.prodInfo {
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.prodInfo a {
+  font-size: 16px;
+}
+
+.amount {
+  font-weight: var(--fw-bold);
+}
+
+.prodPrice del {
+  color: #d0021b;
+}
+
+.prodPrice ins {
+  text-decoration: underline;
+}
+
+.heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  color: #000;
+  vertical-align: -0.1em;
+}
+
+.heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* <square-placement> Afterpay messaging (sale rows only). */
+.afterpay {
+  margin: 16px 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.afterpayLogo {
+  white-space: nowrap;
+}
+
+.afterpayLogo svg {
+  display: inline-block;
+  width: 104px;
+  height: 36px;
+  margin: 1px 0;
+  vertical-align: middle;
+}
+
+.afterpayInfo {
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: smaller;
+  line-height: normal;
+}
+
+/* .prod-qty + dropkick select */
+.prodQty {
+  display: flex;
+  align-items: center;
+  padding: 5px 0 5px 12px;
+  border: 1px solid #e7e7e7;
+}
+
+.prodQty > span {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.qtySelect {
+  width: 100%;
+  text-align: left;
+}
+
+.qtySelect > div[role="combobox"] {
+  min-width: 20px;
+  height: 38px;
+  padding: 0 10px;
+  border-left: 1px solid rgba(72, 72, 72, 0.13);
+  font-size: 13px;
+  line-height: 38px;
+}
+
+.qtySelect > div[role="combobox"] svg {
+  right: 3px;
+  width: 8px;
+  height: 5px;
+  margin-top: -2.5px;
+}
+
+.remove {
+  border-bottom: 1px solid;
+}
+
+/* .cart_totals */
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0 -15px;
+}
+
+.shrink,
+.summary {
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin-bottom: 30px;
+  padding: 0 15px;
+}
+
+.summary {
+  order: 2;
+}
+
+.prices {
+  margin: 0 0 16px;
+  list-style: none;
+  font-weight: var(--fw-bold);
+  line-height: 1.6;
+}
+
+.prices li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.prices strong {
+  font-weight: inherit;
+}
+
+.totals .button,
+.mobileBack .button {
+  margin-bottom: 16px;
+}
+
+.hideForMedium {
+  display: none !important;
+}
+
+/* Free tote (.tote-wrapper) */
+.tote {
+  margin-top: 40px;
+  padding: 40px 0;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.toteMessage {
+  margin-bottom: 15px;
+  color: #494949;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.toteUnlocked {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.toteUnlocked img {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+.toteProgress {
+  position: relative;
+  width: 60%;
+  height: 6px;
+  margin: auto auto 25px;
+  background: #eee;
+}
+
+.toteProgress.toteCompleted {
+  width: 50%;
+}
+
+.toteBar {
+  height: 6px;
+  background: #979797;
+  transition: 0.4s;
+}
+
+.toteBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+}
+
+.toteImage img {
+  width: 200px;
+}
+
+.toteContent h4 {
+  margin: 0 0 30px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.toteContent p {
+  margin: 0 0 30px;
+  color: #000;
+  font-size: 13px;
+}
+
+.toteButton {
+  padding: 12px 18px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toteButton:hover {
+  background: #333;
+}
+
+.mobileBack {
+  padding: 0 15px;
+}
+
+@media (min-width: 1024px) {
+  .column {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .heading {
+    padding-left: calc(8.3333% + 15px);
+    padding-right: calc(8.3333% + 15px);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .section {
+    padding-bottom: 8vw;
+  }
+
+  .heading {
+    padding-top: 8vw;
+    padding-bottom: calc(8vw - 30px);
+  }
+
+  .prodImg {
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 960px) {
+  .qtySelect > div[role="combobox"] {
+    min-width: 50px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .hideForMedium {
+    display: inline-block !important;
+  }
+
+  .showForMedium {
+    display: none !important;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .shrink,
+  .summary {
+    flex: 0 0 100%;
+  }
+
+  .table tr {
+    display: block;
+  }
+
+  .table tr::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .table td {
+    display: inline-block;
+    float: left;
+    width: 50%;
+    padding: 15px 7px;
+  }
+
+  .table td:not(.prodImg) {
+    padding-bottom: 0;
+  }
+
+  .table td.prodRemove {
+    padding: 15px 7px;
+  }
+
+  .prodImg {
+    max-width: none;
+  }
+
+  .prodImg a {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tote {
+    margin-top: 0 !important;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .table td.prodQuantity {
+    padding-bottom: 20px;
+  }
+
+  .small12,
+  .totals .hideForMedium {
+    display: none !important;
+  }
+
+  .toteProgress,
+  .toteProgress.toteCompleted {
+    width: 75%;
+  }
+
+  .toteBox {
+    gap: 25px;
+  }
+
+  .toteContent h4 {
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .toteContent p {
+    margin: 0 0 15px;
+    font-size: 12px;
+  }
+
+  .toteButton {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .toteUnlocked {
+    font-size: 12px;
+  }
+}

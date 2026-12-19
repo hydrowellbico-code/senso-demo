@@ -1,0 +1,66 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+<div class="cp">
+  <section class="cp-404">
+    <header>
+      <h1 class="cp-404__title">{{ section.settings.title | escape }}</h1>
+      <h5 class="cp-404__subtitle">{{ section.settings.subtitle | escape }}</h5>
+    </header>
+    <div class="cp-404__actions">
+      {%- if section.settings.button_1_label != blank -%}
+        <a class="cp-button" href="{{ section.settings.button_1_link | default: routes.root_url }}">
+          {{- section.settings.button_1_label | escape -}}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.button_2_label != blank -%}
+        <a class="cp-button cp-button--hollow" href="{{ section.settings.button_2_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.button_2_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "404 page",
+  "tag": "div",
+  "class": "section-main-404",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "404"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "That page can't be found."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "First button label",
+      "default": "Back to Home"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "First button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label",
+      "default": "Shop new arrivals"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link"
+    }
+  ]
+}
+{% endschema %}

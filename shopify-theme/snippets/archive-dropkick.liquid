@@ -1,0 +1,61 @@
+{% doc %}
+  Dropkick-style custom select used by the collection / search toolbars (`.dk-select`).
+
+  @param {string} kind - 'sort' (navigates with ?sort_by=) or 'view' (products per page, handled in JS)
+  @param {string} label - Accessible label
+  @param {string} options - Options as "value::Label" pairs separated by "||"
+  @param {string} current - Selected value
+  @param {string} [class] - Extra class
+
+  @example
+  {% render 'archive-dropkick', kind: 'sort', label: 'Sort', options: 'manual::Default sorting||price-ascending::by price', current: sort_by %}
+{% enddoc %}
+{%- liquid
+  assign pairs = options | split: '||'
+  assign current_label = ''
+  for pair in pairs
+    assign parts = pair | split: '::'
+    if forloop.first
+      assign current_label = parts[1]
+    endif
+  endfor
+  for pair in pairs
+    assign parts = pair | split: '::'
+    if parts[0] == current
+      assign current_label = parts[1]
+    endif
+  endfor
+  assign list_id = 'Dropkick-' | append: kind | append: '-' | append: class | handleize
+-%}
+<div class="dk {{ class }}" data-dropkick="{{ kind }}" data-current="{{ current | escape }}">
+  <button
+    type="button"
+    class="dk__selected"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-label="{{ label | escape }}"
+    aria-controls="{{ list_id }}"
+    data-dropkick-toggle
+  >
+    <span data-dropkick-label>{{ current_label | escape }}</span>
+    <svg class="dk__chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+  </button>
+  <ul class="dk__options" id="{{ list_id }}" role="listbox" aria-label="{{ label | escape }}">
+    {%- for pair in pairs -%}
+      {%- assign parts = pair | split: '::' -%}
+      <li
+        role="option"
+        tabindex="-1"
+        data-value="{{ parts[0] | escape }}"
+        aria-selected="{% if parts[0] == current %}true{% else %}false{% endif %}"
+        {% if parts[0] == current %}
+          class="is-selected"
+        {% endif %}
+      >
+        {{- parts[1] | escape -}}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>

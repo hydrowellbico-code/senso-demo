@@ -1,0 +1,817 @@
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-main-product.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign product_form_id = 'ProductForm-' | append: section.id
+  assign restock_form_id = 'RestockForm-' | append: section.id
+
+  assign size_name = settings.size_option_name | default: 'Size' | downcase
+  assign avail_name = settings.availability_option_name | default: 'Available' | downcase
+  assign now_value = settings.availability_now_value | default: 'Now'
+  assign now_down = now_value | downcase
+
+  assign size_idx = -1
+  assign avail_idx = -1
+  assign colour_idx = -1
+  assign colour_value = ''
+  for option in product.options_with_values
+    assign option_down = option.name | downcase
+    if option_down == size_name
+      assign size_idx = forloop.index0
+    elsif option_down == avail_name
+      assign avail_idx = forloop.index0
+    elsif option_down == 'colour' or option_down == 'color'
+      assign colour_idx = forloop.index0
+      assign colour_value = option.selected_value
+    endif
+  endfor
+
+  assign eyebrow = product.metafields.senso.eyebrow.value | default: product.type
+  assign colour_text = product.metafields.senso.colour.value | default: colour_value
+  assign badge = product.metafields.senso.badge.value
+  assign fit_note = product.metafields.senso.fit_note.value
+
+  if size_idx >= 0
+    assign size_values = product.options_with_values[size_idx].values
+  else
+    assign size_values = '__one__' | split: '|'
+  endif
+
+  assign row_values = now_value | split: '|'
+  if avail_idx >= 0
+    for value in product.options_with_values[avail_idx].values
+      assign value_down = value | downcase
+      if value_down != now_down
+        assign extra = value | split: '|'
+        assign row_values = row_values | concat: extra
+      endif
+    endfor
+  endif
+
+  assign month_names = 'January,February,March,April,May,June,July,August,September,October,November,December' | split: ','
+
+  assign selected_variant = product.selected_variant
+
+  comment
+    Collection used for the breadcrumb and the edge prev/next arrows: the current collection URL context,
+    else the product collection named like the eyebrow, else its first collection.
+  endcomment
+  assign nav_collection = collection
+  if nav_collection == blank
+    assign eyebrow_down = eyebrow | downcase
+    for c in product.collections
+      assign c_down = c.title | downcase
+      if c_down == eyebrow_down
+        assign nav_collection = c
+        break
+      endif
+    endfor
+    if nav_collection == blank
+      assign nav_collection = product.collections.first
+    endif
+  endif
+
+  assign previous_product = nil
+  assign next_product = nil
+  if nav_collection != blank and section.settings.show_prev_next
+    assign list_size = nav_collection.products.size
+    if list_size > 1
+      for item in nav_collection.products
+        if item.id == product.id
+          assign current_index = forloop.index0
+          break
+        endif
+      endfor
+      if current_index != blank
+        assign prev_index = current_index | plus: 1 | modulo: list_size
+        assign next_index = current_index | minus: 1 | plus: list_size | modulo: list_size
+        assign previous_product = nav_collection.products[prev_index]
+        assign next_product = nav_collection.products[next_index]
+      endif
+    endif
+  endif
+-%}
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+<div class="pdp" data-product-section data-section-id="{{ section.id }}" data-product-handle="{{ product.handle }}">
+  {%- if section.settings.show_breadcrumbs -%}
+    <div class="pdp__breadcrumb-wrap">
+      <nav class="pdp__container" aria-label="{{ 'general.breadcrumb' | t }}">
+        <ul class="pdp__breadcrumbs">
+          <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+          {%- if nav_collection != blank -%}
+            <li><a href="{{ nav_collection.url }}">{{ nav_collection.title | escape }}</a></li>
+          {%- endif -%}
+          <li>{{ product.title | escape }}</li>
+        </ul>
+      </nav>
+    </div>
+  {%- endif -%}
+
+  <section class="pdp__section">
+    {%- if previous_product != blank and next_product != blank -%}
+      <div class="pdp__prev-next">
+        <a
+          href="{{ previous_product.url | within: nav_collection }}"
+          rel="next"
+          aria-label="{{ 'products.product.previous_product' | t: title: previous_product.title | escape }}"
+          >&larr;</a
+        >
+        <a
+          href="{{ next_product.url | within: nav_collection }}"
+          rel="prev"
+          aria-label="{{ 'products.product.next_product' | t: title: next_product.title | escape }}"
+          >&rarr;</a
+        >
+      </div>
+    {%- endif -%}
+
+    <div class="pdp__mobile-header">
+      {%- if eyebrow != blank -%}<h5>{{ eyebrow | escape }}</h5>{%- endif -%}
+      <h2 class="pdp__mobile-title">{{ product.title | escape }}</h2>
+      {%- if colour_text != blank -%}<h3>{{ colour_text | escape }}</h3>{%- endif -%}
+      <h4>{% render 'price', product: product, layout: 'product' %}</h4>
+    </div>
+
+    <div class="pdp__row">
+      <div class="pdp__gallery-col">
+        {%- assign images = product.media | where: 'media_type', 'image' -%}
+        {%- if images.size > 0 -%}
+          <div class="pdp-gallery" data-gallery>
+            <div class="pdp-gallery__menu">
+              {%- for media in images -%}
+                <div class="pdp-gallery__thumb">
+                  <button
+                    type="button"
+                    {% if forloop.first %}
+                      class="is-active" aria-current="true"
+                    {% else %}
+                      aria-current="false"
+                    {% endif %}
+                    data-gallery-goto="{{ forloop.index0 }}"
+                    aria-label="{{ 'products.product.show_image' | t: index: forloop.index }}"
+                  >
+                    {{ media | image_url: width: 200 | image_tag: loading: 'lazy', alt: product.title }}
+                  </button>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <div class="pdp-gallery__main">
+              <div class="pdp-gallery__track" data-gallery-track>
+                {%- for media in images -%}
+                  <div class="pdp-gallery__slide" {% unless forloop.first %}aria-hidden="true"{% endunless %}>
+                    <a
+                      href="{{ media | image_url: width: 2400 }}"
+                      data-gallery-zoom="{{ media | image_url: width: 2400 }}"
+                      {% unless forloop.first %}
+                        tabindex="-1"
+                      {% endunless %}
+                    >
+                      {%- liquid
+                        if forloop.first
+                          assign loading = 'eager'
+                          assign priority = 'high'
+                        else
+                          assign loading = 'lazy'
+                          assign priority = 'auto'
+                        endif
+                      -%}
+                      {{
+                        media
+                        | image_url: width: 1200
+                        | image_tag:
+                          widths: '450,600,900,1200',
+                          sizes: '(min-width: 1024px) 450px, 100vw',
+                          loading: loading,
+                          fetchpriority: priority,
+                          alt: product.title
+                      }}
+                    </a>
+                  </div>
+                {%- endfor -%}
+              </div>
+              <button type="button" class="pdp-gallery__open-zoom" data-gallery-fullscreen>
+                <img src="{{ 'product-fullscreen.webp' | asset_url }}" alt="" width="16" height="16">
+                {{ 'products.product.view_fullscreen' | t }}
+              </button>
+            </div>
+
+            <div
+              class="pdp-zoom"
+              role="dialog"
+              aria-modal="true"
+              aria-label="{{ 'products.product.fullscreen_image' | t }}"
+              hidden
+              data-zoom-modal
+            >
+              <button type="button" class="pdp-zoom__close" data-zoom-close>
+                <img src="{{ 'product-exit-fullscreen.webp' | asset_url }}" alt="" width="25" height="25">
+                <span>{{ 'products.product.exit_fullscreen' | t }}</span>
+              </button>
+              <div class="pdp-zoom__stage" data-zoom-stage>
+                <img alt="{{ product.title | escape }}" width="1200" height="1200" draggable="false" data-zoom-image>
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'pdp__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="pdp__info-col">
+        <div class="pdp-info">
+          <div class="pdp-info__header">
+            {%- if eyebrow != blank -%}<h5 class="pdp-info__eyebrow">{{ eyebrow | escape }}</h5>{%- endif -%}
+            <h1 class="pdp-info__title">{{ product.title | escape }}</h1>
+            {%- if colour_text != blank -%}<h3 class="pdp-info__colour">{{ colour_text | escape }}</h3>{%- endif -%}
+            <h4 class="pdp-info__price">{% render 'price', product: product, layout: 'product' %}</h4>
+          </div>
+
+          {%- if badge != blank -%}
+            <div class="pdp-info__badge">{{ badge | escape }}</div>
+          {%- endif -%}
+
+          {%- if fit_note != blank -%}
+            <div class="pdp-info__fit">
+              <img src="{{ 'product-fit-icon.svg' | asset_url }}" alt="" width="22" height="22">
+              <p>{{ fit_note | escape }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- form 'product', product, id: product_form_id, class: 'pdp-form', novalidate: 'novalidate', data-product-form: '', data-product-title: product.title -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{% if selected_variant %}{{ selected_variant.id }}{% endif %}"
+              data-variant-input
+            >
+
+            <div class="pdp-sizes">
+              {%- for row in row_values -%}
+                {%- liquid
+                  assign row_down = row | downcase
+                  if forloop.first
+                    assign row_label = 'products.product.available_now' | t
+                    assign row_preorder = false
+                  else
+                    assign month_raw = row | replace: '/', ' ' | replace: '-', ' ' | split: ' ' | first
+                    assign month_num = month_raw | plus: 0
+                    if month_num >= 1 and month_num <= 12
+                      assign month_index = month_num | minus: 1
+                      assign month_label = month_names[month_index]
+                    else
+                      assign month_label = month_raw | capitalize
+                    endif
+                    assign row_label = 'products.product.preorder_row' | t: month: month_label
+                    assign row_preorder = true
+                  endif
+                -%}
+                <div class="pdp-sizes__row" role="radiogroup" aria-label="{{ row_label | escape }}">
+                  <h5 class="pdp-sizes__label">{{ row_label }}</h5>
+                  <ul class="pdp-sizes__list">
+                    {%- for size in size_values -%}
+                      {%- liquid
+                        assign match = nil
+                        for v in product.variants
+                          if size_idx >= 0
+                            if v.options[size_idx] != size
+                              continue
+                            endif
+                          endif
+                          if avail_idx >= 0
+                            assign v_avail = v.options[avail_idx] | downcase
+                            if v_avail != row_down
+                              continue
+                            endif
+                          endif
+                          if colour_idx >= 0
+                            if v.options[colour_idx] != colour_value
+                              continue
+                            endif
+                          endif
+                          assign match = v
+                          break
+                        endfor
+
+                        assign enabled = false
+                        if match and match.available
+                          assign enabled = true
+                        endif
+
+                        assign size_down = size | downcase
+                        if size == '__one__' or size_down == 'one-size' or size_down == 'one size' or size_down == 'os'
+                          assign size_label = 'products.product.one_size' | t
+                          assign is_wide = true
+                        else
+                          assign size_label = size
+                          assign is_wide = false
+                        endif
+
+                        assign is_checked = false
+                        if selected_variant and match and selected_variant.id == match.id and enabled
+                          assign is_checked = true
+                        endif
+                      -%}
+                      <li class="pdp-sizes__size{% unless enabled %} is-out{% endunless %}{% if is_checked %} is-checked{% endif %}{% if is_wide %} is-wide{% endif %}">
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked="{{ is_checked }}"
+                          {% if enabled %}
+                            data-variant-id="{{ match.id }}"
+                          {% else %}
+                            disabled
+                          {% endif %}
+                          data-preorder="{{ row_preorder }}"
+                          data-size="{{ size_label | escape }}"
+                        >
+                          {{- size_label | escape -}}
+                        </button>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- if forloop.first -%}
+                    <p class="pdp-sizes__tooltip" hidden data-size-warning>
+                      {{ 'products.product.size_required' | t }}
+                    </p>
+                  {%- endif -%}
+                  {%- if forloop.last and section.settings.show_restock -%}
+                    <p class="pdp-sizes__restock">
+                      {{ 'products.product.restock_prompt' | t }} <br>
+                      <button type="button" class="pdp-link" data-restock-open>
+                        {{ 'products.product.restock_link' | t }}
+                      </button>
+                    </p>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <p class="pdp-info__error" hidden data-form-error role="alert"></p>
+            <div class="pdp-info__actions">
+              <button
+                type="submit"
+                name="add"
+                class="pdp-info__add{% unless selected_variant %} is-disabled{% endunless %}"
+                aria-disabled="{% if selected_variant %}false{% else %}true{% endif %}"
+                data-add-to-cart
+                data-add-button
+              >
+                {{ 'products.product.add_to_cart' | t }}
+              </button>
+              <button
+                type="button"
+                class="pdp-info__wishlist"
+                aria-pressed="false"
+                data-wishlist-toggle="{{ product.handle }}"
+                data-label-add="{{ 'products.product.add_to_wishlist' | t | escape }}"
+                data-label-added="{{ 'products.product.added_to_wishlist' | t | escape }}"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"/>
+                </svg>
+                <span data-wishlist-label>{{ 'products.product.add_to_wishlist' | t }}</span>
+              </button>
+            </div>
+          {%- endform -%}
+
+          {%- if section.settings.show_pickup and section.settings.pickup_text != blank -%}
+            <div class="pdp-info__pickup">
+              <div class="pdp-info__pickup-top">
+                <img src="{{ 'product-pickup-icon.webp' | asset_url }}" alt="" width="25" height="25">
+                <span>{{ section.settings.pickup_text }}</span>
+              </div>
+              {%- if section.settings.pickup_subtext != blank -%}
+                <div class="pdp-info__pickup-sub">{{ section.settings.pickup_subtext | escape }}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          <ul class="pdp-accordion" data-pdp-accordion>
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign panel_id = 'Accordion-' | append: block.id
+                assign body = ''
+                case block.type
+                  when 'details'
+                    assign body = product.description
+                  when 'fit_notes'
+                    assign body = block.settings.content | default: product.metafields.senso.fit_notes.value
+                    if body == blank and block.settings.use_fit_note and fit_note != blank
+                      assign body = '<p>' | append: fit_note | append: '</p>'
+                    endif
+                  when 'size_guide'
+                    assign body = 'size_guide'
+                  when 'rich_text'
+                    assign body = block.settings.content
+                  when 'also_available'
+                    assign body = product.metafields.senso.also_available.value
+                endcase
+              -%}
+              {%- if block.type == '@app' -%}
+                <li class="pdp-accordion__app">{% render block %}</li>
+                {%- continue -%}
+              {%- endif -%}
+              {%- if body == blank -%}{%- continue -%}{%- endif -%}
+              <li
+                class="pdp-accordion__item{% if block.settings.open %} is-active{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                <button
+                  type="button"
+                  class="pdp-accordion__title"
+                  aria-expanded="{{ block.settings.open }}"
+                  aria-controls="{{ panel_id }}"
+                  data-pdp-accordion-toggle
+                >
+                  {{ block.settings.title | escape }}
+                  <svg class="pdp-accordion__chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+                    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                </button>
+                <div id="{{ panel_id }}" class="pdp-accordion__content" {% unless block.settings.open %}hidden{% endunless %}>
+                  {%- case block.type -%}
+                    {%- when 'also_available' -%}
+                      <div class="pdp-accordion__variants">
+                        {%- for item in product.metafields.senso.also_available.value -%}
+                          {%- liquid
+                            assign item_label = item.title
+                            assign item_colour = item.metafields.senso.colour.value
+                            if item_colour != blank
+                              assign item_label = item_label | append: '-' | append: item_colour
+                            endif
+                          -%}
+                          <a href="{{ item.url }}" class="pdp-accordion__variant">
+                            <span class="pdp-accordion__variant-image">
+                              {%- if item.featured_image -%}
+                                {{ item.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}
+                              {%- endif -%}
+                            </span>
+                            <span>{{ item_label | escape }}</span>
+                          </a>
+                        {%- endfor -%}
+                      </div>
+                    {%- when 'size_guide' -%}
+                      <div class="pdp-accordion__html">
+                        {{ block.settings.text | escape }}
+                        <button type="button" class="pdp-accordion__chart-link" data-size-chart-open="{{ block.id }}">
+                          {{- block.settings.link_label | escape -}}
+                        </button>
+                      </div>
+                    {%- else -%}
+                      <div class="pdp-accordion__html">{{ body }}</div>
+                  {%- endcase -%}
+                </div>
+
+                {%- if block.type == 'size_guide' -%}
+                  <dialog
+                    class="pdp-modal pdp-modal--chart"
+                    aria-label="{{ block.settings.chart_title | escape }}"
+                    data-size-chart="{{ block.id }}"
+                  >
+                    <div class="pdp-chart">
+                      <h1>{{ block.settings.chart_title | escape }}</h1>
+                      {%- if block.settings.chart_text != blank -%}
+                        <p>{{ block.settings.chart_text | escape }}</p>
+                      {%- endif -%}
+                      <table class="pdp-chart__table">
+                        <tbody>
+                          {%- assign chart_lines = block.settings.chart | newline_to_br | split: '<br />' -%}
+                          {%- for line in chart_lines -%}
+                            {%- assign line_clean = line | strip -%}
+                            {%- if line_clean == blank -%}{%- continue -%}{%- endif -%}
+                            {%- assign parts = line_clean | split: ':' -%}
+                            <tr>
+                              <td class="pdp-chart__label">{{ parts[0] | strip | escape }}</td>
+                              {%- assign cells = parts[1] | split: ',' -%}
+                              {%- for cell in cells -%}
+                                <td>{{ cell | strip | escape }}</td>
+                              {%- endfor -%}
+                            </tr>
+                          {%- endfor -%}
+                        </tbody>
+                      </table>
+                    </div>
+                    <button type="button" class="pdp-modal__close" aria-label="{{ 'general.close_modal' | t }}" data-modal-close>
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </dialog>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if section.settings.show_zip -%}
+            <div class="pdp-info__payments">
+              <svg class="pdp-info__zip" viewBox="0 0 56 32" role="img" aria-label="zip">
+                <path d="M3 8h14.5v4.6L9.4 21.2h8.4V26H2.6v-4.6l8.1-8.6H3z" fill="#1a0826"/>
+                <path d="M20.5 8h10.2v18H20.5z" fill="#aa8fff"/>
+                <path d="M20.5 8h10.2v18H20.5z" fill="none" stroke="#1a0826" stroke-width="2.6"/>
+                <path d="M34 8h4.7v1.9C40.1 8.4 42 7.6 44.3 7.6c4.9 0 8.4 3.8 8.4 9.4s-3.5 9.4-8.4 9.4c-2.3 0-4.2-.8-5.6-2.2V31H34zm4.7 9c0 3 2 5 4.6 5s4.5-2 4.5-5-1.9-5-4.5-5-4.6 2-4.6 5z" fill="#1a0826"/>
+              </svg>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- if section.settings.show_restock -%}
+    <dialog class="pdp-modal pdp-modal--restock" aria-label="{{ 'products.product.restock_heading' | t | escape }}" data-restock-modal>
+      <h3>{{ 'products.product.restock_heading' | t }}</h3>
+      <button type="button" class="pdp-modal__close" aria-label="{{ 'general.close_modal' | t }}" data-modal-close>
+        <span aria-hidden="true">&times;</span>
+      </button>
+      {%- form 'contact', id: restock_form_id, class: 'pdp-restock', data-restock-form: '' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="pdp-restock__thanks" data-restock-posted>
+            {{ 'products.product.restock_thanks' | t: title: product.title }}
+          </p>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="pdp-restock__errors" data-restock-posted>{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          {%- assign size_list_id = 'RestockSizes-' | append: section.id -%}
+          <input type="hidden" name="contact[subject]" value="Restock alert: {{ product.title | escape }}">
+          <input
+            type="text"
+            name="contact[product]"
+            value="{{ product.title | escape }}"
+            readonly
+            aria-label="{{ 'products.product.restock_product' | t }}"
+          >
+          <input
+            class="is-half"
+            type="text"
+            name="contact[size]"
+            placeholder="{{ 'products.product.restock_size' | t }}"
+            list="{{ size_list_id }}"
+            required
+            aria-label="{{ 'products.product.size' | t }}"
+          >
+          <datalist id="{{ size_list_id }}">
+            {%- for size in size_values -%}
+              {%- unless size == '__one__' -%}<option value="{{ size | escape }}"></option>{%- endunless -%}
+            {%- endfor -%}
+          </datalist>
+          <input
+            class="is-half"
+            type="text"
+            name="contact[colour]"
+            value="{{ colour_text | escape }}"
+            placeholder="{{ 'products.product.restock_colour' | t }}"
+            readonly
+            aria-label="{{ 'products.product.restock_colour' | t }}"
+          >
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ 'products.product.restock_email' | t }}"
+            autocomplete="email"
+            required
+            aria-label="{{ 'products.product.restock_email' | t }}"
+          >
+          <input
+            type="text"
+            name="contact[first_name]"
+            placeholder="{{ 'products.product.restock_first_name' | t }}"
+            autocomplete="given-name"
+            required
+            aria-label="{{ 'products.product.restock_first_name' | t }}"
+          >
+          <label class="pdp-restock__check">
+            <input type="checkbox" name="contact[newsletter]" value="yes">
+            {{ 'products.product.restock_newsletter' | t }}
+          </label>
+          <button type="submit" class="pdp-restock__submit">{{ 'products.product.restock_submit' | t }}</button>
+        {%- endif -%}
+      {%- endform -%}
+    </dialog>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "div",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prev_next",
+      "label": "Show previous / next product arrows",
+      "info": "Steps through the product's collection.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Restock alert"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_restock",
+      "label": "Show \"Set a restock alert\"",
+      "info": "Requests are sent through the store contact form.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Pickup"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pickup",
+      "label": "Show pickup line",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "pickup_text",
+      "label": "Pickup text",
+      "default": "Pickup available at our <a href=\"/pages/sydney-boutique\">Paddington Boutique</a>"
+    },
+    {
+      "type": "text",
+      "id": "pickup_subtext",
+      "label": "Pickup subtext",
+      "default": "Free – usually ready next business day"
+    },
+    {
+      "type": "header",
+      "content": "Payments"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_zip",
+      "label": "Show Zip logo",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "details",
+      "name": "Product details",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows the product description."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Product details"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "fit_notes",
+      "name": "Fit notes",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Fit notes"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "info": "Leave empty to use the senso.fit_notes metafield."
+        },
+        {
+          "type": "checkbox",
+          "id": "use_fit_note",
+          "label": "Fall back to the fit note (senso.fit_note)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "size_guide",
+      "name": "Size guide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Size guide"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "View the"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "international size guide."
+        },
+        {
+          "type": "text",
+          "id": "chart_title",
+          "label": "Chart heading",
+          "default": "Sizing Chart"
+        },
+        {
+          "type": "textarea",
+          "id": "chart_text",
+          "label": "Chart text",
+          "default": "If you are in between sizes we recommend sizing up to the nearest whole size (unless otherwise stated in product details)"
+        },
+        {
+          "type": "textarea",
+          "id": "chart",
+          "label": "Chart rows",
+          "info": "One row per line: LABEL: value, value, value",
+          "default": "SENSO/EUR: 35, 35.5, 36, 36.5, 37, 37.5, 38, 38.5, 39, 39.5, 40, 40.5, 41, 41.5, 42, 42.5, 43, 43.5, 44\nAUS: 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13\nUS: 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14\nUK: 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11\ncm: 22.8, 23.1, 23.5, 23.8, 24.1, 24.5, 24.8, 25.1, 25.4, 25.7, 26, 26.7, 27.1, 27.5, 27.9, 28.3, 28.7, 29.1, 29.5"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "rich_text",
+      "name": "Rich text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shipping & Returns"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Delivery is FREE worldwide (excluding Sale & warehouse Sale purchases)</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "also_available",
+      "name": "Also available in",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Lists the products of the senso.also_available metafield (list of products)."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Also Available In"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": true
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

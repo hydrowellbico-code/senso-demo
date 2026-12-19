@@ -1,0 +1,16 @@
+{% doc %}
+  "HOME > CURRENT" trail used at the top of the content pages.
+
+  @param {string} current - Current page label
+
+  @example
+  {% render 'content-breadcrumb', current: page.title %}
+{% enddoc %}
+<nav aria-label="{{ 'general.breadcrumb' | t }}">
+  <ul class="cp-breadcrumbs">
+    <li>
+      <a href="{{ routes.root_url }}" title="{{ shop.name | escape }}" class="cp-underline">{{ 'general.home' | t }}</a>
+    </li>
+    <li aria-current="page">{{ current | escape }}</li>
+  </ul>
+</nav>

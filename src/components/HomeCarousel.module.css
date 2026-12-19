@@ -1,0 +1,84 @@
+.root {
+  --show: 1;
+  --center: 0px;
+}
+
+.list {
+  overflow: hidden;
+  padding: 0 var(--center);
+  touch-action: pan-y;
+}
+
+.track {
+  display: flex;
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 calc(100% / var(--show));
+  min-width: 0;
+}
+
+/* Theme `.custom-prev` / `.custom-next`: positioned against the enclosing section. */
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  margin-top: -12.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.arrow img {
+  width: 25px;
+}
+
+.prev {
+  left: 29px;
+}
+
+.next {
+  right: 28px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  display: flex;
+  align-items: center;
+  margin: 0 3px;
+}
+
+.dots button {
+  display: block;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  cursor: pointer;
+  opacity: 0.23;
+}
+
+.dots .dotActive button {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .prev {
+    left: 8px;
+  }
+
+  .next {
+    right: 8px;
+  }
+}

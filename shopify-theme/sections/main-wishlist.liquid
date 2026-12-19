@@ -1,0 +1,49 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+
+{%- assign shop_url = section.settings.shop_url | default: routes.all_products_collection_url -%}
+<section class="archive archive--wishlist">
+  <header class="archive__header">
+    <h1 class="archive__title">{{ section.settings.title | default: page.title | escape }}</h1>
+  </header>
+  <div class="archive__container">
+    <hr class="archive__line">
+    <div class="archive-wishlist">
+      <div class="wishlist-grid" data-wishlist-grid></div>
+      <div class="archive-wishlist__empty" data-wishlist-empty hidden>
+        <p>{{ section.settings.empty_text | escape }}</p>
+        <a href="{{ shop_url }}" class="archive-wishlist__button">{{ 'cart.return_to_shop' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "tag": "div",
+  "class": "section-main-wishlist",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Products saved with \"Add to wishlist\" (stored in the visitor's browser)."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Wishlist"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty text",
+      "default": "No products added to the wishlist"
+    },
+    {
+      "type": "url",
+      "id": "shop_url",
+      "label": "\"Return to shop\" link"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,204 @@
+/* Mirrors `.arrival-prods > .columns` (theme app.css / app-fix.css / custom.css). */
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--font-book);
+  text-align: center;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 10px 10px 0;
+  border: 1px solid transparent;
+  background-color: #fff;
+  color: #0a0a0a;
+  transition: all 0.4s ease;
+}
+
+/* Home sliders: `.arrivals-section .card` keeps its bottom padding and the 1rem `.card` margin. */
+.slider {
+  margin-bottom: 1rem;
+  padding-bottom: 10px;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 5px;
+  background: #000;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.42;
+  text-transform: uppercase;
+}
+
+/* Sizes in stock, revealed on hover (`.sizes-tip`). */
+.sizesTip {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  z-index: 4;
+  padding: 10px;
+  background-color: #eee;
+  font-size: 14px;
+  line-height: 1.42;
+  opacity: 0;
+  transition: all 500ms;
+}
+
+.sizesTip div {
+  padding: 2px 0;
+}
+
+.thumb {
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.thumb img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.thumbHover {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: #fff;
+  opacity: 0;
+  transition: all 0.5s ease-in;
+}
+
+.thumbHover img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card:hover .thumbHover,
+.card:hover .sizesTip {
+  opacity: 1;
+}
+
+.card:hover .thumb.hasHover {
+  opacity: 0;
+  transition: all 0.1s ease-in;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  padding: 35px 0 20px;
+}
+
+.title {
+  flex-grow: 1;
+  margin: 0 0 8px;
+  font-family: var(--font-book);
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.price {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #695b5b;
+}
+
+.amount {
+  white-space: nowrap;
+}
+
+.price del {
+  padding-left: 3px;
+  color: #695b5b;
+}
+
+.price ins {
+  color: #d0021b;
+  text-decoration: none;
+}
+
+.currency {
+  margin-left: 5px;
+  font-size: 13px;
+  color: #c5c5c5;
+}
+
+.quickView {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  border: 1px solid transparent;
+  background: #fff;
+  color: #000;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 11px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.quickView:hover {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 767px) {
+  .card,
+  .slider {
+    padding: 0;
+  }
+
+  .badge {
+    left: 0;
+  }
+
+  .sizesTip,
+  .thumbHover {
+    top: 0;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .item {
+    font-size: 13px;
+  }
+
+  .section {
+    padding: 20px 0 5px;
+  }
+
+  .sizesTip {
+    font-size: 13px;
+  }
+
+  .price {
+    font-size: 13px;
+  }
+}

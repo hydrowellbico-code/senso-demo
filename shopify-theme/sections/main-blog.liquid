@@ -1,0 +1,96 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <section class="cp-grid">
+    <div class="cp-main">
+      {% render 'content-breadcrumb', current: blog.title %}
+      <div class="cp-content">
+        <h2 class="cp-title">{{ blog.title | escape }}</h2>
+        {%- paginate blog.articles by section.settings.articles_per_page -%}
+          <ul class="cp-articles">
+            {%- for article in blog.articles -%}
+              <li class="cp-article-card">
+                {%- if article.image -%}
+                  <a href="{{ article.url }}" class="cp-article-card__media" tabindex="-1">
+                    {{ article.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 640px) 260px, 100vw' }}
+                  </a>
+                {%- endif -%}
+                <div class="cp-article-card__body">
+                  <h3 class="cp-article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+                  <p class="cp-meta">{{ article.published_at | time_tag: format: 'date' }}</p>
+                  <div class="cp-rich">
+                    {%- if article.excerpt != blank -%}
+                      {{ article.excerpt }}
+                    {%- else -%}
+                      <p>{{ article.content | strip_html | truncatewords: 40 }}</p>
+                    {%- endif -%}
+                  </div>
+                  <a href="{{ article.url }}" class="cp-card__more">{{ 'blogs.article.read_more' | t }}</a>
+                </div>
+              </li>
+            {%- else -%}
+              <li class="cp-rich"><p>{{ 'blogs.article.empty' | t }}</p></li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav aria-label="{{ 'general.pagination' | t }}">
+              <ul class="cp-pagination">
+                {%- for part in paginate.parts -%}
+                  <li>
+                    {%- if part.is_link -%}
+                      <a href="{{ part.url }}">{{ part.title }}</a>
+                    {%- elsif part.title == paginate.current_page -%}
+                      <span class="is-current" aria-current="page">{{ part.title }}</span>
+                    {%- else -%}
+                      <span>{{ part.title }}</span>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    </div>
+    <div class="cp-aside">
+      <aside class="cp-sidebar">
+        {%- if blog.all_tags.size > 0 -%}
+          <div class="cp-widget">
+            <h4 class="cp-widget__title">{{ section.settings.tags_title | escape }}</h4>
+            <ul class="cp-widget__list">
+              {%- for tag in blog.all_tags -%}
+                <li>{{ tag | link_to_tag: tag | replace: '<a ', '<a class="cp-underline" ' }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "div",
+  "class": "section-main-blog",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "tags_title",
+      "label": "Tags heading",
+      "default": "Topics"
+    }
+  ]
+}
+{% endschema %}

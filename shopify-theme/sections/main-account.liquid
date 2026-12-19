@@ -1,0 +1,89 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <section class="cp-grid">
+    <div class="cp-main">
+      {%- assign crumb = 'customer.account.title' | t -%}
+      {% render 'content-breadcrumb', current: crumb %}
+      <div class="cp-content">
+        <h2 class="cp-title">{{ 'customer.account.title' | t }}</h2>
+        {%- assign customer_name = customer.first_name | default: customer.email -%}
+        <p>{{ 'customer.account.welcome' | t: name: customer_name }}</p>
+
+        <h4 class="cp-widget__title">{{ 'customer.account.orders' | t }}</h4>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <table class="acc-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.date' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td data-label="{{ 'customer.orders.order_number' | t }}">
+                      <a href="{{ order.customer_url }}" class="cp-underline">{{ order.name }}</a>
+                    </td>
+                    <td data-label="{{ 'customer.orders.date' | t }}">{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td data-label="{{ 'customer.orders.payment_status' | t }}">{{ order.financial_status_label }}</td>
+                    <td data-label="{{ 'customer.orders.fulfillment_status' | t }}">{{ order.fulfillment_status_label }}</td>
+                    <td data-label="{{ 'customer.orders.total' | t }}">{{ order.total_net_amount | money_with_currency }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+            {%- if paginate.pages > 1 -%}
+              <nav aria-label="{{ 'general.pagination' | t }}">
+                <ul class="cp-pagination">
+                  {%- for part in paginate.parts -%}
+                    <li>
+                      {%- if part.is_link -%}
+                        <a href="{{ part.url }}">{{ part.title }}</a>
+                      {%- elsif part.title == paginate.current_page -%}
+                        <span class="is-current" aria-current="page">{{ part.title }}</span>
+                      {%- else -%}
+                        <span>{{ part.title }}</span>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </nav>
+            {%- endif -%}
+          {%- else -%}
+            <p class="cp-notice">{{ 'customer.account.no_orders' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+
+        <h4 class="cp-widget__title">{{ 'customer.account.details' | t }}</h4>
+        <div class="acc-address">
+          {{ customer.default_address | format_address }}
+          {%- if customer.default_address == blank -%}<p>{{ customer.email }}</p>{%- endif -%}
+          <div class="acc-address__actions">
+            <a href="{{ routes.account_addresses_url }}" class="cp-underline">
+              {{- 'customer.addresses.title' | t }} ({{ customer.addresses_count -}})
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cp-aside">
+      {% render 'customer-account-nav' %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "tag": "div",
+  "class": "section-main-account",
+  "settings": []
+}
+{% endschema %}

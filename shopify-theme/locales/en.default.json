@@ -1,0 +1,377 @@
+{
+  "general": {
+    "page": "Page {{ page }}",
+    "close": "Close",
+    "close_modal": "Close modal",
+    "next": "Next",
+    "previous": "Previous",
+    "home": "Home",
+    "shop": "Shop",
+    "shop_now": "Shop now",
+    "continue_shopping": "Continue shopping",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pagination",
+    "slide_of": "{{ index }} of {{ count }}",
+    "carousel": "Carousel",
+    "view_styles": "View styles",
+    "loading": "Loading…"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "expand": "Expand {{ title }}",
+    "collapse": "Collapse {{ title }}",
+    "main_navigation": "Main navigation",
+    "mobile_navigation": "Mobile navigation",
+    "external_link": "Opens in a new window"
+  },
+  "header": {
+    "help": "Help?",
+    "sign_in": "Sign in",
+    "my_account": "My account",
+    "wishlist": "Wishlist",
+    "search": "Search",
+    "search_site": "Search site",
+    "cart_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    }
+  },
+  "mini_cart": {
+    "empty": "No items have been added to your cart",
+    "checkout": "proceed to checkout",
+    "shop_now": "shop now",
+    "remove": "Remove {{ title }}"
+  },
+  "added_to_cart": {
+    "title": "{{ title }} was successfully added to your cart.",
+    "continue": "Continue shopping",
+    "view_cart": "View cart & checkout",
+    "close": "Close Accessible Modal",
+    "error": "Sorry, this item could not be added to your cart."
+  },
+  "country_popup": {
+    "title": "Select your country:",
+    "text_html": "You can choose to visit your local site, or <br>continue to SENSO Australia.",
+    "region": "Region",
+    "go": "Go"
+  },
+  "footer": {
+    "instagram": "Instagram",
+    "copyright": "© {{ year }} {{ shop }}"
+  },
+  "afterpay": {
+    "line": "Shop now, pay later with",
+    "more": "Find out more",
+    "title": "Buy now. Pay later. Interest-free.",
+    "perk_1_title": "Pay over time",
+    "perk_1_text": "Pay in 4 simple installments over 8 weeks",
+    "perk_2_title": "No hidden fees",
+    "perk_2_text": "100% interest-free. No extras. No catches.",
+    "perk_3_title": "No card application",
+    "perk_3_text": "No lengthy application. Instant approval online",
+    "checkout": "Simply select Afterpay at checkout.",
+    "terms": "Terms & Conditions apply"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "subscribe": "Sign up",
+    "success": "Thank you for subscribing! Check your inbox for your 10% off code."
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "adding": "Adding…",
+      "pre_order": "Pre-order",
+      "pre_order_for": "Pre-order for {{ month }} delivery",
+      "pre_order_label": "Pre-order: {{ month }}",
+      "coming_soon": "Coming soon",
+      "available_now": "Available now",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "select_size": "Select size",
+      "size": "Size",
+      "size_required": "Please select a size to continue.",
+      "size_chart": "Size chart",
+      "add_to_wishlist": "Add to wishlist",
+      "remove_from_wishlist": "Remove from wishlist",
+      "added_to_wishlist": "Added to wishlist",
+      "restock_alert": "Restock alert",
+      "restock_title": "Notify me when back in stock",
+      "restock_text": "Enter your email and we'll let you know as soon as this size is back.",
+      "restock_submit": "Notify me",
+      "restock_success": "Thanks! We'll email you when it's back in stock.",
+      "pickup_text": "Free click & collect from our Sydney boutique",
+      "pickup_available": "Pickup available at {{ location }}",
+      "pickup_unavailable": "Pickup currently unavailable at {{ location }}",
+      "fit_note": "Fit: {{ note }}",
+      "description": "Description",
+      "details": "Details",
+      "shipping_returns": "Shipping & returns",
+      "quick_view": "Quick view",
+      "view_details": "View full details",
+      "price_from": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "original_price": "Original price was: ",
+      "currency_suffix": "AUD",
+      "quantity": {
+        "label": "Quantity",
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity"
+      },
+      "placeholder_title": "Product title",
+      "you_may_also_like": "You may also like",
+      "share": "Share",
+      "media_position": "Item {{ index }} of {{ count }}",
+      "zoom": "Zoom picture",
+      "previous_product": "Previous product: {{ title }}",
+      "next_product": "Next product: {{ title }}",
+      "show_image": "Show image {{ index }}",
+      "view_fullscreen": "View fullscreen",
+      "fullscreen_image": "Fullscreen image",
+      "exit_fullscreen": "Exit Fullscreen",
+      "preorder_row": "Pre-order for a {{ month }} delivery",
+      "one_size": "One Size",
+      "restock_prompt": "Don't have your size?",
+      "restock_link": "Set a restock alert",
+      "restock_heading": "Get restock alert",
+      "restock_thanks": "Thanks! We'll email you as soon as {{ title }} is back in your size.",
+      "restock_product": "Product",
+      "restock_size": "Select size*",
+      "restock_colour": "Colour",
+      "restock_email": "Email address*",
+      "restock_first_name": "First name*",
+      "restock_newsletter": "Subscribe to our newsletter"
+    }
+  },
+  "collections": {
+    "title": "All collections",
+    "empty": "No products were found matching your selection.",
+    "sort_by": "Sort by",
+    "filter": "Filter",
+    "clear_all": "Clear all",
+    "apply": "Apply",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "load_more": "Load more",
+    "per_page": "{{ count }} per page",
+    "view_all": "All",
+    "view": "View",
+    "sort": "Sort",
+    "sort_default": "Default sorting",
+    "sort_popularity": "by popularity",
+    "sort_newness": "by newness",
+    "sort_price_ascending": "by price: low to high",
+    "sort_price_descending": "by price: high to low",
+    "sort_newest": "Newest first",
+    "sort_oldest": "Oldest first"
+  },
+  "cart": {
+    "title": "Your shopping bag",
+    "your_shopping_bag": "Your shopping bag",
+    "empty": "Your cart is currently empty.",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "remove": "Remove",
+    "update": "Update cart",
+    "proceed_to_checkout": "Proceed to checkout",
+    "checkout": "Checkout",
+    "back_to_shop": "Back to shop",
+    "return_to_shop": "Return to shop",
+    "shipping": "Shipping",
+    "shipping_calculated": "Calculated at checkout",
+    "taxes_included": "Tax included. Shipping calculated at checkout.",
+    "taxes_excluded": "Taxes and shipping calculated at checkout.",
+    "note_label": "Order note",
+    "discount": "Discount",
+    "error": "There was an error while updating your cart. Please try again.",
+    "gift_add": "+ or add to cart for {{ price }}",
+    "gift_remaining": "You're {{ amount }} away from your free gift",
+    "gift_unlocked": "Congratulations! You unlocked your free gift",
+    "qty": "Qty",
+    "remove_item": "Remove {{ title }}",
+    "size_label": "Size {{ size }}",
+    "gift_add_free": "Add to cart for free",
+    "gift_added": "Congratulations! You added a {{ title }}",
+    "add_to_wishlist": "Add to wishlist",
+    "afterpay": "or 4 interest-free payments of {{ amount }} with",
+    "afterpay_more": "Afterpay information",
+    "removed": "“{{ title }}” removed.",
+    "undo": "Undo?"
+  },
+  "search": {
+    "title": "Search",
+    "results_for": "Search results for “{{ terms }}”",
+    "placeholder": "Search",
+    "submit": "Search",
+    "no_results": "No products were found matching your selection.",
+    "results_count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtitle": "Oops! That page can’t be found.",
+      "text": "It looks like nothing was found at this location.",
+      "back": "Back to shop"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "My account",
+      "details": "Account details",
+      "orders": "Orders",
+      "addresses": "Addresses",
+      "logout": "Log out",
+      "return": "Back to my account",
+      "no_orders": "No order has been made yet.",
+      "links": "Account Links",
+      "welcome": "Hello {{ name }}"
+    },
+    "login": {
+      "title": "Login",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot_password": "Forgot your password?",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue",
+      "have_account": "Have an account?",
+      "intro": "Please log in to your account using the form below.",
+      "create_account": "Create an account",
+      "new_customer": "New Customer",
+      "guest_text": "Enter your email address to proceed to checkout as a guest.",
+      "guest_updates": "Sign up for news and updates.",
+      "next": "Next"
+    },
+    "register": {
+      "title": "Register",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Register",
+      "have_account": "Already have an account? Sign in"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "text": "Lost your password? Please enter your email address. You will receive a link to create a new password via email.",
+      "submit": "Reset password",
+      "cancel": "Cancel",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "password": "New password",
+      "password_confirm": "Confirm password",
+      "submit": "Save password",
+      "text": "Enter a new password for your account."
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "submit": "Activate account",
+      "cancel": "Decline invitation",
+      "text": "Create your password to activate your account."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date": "Placed on {{ date }}",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "cancelled": "Order cancelled on {{ date }}"
+    },
+    "orders": {
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total"
+    },
+    "addresses": {
+      "title": "Your addresses",
+      "add_new": "Add a new address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?",
+      "default": "Default",
+      "set_default": "Set as default address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country",
+      "province": "State",
+      "zip": "Postcode",
+      "phone": "Phone",
+      "save": "Save address",
+      "update": "Update address",
+      "cancel": "Cancel"
+    }
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "submit": "Send",
+    "success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "subject": "Subject",
+    "send_copy": "Send me a copy of the message",
+    "submit_form": "Submit",
+    "call": "Call {{ name }}",
+    "email_to": "Email {{ name }}"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your wishlist is currently empty.",
+    "remove": "Remove"
+  },
+  "gift_cards": {
+    "title": "Your {{ value }} gift card for {{ shop }}",
+    "code": "Gift card code",
+    "use_at_checkout": "Use this code at checkout to redeem your gift card.",
+    "expired": "This gift card has expired.",
+    "disabled": "This gift card is disabled.",
+    "expires_on": "Expires on {{ expires_on }}",
+    "shop_link": "Start shopping",
+    "print": "Print",
+    "add_to_apple_wallet": "Add to Apple Wallet"
+  },
+  "password": {
+    "title": "Opening soon",
+    "enter_password": "Enter store using password",
+    "password": "Password",
+    "submit": "Enter",
+    "store_owner_html": "Are you the store owner? <a href=\"/admin\">Log in here</a>",
+    "signup": "Be the first to know when we launch."
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read more",
+      "empty": "There are no articles yet."
+    }
+  }
+}

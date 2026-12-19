@@ -1,0 +1,31 @@
+{% doc %}
+  Instagram / Pinterest / TikTok / Facebook icon list (top bar, footer, mobile drawer).
+  Links come from Theme settings > Social media; empty links are skipped.
+
+  @param {string} [class] - Class of the <ul>
+  @param {string} [item_class] - Class of each <a>
+  @param {string} [icon_class] - Class of each <svg>
+
+  @example
+  {% render 'social-links', class: 'header__social', item_class: 'header__social-link', icon_class: 'header__social-icon' %}
+{% enddoc %}
+{%- liquid
+  assign networks = 'instagram,pinterest,tiktok,facebook' | split: ','
+  assign names = 'Instagram,Pinterest,TikTok,Facebook' | split: ','
+-%}
+<ul class="{{ class }}">
+  {%- for network in networks -%}
+    {%- liquid
+      assign key = 'social_' | append: network | append: '_link'
+      assign url = settings[key]
+    -%}
+    {%- if url != blank -%}
+      <li>
+        <a class="{{ item_class }}" href="{{ url }}" target="_blank" rel="noopener noreferrer" title="{{ names[forloop.index0] }}">
+          {%- render 'icon', icon: network, class: icon_class -%}
+          <span class="sr-only">{{ names[forloop.index0] }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

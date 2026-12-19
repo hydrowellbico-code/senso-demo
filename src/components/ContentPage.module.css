@@ -1,0 +1,388 @@
+/* Shared styles for the CMS / content pages (WordPress "page" templates of the live theme).
+   Grid = Foundation 6 row (1270px max, 15px gutters); medium >= 640px, large >= 1024px. */
+
+.page {
+  font-size: 14px;
+  line-height: 1.42;
+  color: #000;
+}
+
+.row {
+  max-width: 1270px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* hr.clear-line under the main nav (desktop only) */
+.clearLine {
+  display: none;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+@media (min-width: 1024px) {
+  .clearLine {
+    display: block;
+  }
+}
+
+/* ---------- breadcrumbs ---------- */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #979797;
+  text-transform: uppercase;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: ">";
+  margin: 0 6px;
+  color: #cacaca;
+}
+
+/* ---------- underline link (theme .link-underline) ---------- */
+.linkUnderline {
+  position: relative;
+  display: inline-block;
+}
+
+.linkUnderline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(1);
+  transition: transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.linkUnderline:hover::before {
+  visibility: hidden;
+  transform: scaleX(0);
+}
+
+/* ---------- two-column content section (content + v-delim sidebar) ---------- */
+.contentSection .grid {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1270px;
+  margin: 0 auto;
+}
+
+.main {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0 15px;
+}
+
+.aside {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0 15px;
+  border-top: 1px solid rgba(151, 151, 151, 0.26);
+}
+
+@media (min-width: 1024px) {
+  .main {
+    flex-basis: 66.6667%;
+    max-width: 66.6667%;
+  }
+
+  .aside {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+    border-top: 0;
+    border-left: 1px solid rgba(151, 151, 151, 0.26);
+  }
+}
+
+.content {
+  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding-right: 70px;
+    padding-bottom: 100px;
+  }
+}
+
+/* h2.page-title.margin-top-3 */
+.pageTitle {
+  margin: 16px 0 0.5em;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 2.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+@media (min-width: 640px) {
+  .pageTitle {
+    font-size: 2.4em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pageTitle {
+    margin-top: 3rem;
+    font-size: 3.4em;
+  }
+}
+
+/* ---------- sidebar widgets ---------- */
+.sidebar {
+  padding: 30px 0;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    padding: 105px 0 100px 55px;
+  }
+}
+
+.widget {
+  margin-bottom: 50px;
+}
+
+.widget:last-child {
+  margin-bottom: 0;
+}
+
+.widgetTitle {
+  margin: 0 0 1em;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .widgetTitle {
+    margin-bottom: 40px;
+  }
+}
+
+.widgetList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widgetList li {
+  padding: 5px 0;
+  line-height: 1.6;
+}
+
+.widgetListTight li {
+  padding: 0 0 5px;
+  line-height: 1.2em;
+}
+
+/* ---------- rich text (CMS "normal-content") ---------- */
+.rich {
+  font-size: 14px;
+  line-height: 1.42;
+}
+
+@media (max-width: 639px) {
+  .page,
+  .rich {
+    font-size: 13px;
+  }
+}
+
+.rich :global(h4) {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.rich :global(p) {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.rich :global(ul) {
+  margin: 0 0 1rem 1.25rem;
+  padding: 0;
+  list-style: disc;
+  line-height: 1.6;
+}
+
+.rich :global(li) {
+  margin: 0;
+}
+
+.rich :global(a) {
+  color: inherit;
+}
+
+/* Global .link-underline draws the 1px ::before rule; inside copy it keeps the paragraph line height. */
+.rich :global(a.link-underline) {
+  line-height: inherit;
+}
+
+/* ---------- buttons ---------- */
+.button {
+  display: inline-block;
+  margin: 0;
+  padding: 17px 30px 15px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: #282828;
+  color: #fefefe;
+  font-family: var(--font-book);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+/* Theme: .button { letter-spacing: 0 } below 640px */
+@media (max-width: 639.98px) {
+  .button {
+    letter-spacing: 0;
+  }
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: #808080;
+  color: #fff;
+}
+
+.buttonHollow {
+  border-color: #e7e7e7;
+  background-color: transparent;
+  color: #000;
+  font-weight: 400;
+}
+
+/* ---------- form controls ---------- */
+.input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0 0 7px;
+  padding: 10px 20px;
+  border: 1px solid #e7e7e7;
+  border-radius: 0;
+  background-color: #fff;
+  box-shadow: none;
+  color: #000;
+  font-family: var(--font-book);
+  font-size: 13px;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: #3b3738;
+  opacity: 1;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #8a8a8a;
+  background-color: #fefefe;
+  box-shadow: 0 0 5px #cacaca;
+  transition: box-shadow 0.5s, border-color 0.25s ease-in-out;
+}
+
+@media (max-width: 639px) {
+  .input {
+    height: 37px;
+  }
+}
+
+/* theme checkbox: native box hidden, 25px square drawn before the label */
+.checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkboxLabel::before {
+  content: "";
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  margin-right: 13px;
+  border: 1px solid #e7e7e7;
+  background: #fff center / 14px no-repeat;
+  transition: all 0.4s;
+}
+
+.checkbox:checked + .checkboxLabel::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5l4 4 8-9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.checkbox:focus-visible + .checkboxLabel::before {
+  border-color: #8a8a8a;
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 14px 18px;
+  border: 1px solid #e7e7e7;
+  background: #fafafa;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- full-width text band (section.pay-aftp.full-width-text) ---------- */
+.band {
+  padding: 14px 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .band {
+    padding: 44px 0;
+    font-size: 16px;
+  }
+}
+
+.band h6 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.band p {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}

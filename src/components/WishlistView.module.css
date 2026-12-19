@@ -1,0 +1,109 @@
+/* YITH "traditional" wishlist table (table.shop_table.wishlist_table) inside .shopping-bag-section. */
+.table {
+  width: 100%;
+  margin-bottom: 30px;
+  border-collapse: collapse;
+  font-size: 11.2px;
+  line-height: 1.42;
+}
+
+/* Foundation thead/tbody: 1px #f1f1f1 frame. */
+.table thead,
+.table tbody {
+  border: 1px solid #f1f1f1;
+}
+
+.table thead {
+  background: #f8f8f8;
+  color: #0a0a0a;
+}
+
+.table th {
+  padding: 16px 12px;
+  border-top: 1px solid #e7e7e7;
+  background: #f4f4f4;
+  font-weight: var(--fw-bold);
+  text-align: center;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.table th.name {
+  text-align: left;
+}
+
+.table td {
+  padding: 16px 12px;
+  background: #fff;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table td.name {
+  text-align: left;
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid #f1f1f1;
+}
+
+.remove {
+  width: 25px;
+}
+
+.thumbnail {
+  width: 80px;
+}
+
+.thumbnail img {
+  width: 56px;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+}
+
+.removeButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.table td.empty {
+  color: #6d6c6c;
+}
+
+.addToCart {
+  padding: 12px 15px;
+  font-size: 11.2px;
+  white-space: nowrap;
+}
+
+.mobileEmpty {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .thumbnail img {
+    width: 40px;
+  }
+
+  .tableEmpty {
+    display: none;
+  }
+
+  /* ul.wishlist_table.mobile > p.wishlist-empty */
+  .mobileEmpty {
+    display: block;
+    margin: 100px 0;
+    text-align: center;
+  }
+
+  /* .yith_wcwl_wishlist_footer > .wishlist-actions */
+  .footer {
+    margin-bottom: 15px;
+  }
+}

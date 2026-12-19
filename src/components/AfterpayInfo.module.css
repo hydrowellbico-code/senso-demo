@@ -1,0 +1,173 @@
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.logo {
+  height: 25px;
+  width: auto;
+  margin: 1px 12px 0 12px;
+}
+
+.more {
+  padding: 0 0 1px;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 99998;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup {
+  position: fixed;
+  z-index: 99999;
+  top: 15%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 535px;
+  margin: 0 auto;
+  height: 545px; /* fixed on live, the text overflows it on phones */
+  padding: 30px 20px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+/* a.ap-close: white bold "X" sitting outside the box, top right. */
+.close {
+  position: absolute;
+  top: 4px;
+  right: -31px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28.4px;
+  cursor: pointer;
+}
+
+/* afterpay-lockup-blackonwhite.svg is 105×66 with the wordmark centred in it. */
+.popupLogo {
+  display: block;
+  width: 98px;
+  height: 20px;
+  margin: 22px auto 39px;
+}
+
+.popupTitle {
+  margin: 15px 0 20px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.perks {
+  display: flex;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+.perks li {
+  flex: 1 1 0;
+  padding: 0 15px;
+}
+
+.perks img {
+  max-width: 105px;
+  margin: 0 auto;
+}
+
+.zip {
+  margin: 0;
+  color: #919191;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.perks h6 {
+  margin: 20px 0 10px;
+  font-size: 11.9px;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.perks p,
+.bottom p {
+  color: #919191;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.bottom {
+  padding-top: 20px;
+}
+
+.bottom p,
+.bottom a {
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .line {
+    font-size: 11px;
+  }
+
+  .logo {
+    height: 13px;
+    margin: 0 7px;
+  }
+}
+
+@media (max-width: 600px) {
+  .popup {
+    max-width: 90%;
+  }
+
+  .close {
+    top: -34px;
+    right: 0;
+  }
+
+  /* The lockup image shrinks to 85×54 here. */
+  .popupLogo {
+    width: 79px;
+    height: 16px;
+    margin: 19px auto 34px;
+  }
+
+  .perks li {
+    padding: 0 5px;
+  }
+
+  .perks img {
+    max-width: 50px;
+  }
+
+  .perks h6 {
+    font-size: 10px;
+  }
+
+  .perks p {
+    font-size: 11px;
+    margin-bottom: 0;
+  }
+
+  .popupTitle {
+    max-width: 180px;
+    margin: 15px auto 20px;
+    font-size: 16px;
+  }
+}

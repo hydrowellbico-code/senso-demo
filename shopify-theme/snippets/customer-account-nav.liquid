@@ -1,0 +1,18 @@
+{% doc %}
+  "Account Links" sidebar widget of the logged-in customer pages.
+
+  @example
+  {% render 'customer-account-nav' %}
+{% enddoc %}
+<aside class="cp-sidebar">
+  <div class="cp-widget">
+    <h4 class="cp-widget__title">{{ 'customer.account.links' | t }}</h4>
+    <ul class="cp-widget__list">
+      <li><a href="{{ routes.account_url }}" class="cp-underline">{{ 'customer.account.orders' | t }}</a></li>
+      <li>
+        <a href="{{ routes.account_addresses_url }}" class="cp-underline">{{ 'customer.account.addresses' | t }}</a>
+      </li>
+      <li><a href="{{ routes.account_logout_url }}" class="cp-underline">{{ 'customer.account.logout' | t }}</a></li>
+    </ul>
+  </div>
+</aside>

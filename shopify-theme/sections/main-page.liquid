@@ -1,0 +1,76 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign menu = section.settings.sidebar_menu
+  if menu == blank
+    assign menu = linklists['important-links']
+  endif
+-%}
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <section class="cp-grid">
+    <div class="cp-main">
+      {%- if section.settings.show_breadcrumbs -%}
+        {% render 'content-breadcrumb', current: page.title %}
+      {%- endif -%}
+      <div class="cp-content">
+        <h2 class="cp-title">{{ page.title | escape }}</h2>
+        <div class="cp-rich">{{ page.content }}</div>
+      </div>
+    </div>
+    {%- if section.settings.show_sidebar -%}
+      <div class="cp-aside">
+        <aside class="cp-sidebar">
+          {%- if menu != blank and menu.links.size > 0 -%}
+            <div class="cp-widget">
+              <h4 class="cp-widget__title">{{ section.settings.sidebar_title | escape }}</h4>
+              <ul class="cp-widget__list">
+                {%- for link in menu.links -%}
+                  <li>
+                    <a href="{{ link.url }}" title="{{ link.title | escape }}" class="cp-underline">
+                      {{- link.title | escape -}}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </aside>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "div",
+  "class": "section-main-page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sidebar",
+      "label": "Show sidebar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sidebar_title",
+      "label": "Sidebar heading",
+      "default": "Important Links"
+    },
+    {
+      "type": "link_list",
+      "id": "sidebar_menu",
+      "label": "Sidebar menu",
+      "info": "Falls back to a menu with the handle \"important-links\"."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+{%- assign lines = section.settings.lines | newline_to_br | split: '<br />' -%}
+<section class="cp cp-band">
+  <div class="cp-row">
+    {%- if section.settings.spacing -%}<div class="cp-band__spacer" aria-hidden="true"></div>{%- endif -%}
+    {%- for line in lines -%}
+      {%- assign line_clean = line | strip -%}
+      {%- if line_clean != blank -%}
+        <h6>{{ line_clean | escape }}</h6>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if section.settings.spacing -%}<div class="cp-band__spacer" aria-hidden="true"></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand statement",
+  "tag": "div",
+  "class": "section-brand-statement",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "lines",
+      "label": "Lines",
+      "info": "One line per row.",
+      "default": "ESTABLISHED IN THE 80s, SENSO IS A FAMILY-OWNED AUSTRALIAN FOOTWEAR BRAND.\nTHREE DECADES ON, SENSO IS STILL THE ‘GO-TO’ LABEL FOR THE STYLE CONSCIOUS."
+    },
+    {
+      "type": "checkbox",
+      "id": "spacing",
+      "label": "Extra spacing above and below",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand statement"
+    }
+  ]
+}
+{% endschema %}

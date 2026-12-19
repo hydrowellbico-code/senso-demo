@@ -1,0 +1,130 @@
+{% doc %}
+  Fields of a customer address form (new or edit).
+
+  @param {object} form - The customer_address form object
+  @param {string} id - Unique suffix for the field ids
+
+  @example
+  {% render 'customer-address-fields', form: form, id: 'new' %}
+{% enddoc %}
+<div class="acc-address-form__row">
+  <div>
+    <label for="AddressFirstName-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.first_name' | t }}</label>
+    <input
+      id="AddressFirstName-{{ id }}"
+      type="text"
+      name="address[first_name]"
+      value="{{ form.first_name }}"
+      placeholder="{{ 'customer.addresses.first_name' | t }}"
+      autocomplete="given-name"
+      class="acc-control"
+    >
+  </div>
+  <div>
+    <label for="AddressLastName-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.last_name' | t }}</label>
+    <input
+      id="AddressLastName-{{ id }}"
+      type="text"
+      name="address[last_name]"
+      value="{{ form.last_name }}"
+      placeholder="{{ 'customer.addresses.last_name' | t }}"
+      autocomplete="family-name"
+      class="acc-control"
+    >
+  </div>
+</div>
+<label for="AddressCompany-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.company' | t }}</label>
+<input
+  id="AddressCompany-{{ id }}"
+  type="text"
+  name="address[company]"
+  value="{{ form.company }}"
+  placeholder="{{ 'customer.addresses.company' | t }}"
+  autocomplete="organization"
+  class="acc-control"
+>
+<label for="AddressAddress1-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.address1' | t }}</label>
+<input
+  id="AddressAddress1-{{ id }}"
+  type="text"
+  name="address[address1]"
+  value="{{ form.address1 }}"
+  placeholder="{{ 'customer.addresses.address1' | t }}"
+  autocomplete="address-line1"
+  class="acc-control"
+>
+<label for="AddressAddress2-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.address2' | t }}</label>
+<input
+  id="AddressAddress2-{{ id }}"
+  type="text"
+  name="address[address2]"
+  value="{{ form.address2 }}"
+  placeholder="{{ 'customer.addresses.address2' | t }}"
+  autocomplete="address-line2"
+  class="acc-control"
+>
+<div class="acc-address-form__row">
+  <div>
+    <label for="AddressCity-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.city' | t }}</label>
+    <input
+      id="AddressCity-{{ id }}"
+      type="text"
+      name="address[city]"
+      value="{{ form.city }}"
+      placeholder="{{ 'customer.addresses.city' | t }}"
+      autocomplete="address-level2"
+      class="acc-control"
+    >
+  </div>
+  <div>
+    <label for="AddressZip-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.zip' | t }}</label>
+    <input
+      id="AddressZip-{{ id }}"
+      type="text"
+      name="address[zip]"
+      value="{{ form.zip }}"
+      placeholder="{{ 'customer.addresses.zip' | t }}"
+      autocomplete="postal-code"
+      autocapitalize="characters"
+      class="acc-control"
+    >
+  </div>
+</div>
+<label for="AddressCountry-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.country' | t }}</label>
+<select
+  id="AddressCountry-{{ id }}"
+  name="address[country]"
+  data-default="{{ form.country }}"
+  data-address-country
+  data-form-id="{{ id }}"
+  autocomplete="country"
+  class="acc-control"
+>
+  {{ all_country_option_tags }}
+</select>
+<div id="AddressProvinceWrap-{{ id }}">
+  <label for="AddressProvince-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.province' | t }}</label>
+  <select
+    id="AddressProvince-{{ id }}"
+    name="address[province]"
+    data-default="{{ form.province }}"
+    autocomplete="address-level1"
+    class="acc-control"
+  ></select>
+</div>
+<label for="AddressPhone-{{ id }}" class="cp-sr-only">{{ 'customer.addresses.phone' | t }}</label>
+<input
+  id="AddressPhone-{{ id }}"
+  type="tel"
+  name="address[phone]"
+  value="{{ form.phone }}"
+  placeholder="{{ 'customer.addresses.phone' | t }}"
+  autocomplete="tel"
+  class="acc-control"
+>
+<div>
+  {{ form.set_as_default_checkbox | replace: '<input ', '<input class="cp-checkbox" ' }}
+  <label for="address_default_address_{{ form.id }}" class="cp-checkbox-label">
+    {{- 'customer.addresses.set_default' | t -}}
+  </label>
+</div>

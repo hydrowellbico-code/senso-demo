@@ -1,0 +1,40 @@
+.section {
+  padding-bottom: 2rem;
+}
+
+.heading {
+  padding: 1.5rem 0 3rem;
+  text-align: center;
+}
+
+@media (min-width: 641px) {
+  .heading {
+    padding: 3rem 0;
+  }
+}
+
+.heading h2 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 2.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .heading h2 {
+    font-size: 2.4em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading h2 {
+    font-size: 3.4em;
+  }
+}
+
+/* .stockists-section a.link-underline { font-size: 9px } also shrinks the breadcrumb "HOME" link. */
+.section nav a {
+  font-size: 9px;
+}

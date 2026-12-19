@@ -1,0 +1,278 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "shop_by_middle": {
+          "type": "panel_image",
+          "settings": {
+            "menu_item": "SHOP BY STYLE",
+            "link": "/collections/fall-winter",
+            "alt": "Fall Winter"
+          }
+        },
+        "tile_new_arrivals": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "New Arrivals",
+            "hide_middle": false
+          }
+        },
+        "tile_best_sellers": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Best Sellers",
+            "hide_middle": false
+          }
+        },
+        "tile_back_in_stock": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Back In Stock",
+            "hide_middle": false
+          }
+        },
+        "tile_signatures": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Signatures",
+            "hide_middle": false
+          }
+        },
+        "tile_occasion": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Occasion",
+            "hide_middle": false
+          }
+        },
+        "tile_for_him": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "For Him",
+            "hide_middle": false
+          }
+        },
+        "tile_shop_shop_all": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "SHOP > Shop All",
+            "hide_middle": false
+          }
+        },
+        "tile_low_heels": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Low Heels",
+            "hide_middle": false
+          }
+        },
+        "tile_strappy_heels": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Strappy Heels",
+            "hide_middle": false
+          }
+        },
+        "tile_court_heels": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Court Heels",
+            "hide_middle": false
+          }
+        },
+        "tile_bridal_heels": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Bridal Heels",
+            "hide_middle": false
+          }
+        },
+        "tile_block_heels": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Block Heels",
+            "hide_middle": false
+          }
+        },
+        "tile_heeled_boots": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Heeled Boots",
+            "hide_middle": false
+          }
+        },
+        "tile_flat_boots": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Flat Boots",
+            "hide_middle": false
+          }
+        },
+        "tile_knee_high_boots": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Knee High Boots",
+            "hide_middle": false
+          }
+        },
+        "tile_chunky_boots": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Chunky Boots",
+            "hide_middle": false
+          }
+        },
+        "tile_flat_sandals": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Flat Sandals",
+            "hide_middle": false
+          }
+        },
+        "tile_slides_and_thongs": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Slides and Thongs",
+            "hide_middle": false
+          }
+        },
+        "tile_ballet_flats": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Ballet Flats",
+            "hide_middle": false
+          }
+        },
+        "tile_loafers": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Loafers",
+            "hide_middle": false
+          }
+        },
+        "tile_sneakers": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Sneakers",
+            "hide_middle": false
+          }
+        },
+        "tile_bags": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Bags",
+            "hide_middle": false
+          }
+        },
+        "tile_belts": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Belts",
+            "hide_middle": false
+          }
+        },
+        "tile_hats": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Hats",
+            "hide_middle": false
+          }
+        },
+        "tile_jewellery": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Jewellery",
+            "hide_middle": false
+          }
+        },
+        "tile_sarongs": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Sarongs",
+            "hide_middle": false
+          }
+        },
+        "tile_sunglasses": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Sunglasses",
+            "hide_middle": false
+          }
+        },
+        "tile_phone_charms": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Phone Charms",
+            "hide_middle": false
+          }
+        },
+        "tile_accessories_shop_all": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "Accessories > Shop all",
+            "hide_middle": false
+          }
+        },
+        "tile_e_gift_cards": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "E-Gift Cards",
+            "hide_middle": false
+          }
+        },
+        "tile_on_sale": {
+          "type": "link_image",
+          "settings": {
+            "menu_item": "On Sale",
+            "hide_middle": false
+          }
+        }
+      },
+      "block_order": [
+        "shop_by_middle",
+        "tile_new_arrivals",
+        "tile_best_sellers",
+        "tile_back_in_stock",
+        "tile_signatures",
+        "tile_occasion",
+        "tile_for_him",
+        "tile_shop_shop_all",
+        "tile_low_heels",
+        "tile_strappy_heels",
+        "tile_court_heels",
+        "tile_bridal_heels",
+        "tile_block_heels",
+        "tile_heeled_boots",
+        "tile_flat_boots",
+        "tile_knee_high_boots",
+        "tile_chunky_boots",
+        "tile_flat_sandals",
+        "tile_slides_and_thongs",
+        "tile_ballet_flats",
+        "tile_loafers",
+        "tile_sneakers",
+        "tile_bags",
+        "tile_belts",
+        "tile_hats",
+        "tile_jewellery",
+        "tile_sarongs",
+        "tile_sunglasses",
+        "tile_phone_charms",
+        "tile_accessories_shop_all",
+        "tile_e_gift_cards",
+        "tile_on_sale"
+      ],
+      "settings": {
+        "menu": "main-menu",
+        "help_link": "/pages/contact",
+        "show_social": true
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

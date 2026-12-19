@@ -1,0 +1,167 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+{%- assign title = section.settings.title | default: page.title -%}
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <section class="cp-grid">
+    <div class="cp-main">
+      {% render 'content-breadcrumb', current: title %}
+      <div class="cp-content cp-boutique__content">
+        <h2 class="cp-title">{{ title | escape }}</h2>
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1600
+            | image_tag:
+              widths: '600,800,1024,1300,1600',
+              sizes: '(min-width: 1270px) 777px, (min-width: 1024px) 66vw, 100vw',
+              loading: 'lazy',
+              class: 'cp-boutique__image'
+          }}
+        {%- elsif section.settings.fallback_asset != blank -%}
+          <img
+            src="{{ section.settings.fallback_asset | asset_url }}"
+            alt="{{ section.settings.image_alt | escape }}"
+            width="1024"
+            height="683"
+            loading="lazy"
+            class="cp-boutique__image"
+          >
+        {%- endif -%}
+        {%- if page.content != blank and section.settings.show_page_content -%}
+          <div class="cp-rich cp-boutique__text">{{ page.content }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="cp-aside cp-boutique__aside">
+      <section class="cp-boutique__hours">
+        <table class="cp-boutique__table">
+          {%- if section.settings.table_caption != blank -%}
+            <caption class="cp-sr-only">{{ section.settings.table_caption | escape }}</caption>
+          {%- endif -%}
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <td>{{ block.settings.day | escape }}</td>
+                <td>{{ block.settings.hours | escape }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </section>
+      {%- if section.settings.address != blank or section.settings.phone != blank -%}
+        <section class="cp-boutique__address">
+          {%- if section.settings.address != blank -%}
+            <h4>{{ section.settings.address | escape }}</h4>
+          {%- endif -%}
+          {%- if section.settings.phone != blank -%}
+            <div>
+              {{ section.settings.phone_label | escape }}
+              <a href="tel:{{ section.settings.phone_link | default: section.settings.phone | remove: ' ' }}">
+                {{- section.settings.phone | escape -}}
+              </a>
+            </div>
+          {%- endif -%}
+        </section>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique hours",
+  "tag": "div",
+  "class": "section-hours-table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "Defaults to the page title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "fallback_asset",
+      "label": "Fallback theme asset",
+      "info": "File name in the theme assets folder, used while no image is picked.",
+      "default": "page-sydney-boutique.webp"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Fallback image alt text",
+      "default": "SENSO Sydney boutique, 22 Glenmore Rd, Paddington"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_content",
+      "label": "Show page content under the image",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "table_caption",
+      "label": "Hours table caption (screen readers)",
+      "default": "Opening hours"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "22 Glenmore Rd, Paddington NSW 2021"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "Phone:"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "(02) 8090 9430"
+    },
+    {
+      "type": "text",
+      "id": "phone_link",
+      "label": "Phone number for the link",
+      "default": "+61280909430"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "day",
+      "name": "Opening hours",
+      "settings": [
+        {
+          "type": "text",
+          "id": "day",
+          "label": "Day",
+          "default": "Monday"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "Hours",
+          "default": "9.30 am – 5:30 pm"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boutique hours",
+      "blocks": [
+        { "type": "day" }
+      ]
+    }
+  ]
+}
+{% endschema %}

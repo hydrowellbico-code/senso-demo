@@ -1,0 +1,166 @@
+{% doc %}
+  Product archive body shared by the collection and search sections: STYLES sidebar (mobile FILTER drawer),
+  View / Sort dropkicks, 4-column product-card grid and pagination.
+
+  @param {product[]} items - Products of the current page
+  @param {string} sort_pairs - Desktop sort options ("value::Label||...")
+  @param {string} mobile_sort_pairs - Mobile sort options
+  @param {string} sort_current - Current sort_by value
+  @param {linklist} [menu] - STYLES menu
+  @param {string} [menu_title] - Sidebar widget title
+  @param {object} paginate - Paginate object
+  @param {string} view_default - Default products per view
+  @param {string} empty_text - Shown when there are no products
+
+  @example
+  {% render 'archive-body', items: collection.products, sort_pairs: pairs, mobile_sort_pairs: mpairs, sort_current: sort_by, menu: menu, menu_title: 'Styles', paginate: paginate, view_default: '24', empty_text: 'None' %}
+{% enddoc %}
+{%- liquid
+  assign view_all_label = 'collections.view_all' | t
+  assign view_pairs = ''
+  assign mobile_view_pairs = ''
+  assign counts = '12,24,36,48,64' | split: ','
+  for count in counts
+    assign count_label = 'collections.per_page' | t: count: count
+    assign view_pairs = view_pairs | append: count | append: '::' | append: count_label | append: '||'
+  endfor
+  assign view_pairs = view_pairs | append: '-1::' | append: view_all_label
+  assign counts = '6,12,24' | split: ','
+  for count in counts
+    assign count_label = 'collections.per_page' | t: count: count
+    unless forloop.first
+      assign mobile_view_pairs = mobile_view_pairs | append: '||'
+    endunless
+    assign mobile_view_pairs = mobile_view_pairs | append: count | append: '::' | append: count_label
+  endfor
+  assign view_label = 'collections.view' | t
+  assign sort_label = 'collections.sort' | t
+-%}
+<div class="archive__container">
+  <hr class="archive__line">
+  <div class="archive__body">
+    <div class="archive__sidebar-col">
+      <div class="archive__filter-pane">
+        <button type="button" class="archive__toggle-filter" aria-expanded="false" data-archive-filter-toggle>
+          {{- 'collections.filter' | t -}}
+        </button>
+        <aside class="archive__sidebar" data-archive-sidebar>
+          {%- if menu != blank and menu.links.size > 0 -%}
+            <section class="archive__widget" data-archive-widget>
+              <h2 class="archive__widget-title">
+                <button type="button" aria-expanded="true" data-archive-widget-toggle>
+                  {{ menu_title | escape }}
+                  <svg class="archive__widget-chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+                    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  </svg>
+                </button>
+              </h2>
+              <ul class="archive__menu">
+                {%- for link in menu.links -%}
+                  <li>
+                    <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>
+                      {{- link.title | escape -}}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </section>
+          {%- endif -%}
+        </aside>
+        <div class="archive__mobile-toolbar">
+          <div class="archive__toolbar-select">
+            <span>{{ view_label }}</span>
+            {% render 'archive-dropkick',
+              kind: 'view',
+              label: view_label,
+              options: mobile_view_pairs,
+              current: '6',
+              class: 'dk--mobile'
+            %}
+          </div>
+          <div class="archive__toolbar-select">
+            <span>{{ sort_label }}</span>
+            {% render 'archive-dropkick',
+              kind: 'sort',
+              label: sort_label,
+              options: mobile_sort_pairs,
+              current: sort_current,
+              class: 'dk--mobile'
+            %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="archive__main-col">
+      <div class="archive__toolbar">
+        <div class="archive__toolbar-select">
+          <span>{{ view_label }}</span>
+          {% render 'archive-dropkick',
+            kind: 'view',
+            label: view_label,
+            options: view_pairs,
+            current: view_default,
+            class: 'dk--desktop'
+          %}
+        </div>
+        <div class="archive__toolbar-select">
+          <span>{{ sort_label }}</span>
+          {% render 'archive-dropkick',
+            kind: 'sort',
+            label: sort_label,
+            options: sort_pairs,
+            current: sort_current,
+            class: 'dk--desktop'
+          %}
+        </div>
+      </div>
+      <hr class="archive__line archive__toolbar-line">
+
+      {%- if items.size > 0 -%}
+        <div
+          class="archive__grid"
+          data-archive-grid
+          data-current-page="{{ paginate.current_page }}"
+          data-pages="{{ paginate.pages }}"
+        >
+          {%- for product in items -%}
+            <div class="archive__col" data-archive-item>
+              {% render 'product-card', product: product, quick_view: true %}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="archive__pagination" aria-label="{{ 'general.pagination' | t }}" data-archive-pagination>
+            <ul>
+              {%- if paginate.previous -%}
+                <li>
+                  <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.previous' | t }}">&larr;</a>
+                </li>
+              {%- endif -%}
+              {%- for part in paginate.parts -%}
+                <li>
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}">{{ part.title }}</a>
+                  {%- elsif part.title == paginate.current_page -%}
+                    <span class="is-current" aria-current="page">{{ part.title }}</span>
+                  {%- else -%}
+                    <span>{{ part.title }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+              {%- if paginate.next -%}
+                <li>
+                  <a href="{{ paginate.next.url }}" aria-label="{{ 'general.next' | t }}">&rarr;</a>
+                </li>
+              {%- endif -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <p class="archive__info">{{ empty_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

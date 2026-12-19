@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-form",
+      "blocks": {
+        "office_1": {
+          "type": "office",
+          "settings": {
+            "title": "Head Office - Australia",
+            "phone": "+61 2 9356 3339",
+            "email": "enquiries@senso.com.au"
+          }
+        },
+        "office_2": {
+          "type": "office",
+          "settings": {
+            "title": "Office - UK",
+            "phone": "+44 208 964 8386",
+            "email": "enquiries@senso.com.au"
+          }
+        },
+        "social_3": {
+          "type": "social",
+          "settings": {
+            "title": "Find us on social"
+          }
+        }
+      },
+      "block_order": [
+        "office_1",
+        "office_2",
+        "social_3"
+      ],
+      "settings": {
+        "title": "Contact Senso",
+        "intro": "<p>We endeavour to respond to all enquiries within 24 hours, Monday to Friday.</p>",
+        "subjects": "Customer Care\nReturns\nMedia Enquiries\nCareers\nGeneral\nOrder information",
+        "success_text": "Thanks for contacting us! We will get in touch with you shortly.",
+        "show_page_content": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

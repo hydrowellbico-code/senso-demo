@@ -1,0 +1,611 @@
+/* WooCommerce product archive of the sensoshoes theme (`.arrivals-section` + `.arrival-prods-container`),
+   used by the collection, search and collections-list sections. */
+.archive {
+  padding-top: 61px;
+  font-size: 14px;
+  line-height: 1.42;
+  color: #000;
+}
+
+.archive__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.archive__header {
+  max-width: 79.375rem;
+  margin: 0 auto;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.archive__title {
+  max-width: 816px;
+  margin: 0 auto 65px;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.archive__title--search {
+  font-size: 15.4px;
+}
+
+.archive__description {
+  max-width: 816px;
+  margin: -50px auto 65px;
+  font-size: 14px;
+}
+
+.archive__description p {
+  margin: 0 0 1em;
+}
+
+.archive__search-form {
+  display: flex;
+  max-width: 420px;
+  margin: -40px auto 50px;
+}
+
+.archive__search-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e7e7e7;
+  border-right: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 13px;
+}
+
+.archive__search-form button {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.archive__container {
+  max-width: 79.375rem;
+  margin: 0 auto;
+}
+
+.archive__line {
+  margin: 0 15px;
+  border: 0;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.archive__body {
+  display: flex;
+}
+
+/* ---------- Sidebar ---------- */
+.archive__sidebar-col {
+  flex: 0 0 auto;
+  margin-bottom: 30px;
+  padding: 0 15px;
+}
+
+.archive__filter-pane {
+  padding-top: 15px;
+}
+
+.archive__toggle-filter {
+  display: none;
+}
+
+.archive__sidebar {
+  width: 230px;
+  padding-right: 30px;
+}
+
+.archive__widget-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 13px;
+  text-transform: uppercase;
+}
+
+.archive__widget-title button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 15px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.archive__widget-chevron {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 9px;
+  height: 6px;
+  margin-top: -4px;
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+.archive__widget.is-toggled .archive__widget-chevron {
+  transform: none;
+}
+
+.archive__menu {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.archive__widget.is-toggled .archive__menu {
+  display: none;
+}
+
+.archive__menu a {
+  display: block;
+  font-size: 14px;
+  line-height: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.archive__menu a:hover {
+  text-decoration: underline;
+}
+
+.archive__mobile-toolbar {
+  display: none;
+}
+
+/* ---------- Toolbar ---------- */
+.archive__main-col {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+.archive__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px 12px 45px;
+}
+
+.archive__toolbar-select {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid #e7e7e7;
+  font-size: 13px;
+}
+
+.archive__toolbar-select > .dk {
+  margin-left: 15px;
+}
+
+.archive__toolbar-line {
+  margin: 0 15px;
+}
+
+/* ---------- Dropkick ---------- */
+.dk {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.5em;
+}
+
+.dk__selected {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 2px 25px 0 12px;
+  border: 0;
+  border-left: 1px solid #e7e7e7;
+  border-radius: 0;
+  background-color: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 13px;
+  line-height: 36px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.dk__selected:focus-visible {
+  outline: 1px solid #8a8a8a;
+}
+
+.dk__chevron {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 9px;
+  height: 6px;
+  margin-top: -2px;
+}
+
+.dk__options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: none;
+  min-width: max-content;
+  max-height: 136.5px;
+  margin: 6px -1px 0 0;
+  padding: 3.25px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  list-style: none;
+  background-color: #fff;
+  border: 1px solid #e7e7e7;
+  text-align: left;
+}
+
+.dk.is-open .dk__options {
+  display: block;
+}
+
+.dk__options li {
+  padding: 0 6.5px;
+  font-size: 13px;
+  line-height: 20.8px;
+  cursor: pointer;
+}
+
+.dk__options li:hover,
+.dk__options li:focus,
+.dk__options .is-selected {
+  background-color: #808080;
+  color: #fff;
+  outline: none;
+}
+
+/* ---------- Grid ---------- */
+.archive__grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 70px;
+}
+
+.archive__col {
+  flex: 0 0 25%;
+  max-width: 25%;
+  min-width: 0;
+  margin-bottom: 40px;
+  padding: 0 15px;
+}
+
+.archive__col[hidden] {
+  display: none;
+}
+
+.archive__info {
+  width: 100%;
+  margin: 20px 0 40px;
+  text-align: center;
+}
+
+.archive__pagination ul {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 60px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.archive__pagination a,
+.archive__pagination span {
+  display: block;
+  min-width: 30px;
+  padding: 4px 8px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.archive__pagination .is-current {
+  background: #000;
+  color: #fff;
+}
+
+.archive__pagination[hidden] {
+  display: none;
+}
+
+/* Collections list tiles */
+.archive--list .archive__grid {
+  padding-top: 50px;
+}
+
+.archive-tile {
+  display: block;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.archive-tile__media {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f6f6f6;
+}
+
+.archive-tile__media img,
+.archive-tile__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.archive-tile:hover .archive-tile__media img {
+  transform: scale(1.05);
+}
+
+.archive-tile__title {
+  display: block;
+  margin-top: 15px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.archive-tile__count {
+  display: block;
+  font-size: 12px;
+  color: #979797;
+}
+
+@media screen and (max-width: 1023px) {
+  .archive {
+    padding-top: 4.5vw;
+  }
+
+  .archive__title {
+    margin-bottom: 4.5vw;
+  }
+
+  .archive__sidebar {
+    width: 200px;
+  }
+
+  .archive__toolbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .archive__toolbar-select > .dk {
+    margin-left: 5px;
+  }
+
+  .archive__col {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .archive {
+    font-size: 13px;
+    padding-top: 4.5vw;
+  }
+
+  .archive__title {
+    margin-top: 20px;
+    font-size: 24px;
+  }
+
+  .archive__title--search {
+    font-size: 14.3px;
+  }
+
+  .archive__description {
+    margin-top: 0;
+  }
+
+  .archive__search-form {
+    margin-top: 0;
+  }
+
+  .archive__line,
+  .archive__toolbar {
+    display: none;
+  }
+
+  .archive__body {
+    flex-direction: column;
+  }
+
+  .archive__sidebar-col {
+    width: 100%;
+  }
+
+  .archive__toggle-filter {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8.4px;
+    border: 1px solid transparent;
+    background-color: #282828;
+    color: #fefefe;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .archive__sidebar {
+    display: none;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 20px 20px 15px;
+    border: 1px solid #e7e7e7;
+    background: #fff;
+  }
+
+  .archive__sidebar.is-open {
+    display: block;
+  }
+
+  .archive__widget {
+    margin-bottom: 10px;
+    padding: 0.8em 13px 0.6em;
+    border: 1px solid #e7e7e7;
+  }
+
+  .archive__widget-title {
+    letter-spacing: 0;
+  }
+
+  .archive__widget-title button {
+    padding: 0;
+  }
+
+  .archive__widget-chevron {
+    right: 0;
+    transform: none;
+  }
+
+  /* In the mobile filter pane the widget starts collapsed: "is-toggled" opens it. */
+  .archive__menu {
+    display: none;
+    margin: 10px 0 0;
+  }
+
+  .archive__widget.is-toggled .archive__menu {
+    display: block;
+  }
+
+  .archive__widget.is-toggled .archive__widget-chevron {
+    transform: rotate(180deg);
+  }
+
+  .archive__mobile-toolbar {
+    display: flex;
+  }
+
+  .archive__mobile-toolbar .archive__toolbar-select {
+    flex: 0 0 calc(50% - 4px);
+    padding: 6px 8px;
+  }
+
+  .archive__mobile-toolbar .archive__toolbar-select + .archive__toolbar-select {
+    margin-left: 8px;
+  }
+
+  .archive__mobile-toolbar .archive__toolbar-select > span {
+    display: none;
+  }
+
+  .archive__mobile-toolbar .archive__toolbar-select > .dk {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 5px;
+  }
+
+  .dk--mobile .dk__selected {
+    border-left: 0;
+    padding: 4px 20px 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .dk--mobile .dk__chevron {
+    right: 13px;
+  }
+
+  .archive__grid {
+    padding-top: 6vw;
+  }
+
+  .archive__col {
+    margin-bottom: 0;
+  }
+
+  .archive--list .archive__col {
+    margin-bottom: 30px;
+  }
+}
+
+/* Wishlist page (grid filled by theme.js) */
+.archive--wishlist {
+  padding-bottom: 40px;
+}
+
+.archive-wishlist {
+  padding: 70px 15px 0;
+}
+
+.archive-wishlist__empty {
+  padding: 60px 15px 20px;
+  text-align: center;
+}
+
+.archive-wishlist__empty[hidden] {
+  display: none;
+}
+
+.archive-wishlist__empty p {
+  margin: 0 0 30px;
+}
+
+.archive-wishlist__button {
+  display: inline-block;
+  padding: 17px 30px 15px;
+  background-color: #282828;
+  color: #fefefe;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.archive-wishlist__button:hover {
+  background-color: #808080;
+}
+
+@media screen and (max-width: 639px) {
+  .archive-wishlist {
+    padding-top: 6vw;
+  }
+}

@@ -1,0 +1,58 @@
+.accordion {
+  list-style: none;
+  margin: 0;
+}
+
+.item {
+  border-top: 1px solid rgba(151, 151, 151, 0.11);
+}
+
+.item:last-child {
+  border-bottom: 1px solid rgba(151, 151, 151, 0.11);
+}
+
+.title {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 19px 0;
+  border: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-book);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 2px;
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 7px;
+  height: 5px;
+  margin-top: -5px;
+  transition: transform 0.2s;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.content {
+  padding-bottom: 19px;
+}
+
+.list {
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.list li {
+  margin-bottom: 5px;
+}

@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "title": "404",
+        "subtitle": "That page can't be found.",
+        "button_1_label": "Back to Home",
+        "button_2_label": "Shop new arrivals",
+        "button_2_link": "shopify://collections/new-arrivals"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

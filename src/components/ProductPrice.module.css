@@ -1,0 +1,24 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sale {
+  text-decoration: none;
+  color: #d0021b;
+}
+
+.regular {
+  padding-left: 3px;
+  color: #695b5b;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

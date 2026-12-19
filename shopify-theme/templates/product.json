@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "details": {
+          "type": "details",
+          "settings": {
+            "title": "Product details",
+            "open": false
+          }
+        },
+        "fit_notes": {
+          "type": "fit_notes",
+          "settings": {
+            "title": "Fit notes",
+            "content": "",
+            "use_fit_note": true,
+            "open": false
+          }
+        },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "title": "Size guide",
+            "text": "View the",
+            "link_label": "international size guide.",
+            "chart_title": "Sizing Chart",
+            "chart_text": "If you are in between sizes we recommend sizing up to the nearest whole size (unless otherwise stated in product details)",
+            "chart": "SENSO/EUR: 35, 35.5, 36, 36.5, 37, 37.5, 38, 38.5, 39, 39.5, 40, 40.5, 41, 41.5, 42, 42.5, 43, 43.5, 44\nAUS: 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13\nUS: 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14\nUK: 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11\ncm: 22.8, 23.1, 23.5, 23.8, 24.1, 24.5, 24.8, 25.1, 25.4, 25.7, 26, 26.7, 27.1, 27.5, 27.9, 28.3, 28.7, 29.1, 29.5",
+            "open": false
+          }
+        },
+        "shipping": {
+          "type": "rich_text",
+          "settings": {
+            "title": "Shipping & Returns",
+            "content": "<p>Delivery is FREE worldwide (excluding Sale & warehouse Sale purchases)</p><p>FULL PRICED ITEMS are eligible for a refund/exchange.</p><p>SALE ITEMS are eligible for store credit/exchange.</p><p>SAMPLE SALE ITEMS are not eligible for returns.</p><p>If you would like to initiate a return at your own expense please email us at <a href=\"mailto:enquiries@senso.com.au\">enquiries@senso.com.au</a> within 7 days of receiving your purchase.</p><p><a href=\"/pages/shipping-and-returns\">Read full terms & conditions</a></p>",
+            "open": false
+          }
+        },
+        "also_available": {
+          "type": "also_available",
+          "settings": {
+            "title": "Also Available In",
+            "open": true
+          }
+        }
+      },
+      "block_order": [
+        "details",
+        "fit_notes",
+        "size_guide",
+        "shipping",
+        "also_available"
+      ],
+      "settings": {
+        "show_breadcrumbs": true,
+        "show_prev_next": true,
+        "show_restock": true,
+        "show_pickup": true,
+        "pickup_text": "Pickup available at our <a href=\"/pages/sydney-boutique\">Paddington Boutique</a>",
+        "pickup_subtext": "Free – usually ready next business day",
+        "show_zip": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4,
+        "intent": "related"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

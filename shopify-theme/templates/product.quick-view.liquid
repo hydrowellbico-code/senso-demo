@@ -1,0 +1,153 @@
+{%- layout none -%}
+{%- comment -%}
+  Quick view body, fetched by theme.js from /products/<handle>?view=quick-view and injected into #QuickView.
+  Each size radio carries the variant to add when it is in stock ("Now") and, failing that, the pre-order variant.
+{%- endcomment -%}
+{%- liquid
+  assign size_name = settings.size_option_name | default: 'Size' | downcase
+  assign avail_name = settings.availability_option_name | default: 'Available' | downcase
+  assign now_value = settings.availability_now_value | default: 'Now' | downcase
+  assign size_index = -1
+  assign avail_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == size_name
+      assign size_index = forloop.index0
+    elsif option_name == avail_name
+      assign avail_index = forloop.index0
+    endif
+  endfor
+  if size_index < 0 and product.has_only_default_variant == false and avail_index != 0
+    assign size_index = 0
+  endif
+  assign eyebrow = product.metafields.senso.fit_note.value
+  assign colour = product.metafields.senso.colour.value
+  assign fallback_month = product.metafields.senso.preorder_month.value
+  assign image = product.featured_media.preview_image
+-%}
+<div class="quick-view__content" data-quick-view-content>
+  <div class="quick-view__images">
+    <a href="{{ product.url }}">
+      {%- if image -%}
+        {{ image | image_url: width: 600 | image_tag: alt: product.title, widths: '300,600', sizes: '280px' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'quick-view__placeholder' }}
+      {%- endif -%}
+    </a>
+  </div>
+  <div class="quick-view__summary">
+    {%- if product.vendor != blank and product.vendor != shop.name -%}
+      <h5 class="quick-view__eyebrow">{{ product.vendor | escape }}</h5>
+    {%- endif -%}
+    <h1 class="quick-view__name">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h1>
+    {%- if colour != blank -%}
+      <h3 class="quick-view__colour">{{ colour | escape }}</h3>
+    {%- endif -%}
+    <h4 class="quick-view__price">
+      {%- render 'price', product: product, layout: 'product' -%}
+    </h4>
+
+    <form
+      action="{{ routes.cart_add_url }}"
+      method="post"
+      class="quick-view__form"
+      data-product-form
+      data-product-title="{{ product.title | escape }}"
+      data-requires-size="{% if size_index >= 0 %}true{% else %}false{% endif %}"
+    >
+      <input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="utf8" value="✓">
+      <input
+        type="hidden"
+        name="id"
+        value="{% if size_index < 0 %}{{ product.selected_or_first_available_variant.id }}{% endif %}"
+        data-variant-input
+      >
+      <input type="hidden" name="quantity" value="1">
+
+      {%- if size_index >= 0 -%}
+        <div class="quick-view__variations">
+          <h5 class="quick-view__label">{{ 'products.product.select_size' | t }}</h5>
+          <ul class="quick-view__sizes">
+            {%- for value in product.options_with_values[size_index].values -%}
+              {%- liquid
+                assign now_id = ''
+                assign pre_id = ''
+                assign pre_month = ''
+                for v in product.variants
+                  if v.available and v.options[size_index] == value
+                    if avail_index < 0
+                      if now_id == ''
+                        assign now_id = v.id
+                      endif
+                    else
+                      assign v_avail = v.options[avail_index] | downcase
+                      if v_avail == now_value
+                        if now_id == ''
+                          assign now_id = v.id
+                        endif
+                      elsif pre_id == ''
+                        assign pre_id = v.id
+                        assign pre_month = v.options[avail_index]
+                      endif
+                    endif
+                  endif
+                endfor
+                if pre_month == '' and fallback_month != blank
+                  assign pre_month = fallback_month
+                endif
+                assign size_available = false
+                if now_id != '' or pre_id != ''
+                  assign size_available = true
+                endif
+                assign input_id = 'qv-size-' | append: product.id | append: '-' | append: forloop.index
+              -%}
+              <li{% unless size_available %} class="is-disabled"{% endunless %}>
+                <input
+                  type="radio"
+                  name="qv-size-{{ product.id }}"
+                  id="{{ input_id }}"
+                  value="{{ value | escape }}"
+                  data-variant-now="{{ now_id }}"
+                  data-variant-preorder="{{ pre_id }}"
+                  data-preorder-month="{{ pre_month | escape }}"
+                  {% unless size_available %}
+                    disabled
+                  {% endunless %}
+                >
+                <label for="{{ input_id }}">{{ value | escape }}</label>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <p class="quick-view__tooltip" data-size-warning hidden>{{ 'products.product.size_required' | t }}</p>
+          <p
+            class="quick-view__preorder"
+            data-preorder-note
+            data-template="{{ 'products.product.pre_order_label' | t: month: '[month]' | escape }}"
+            data-coming-soon="{{ 'products.product.coming_soon' | t | escape }}"
+            hidden
+          ></p>
+        </div>
+      {%- endif -%}
+
+      {%- if product.available -%}
+        <button
+          type="submit"
+          class="quick-view__button{% if size_index >= 0 %} is-disabled{% endif %}"
+          data-add-button
+        >
+          {{- 'products.product.add_to_cart' | t -}}
+        </button>
+      {%- else -%}
+        <button type="button" class="quick-view__button is-disabled" disabled>
+          {{- 'products.product.sold_out' | t -}}
+        </button>
+      {%- endif -%}
+    </form>
+    {%- if eyebrow != blank -%}
+      <p class="quick-view__fit">{{ 'products.product.fit_note' | t: note: eyebrow }}</p>
+    {%- endif -%}
+  </div>
+</div>

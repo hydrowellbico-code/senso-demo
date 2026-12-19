@@ -1,0 +1,291 @@
+{%- comment -%}
+  Shipping confirmation — Senso art direction.
+  Paste into: Settings > Notifications > Customer notifications > Shipping confirmation > Edit code.
+  Variant titles are expected as "Colour / Size / Available" (the Available option is "Now"
+  or an estimated dispatch such as "11/2026"); a line-item property named "Available" also works.
+{%- endcomment -%}
+
+{%- assign sans = "Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif" -%}
+{%- assign serif = "'Bodoni 72', Didot, 'Playfair Display', Georgia, serif" -%}
+{%- assign label = "font-family:Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; line-height:16px; letter-spacing:2px; text-transform:uppercase;" -%}
+{%- assign copy = "font-family:Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:13px; line-height:22px; color:#333333;" -%}
+{%- assign rule = '#e7e7e7' -%}
+{%- assign muted = '#777777' -%}
+{%- assign soft = '#f7f7f7' -%}
+{%- assign care_email = 'enquiries@senso.com.au' -%}
+{%- assign tracking_url = fulfillment.tracking_urls.first -%}
+{%- capture preheader -%}Good news — order {{ order_name }} is on its way.{%- endcapture -%}
+{%- capture title -%}Your Senso is on its way{% if customer.first_name != blank %}, {{ customer.first_name }}{% endif %}{%- endcapture -%}
+{%- if fulfillment.item_count < item_count -%}
+  {%- assign intro = 'Part of your order has left our Sydney warehouse. The remaining items, including any pre-order styles, will follow in a separate parcel.' -%}
+{%- else -%}
+  {%- assign intro = 'Your order has left our Sydney warehouse and is with our courier. Follow its journey with the tracking details below.' -%}
+{%- endif -%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="format-detection" content="telephone=no, address=no, email=no">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <title>Order {{ order_name }} shipped</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light only; supported-color-schemes: light only; }
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table { border-collapse:collapse; mso-table-lspace:0; mso-table-rspace:0; }
+    img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; }
+    a { text-decoration:none; }
+    @media (prefers-color-scheme: dark) {
+      .bg-white { background:#ffffff !important; }
+      .bg-soft { background:#f7f7f7 !important; }
+      .bg-black { background:#000000 !important; }
+      .t-black { color:#000000 !important; }
+      .t-white { color:#ffffff !important; }
+    }
+    [data-ogsc] .t-black { color:#000000 !important; }
+    [data-ogsc] .t-white { color:#ffffff !important; }
+    [data-ogsb] .bg-black { background:#000000 !important; }
+    [data-ogsb] .bg-white { background:#ffffff !important; }
+    @media (max-width: 599px) {
+      .container { width:100% !important; }
+      .px { padding-left:20px !important; padding-right:20px !important; }
+      .stack { display:block !important; width:100% !important; box-sizing:border-box !important; padding:0 0 24px 0 !important; }
+      .stack-pad { display:block !important; width:100% !important; box-sizing:border-box !important; padding:18px 22px !important; }
+      .h1 { font-size:17px !important; line-height:26px !important; letter-spacing:2px !important; }
+      .img-cell { width:92px !important; }
+      .img-cell img { width:84px !important; }
+      .nav a { letter-spacing:1px !important; }
+      .btn a { padding:15px 28px !important; }
+    }
+  </style>
+</head>
+<body class="bg-white" style="margin:0; padding:0; background:#ffffff;">
+  <div style="display:none; max-height:0; max-width:0; overflow:hidden; opacity:0; mso-hide:all;">{{ preheader }}&#8202;&zwnj;&nbsp;&#8202;&zwnj;&nbsp;&#8202;&zwnj;&nbsp;&#8202;&zwnj;&nbsp;&#8202;&zwnj;&nbsp;</div>
+
+  <table role="presentation" class="bg-white" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" class="container bg-white" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background:#ffffff;">
+
+          <!-- Announcement bar -->
+          <tr>
+            <td class="bg-black t-white" align="center" bgcolor="#000000" style="background:#000000; padding:11px 16px; {{ label }} font-size:10px; font-weight:600; color:#ffffff;">Free shipping worldwide (exclusions apply)</td>
+          </tr>
+
+          <!-- Wordmark -->
+          <tr>
+            <td align="center" style="padding:34px 24px 26px;">
+              <a href="{{ shop.url }}" class="t-black" style="color:#000000; text-decoration:none;">
+                {%- if shop.email_logo_url != blank -%}
+                  <img src="{{ shop.email_logo_url }}" alt="Senso" width="{{ shop.email_logo_width | default: 170 }}" style="display:block; margin:0 auto; height:auto;">
+                {%- else -%}
+                  <span class="t-black" style="font-family:{{ serif }}; font-size:44px; line-height:46px; font-weight:400; letter-spacing:9px; color:#000000;">SENSO</span>
+                {%- endif -%}
+              </a>
+            </td>
+          </tr>
+
+          <!-- Navigation -->
+          <tr>
+            <td class="px" style="padding:0 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="nav" align="center" style="padding:12px 0; border-top:1px solid {{ rule }}; border-bottom:1px solid {{ rule }}; {{ label }} font-size:10px; font-weight:600;">
+                    <a href="{{ shop.url }}/collections/new-arrivals" class="t-black" style="color:#000000; letter-spacing:2px;">New</a><span style="color:#bbbbbb;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span><a href="{{ shop.url }}/collections/heels" class="t-black" style="color:#000000; letter-spacing:2px;">Heels</a><span style="color:#bbbbbb;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span><a href="{{ shop.url }}/collections/boots" class="t-black" style="color:#000000; letter-spacing:2px;">Boots</a><span style="color:#bbbbbb;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span><a href="{{ shop.url }}/collections/flats" class="t-black" style="color:#000000; letter-spacing:2px;">Flats</a><span style="color:#bbbbbb;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span><a href="{{ shop.url }}/collections/sale" class="t-black" style="color:#000000; letter-spacing:2px;">Sale</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td class="px" align="center" style="padding:44px 56px 40px;">
+              <p style="margin:0 0 14px; {{ label }} color:{{ muted }};">Shipped &nbsp;&middot;&nbsp; {{ order_name }}</p>
+              <h1 class="h1 t-black" style="margin:0 0 18px; font-family:{{ sans }}; font-size:20px; line-height:30px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#000000;">{{ title }}</h1>
+              <p style="margin:0 0 30px; {{ copy }}">{{ intro }}</p>
+              {%- if tracking_url != blank -%}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td class="btn bg-black" align="center" bgcolor="#000000" style="background:#000000;">
+                    <a href="{{ tracking_url }}" class="t-white" style="display:inline-block; padding:16px 42px; font-family:{{ sans }}; font-size:12px; line-height:16px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#ffffff; text-decoration:none;">Track your parcel</a>
+                  </td>
+                </tr>
+              </table>
+              {%- elsif order_status_url != blank -%}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td class="btn bg-black" align="center" bgcolor="#000000" style="background:#000000;">
+                    <a href="{{ order_status_url }}" class="t-white" style="display:inline-block; padding:16px 42px; font-family:{{ sans }}; font-size:12px; line-height:16px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#ffffff; text-decoration:none;">View your order</a>
+                  </td>
+                </tr>
+              </table>
+              {%- endif -%}
+            </td>
+          </tr>
+
+          <!-- Tracking -->
+          {%- if fulfillment.tracking_company != blank or fulfillment.tracking_numbers.size > 0 -%}
+          <tr>
+            <td class="px" style="padding:0 40px 40px;">
+              <table role="presentation" class="bg-soft" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ soft }};">
+                <tr>
+                  {%- if fulfillment.tracking_company != blank -%}
+                  <td class="stack-pad" width="50%" valign="top" style="width:50%; padding:22px 26px; font-family:{{ sans }}; font-size:13px; line-height:20px; color:#000000;">
+                    <p style="margin:0 0 6px; {{ label }} font-size:10px; color:{{ muted }};">Carrier</p>
+                    {{ fulfillment.tracking_company }}
+                  </td>
+                  {%- endif -%}
+                  {%- if fulfillment.tracking_numbers.size > 0 -%}
+                  <td class="stack-pad" width="50%" valign="top" style="width:50%; padding:22px 26px; font-family:{{ sans }}; font-size:13px; line-height:20px; color:#000000;">
+                    <p style="margin:0 0 6px; {{ label }} font-size:10px; color:{{ muted }};">Tracking number</p>
+                    {%- for number in fulfillment.tracking_numbers -%}
+                      {%- assign number_url = fulfillment.tracking_urls[forloop.index0] -%}
+                      {%- if number_url != blank -%}<a href="{{ number_url }}" class="t-black" style="color:#000000; text-decoration:underline;">{{ number }}</a>{%- else -%}{{ number }}{%- endif -%}{%- unless forloop.last -%}<br>{%- endunless -%}
+                    {%- endfor -%}
+                  </td>
+                  {%- endif -%}
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {%- endif -%}
+
+          <!-- Items -->
+          <tr>
+            <td class="px" style="padding:0 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td colspan="3" class="t-black" style="padding:0 0 12px; border-bottom:1px solid {{ rule }}; {{ label }} font-weight:700; color:#000000;">In this parcel</td>
+                </tr>
+                {%- for item in fulfillment.fulfillment_line_items -%}
+                {%- assign line = item.line_item -%}
+                {%- assign v_title = line.variant.title | default: '' -%}
+                {%- assign v_parts = v_title | split: ' / ' -%}
+                {%- assign v_label = v_title -%}
+                {%- assign v_available = '' -%}
+                {%- if v_parts.size >= 3 -%}
+                  {%- assign v_available = v_parts.last -%}
+                  {%- capture v_label -%}{{ v_parts[0] }} / {{ v_parts[1] }}{%- endcapture -%}
+                {%- elsif v_parts.size == 2 and v_parts.last == 'Now' -%}
+                  {%- assign v_label = v_parts.first -%}
+                  {%- assign v_available = 'Now' -%}
+                {%- endif -%}
+                {%- for prop in line.properties -%}
+                  {%- if prop.first == 'Available' and prop.last != blank -%}{%- assign v_available = prop.last -%}{%- endif -%}
+                {%- endfor -%}
+                <tr>
+                  <td class="img-cell" width="120" valign="middle" style="width:120px; padding:20px 16px 20px 0; border-bottom:1px solid {{ rule }};">
+                    {%- if line.image -%}
+                      <img src="{{ line | img_url: '320x' }}" alt="{{ line.title | escape }}" width="104" style="display:block; width:104px; height:auto;">
+                    {%- else -%}
+                      <div class="bg-soft" style="width:104px; height:60px; background:{{ soft }};"></div>
+                    {%- endif -%}
+                  </td>
+                  <td valign="middle" style="padding:20px 12px 20px 0; border-bottom:1px solid {{ rule }};">
+                    <p class="t-black" style="margin:0 0 5px; font-family:{{ sans }}; font-size:12px; line-height:18px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#000000;">{{ line.product.title | default: line.title }}</p>
+                    {%- if v_label != blank and v_label != 'Default Title' -%}
+                      <p style="margin:0 0 4px; font-family:{{ sans }}; font-size:12px; line-height:18px; color:{{ muted }};">{{ v_label }}</p>
+                    {%- endif -%}
+                    <p style="margin:0; font-family:{{ sans }}; font-size:12px; line-height:18px; color:{{ muted }};">Qty: {{ item.quantity }}</p>
+                    {%- if v_available != blank and v_available != 'Now' -%}
+                      <p class="t-black" style="margin:8px 0 0; font-family:{{ sans }}; font-size:10px; line-height:15px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#000000;">Pre-order &mdash; estimated dispatch {{ v_available }}</p>
+                    {%- endif -%}
+                  </td>
+                  <td valign="middle" align="right" class="t-black" style="padding:20px 0; border-bottom:1px solid {{ rule }}; font-family:{{ sans }}; font-size:13px; line-height:18px; font-weight:600; color:#000000; white-space:nowrap;"></td>
+                </tr>
+                {%- endfor -%}
+              </table>
+            </td>
+          </tr>
+
+          <tr><td style="height:44px; line-height:44px; font-size:0;">&nbsp;</td></tr>
+
+          <!-- Address -->
+          {%- if shipping_address -%}
+          <tr>
+            <td class="px" style="padding:0 40px 44px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="font-family:{{ sans }}; font-size:12px; line-height:20px; color:#333333;">
+                    <p class="t-black" style="margin:0 0 10px; {{ label }} font-weight:700; color:#000000;">Delivering to</p>
+                    {{ shipping_address.name }}<br>
+                    {%- if shipping_address.company != blank -%}{{ shipping_address.company }}<br>{%- endif -%}
+                    {{ shipping_address.address1 }}<br>
+                    {%- if shipping_address.address2 != blank -%}{{ shipping_address.address2 }}<br>{%- endif -%}
+                    {{ shipping_address.city }}{% if shipping_address.province_code != blank %} {{ shipping_address.province_code }}{% endif %} {{ shipping_address.zip }}<br>
+                    {{ shipping_address.country }}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {%- endif -%}
+
+          <!-- Returns -->
+          <tr>
+            <td class="px" style="padding:0 40px 44px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding:26px 28px; border:1px solid {{ rule }};">
+                    <p class="t-black" style="margin:0 0 12px; {{ label }} font-weight:700; color:#000000;">Returns &amp; exchanges</p>
+                    <p style="margin:0 0 4px; font-family:{{ sans }}; font-size:12px; line-height:20px; color:#333333;"><strong style="color:#000000;">FULL PRICED ITEMS</strong> are eligible for a refund/exchange.</p>
+                    <p style="margin:0 0 4px; font-family:{{ sans }}; font-size:12px; line-height:20px; color:#333333;"><strong style="color:#000000;">SALE ITEMS</strong> are eligible for store credit/exchange.</p>
+                    <p style="margin:0 0 12px; font-family:{{ sans }}; font-size:12px; line-height:20px; color:#333333;"><strong style="color:#000000;">SAMPLE SALE ITEMS</strong> are not eligible for returns.</p>
+                    <p style="margin:0 0 12px; font-family:{{ sans }}; font-size:12px; line-height:20px; color:#333333;">To initiate a return at your own expense, email <a href="mailto:{{ care_email }}" class="t-black" style="color:#000000; text-decoration:underline;">{{ care_email }}</a> within 7 days of receiving your purchase.</p>
+                    <p style="margin:0; {{ label }} font-size:10px; font-weight:600;"><a href="{{ shop.url }}/pages/shipping-and-returns" class="t-black" style="color:#000000; text-decoration:underline;">Read full terms &amp; conditions</a></p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="px" align="center" style="padding:40px 48px 0; border-top:1px solid {{ rule }};">
+              <p class="t-black" style="margin:0 0 30px; font-family:{{ sans }}; font-size:11px; line-height:20px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:#000000;">Established in the 80s, Senso is a family-owned Australian footwear brand. Three decades on, Senso is still the &lsquo;go-to&rsquo; label for the style conscious.</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" style="padding:0 48px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="stack" width="50%" valign="top" align="center" style="width:50%; padding:0 10px 0 0;">
+                    <p class="t-black" style="margin:0 0 10px; {{ label }} font-size:10px; font-weight:700; color:#000000;">Follow us</p>
+                    <p style="margin:0; {{ label }} font-size:10px; line-height:20px;">
+                      <a href="https://www.instagram.com/senso/" style="color:{{ muted }};">Instagram</a><br>
+                      <a href="https://au.pinterest.com/senso/" style="color:{{ muted }};">Pinterest</a><br>
+                      <a href="https://www.tiktok.com/@sensoshoes" style="color:{{ muted }};">TikTok</a><br>
+                      <a href="https://www.facebook.com/senso.brand/" style="color:{{ muted }};">Facebook</a>
+                    </p>
+                  </td>
+                  <td class="stack" width="50%" valign="top" align="center" style="width:50%; padding:0 0 0 10px;">
+                    <p class="t-black" style="margin:0 0 10px; {{ label }} font-size:10px; font-weight:700; color:#000000;">Customer care</p>
+                    <p style="margin:0; {{ label }} font-size:10px; line-height:20px;">
+                      <a href="{{ shop.url }}/pages/shipping-and-returns" style="color:{{ muted }};">Shipping &amp; Returns</a><br>
+                      <a href="{{ shop.url }}/pages/contact" style="color:{{ muted }};">Contact</a><br>
+                      <a href="{{ shop.url }}/pages/sydney-boutique" style="color:{{ muted }};">Paddington Boutique</a><br>
+                      <a href="mailto:{{ care_email }}" style="color:{{ muted }}; text-transform:none; letter-spacing:0.5px;">{{ care_email }}</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="px" align="center" style="padding:34px 48px 40px;">
+              <p style="margin:0 0 6px; {{ label }} font-size:10px; color:{{ muted }};">&copy; {{ 'now' | date: '%Y' }} Senso</p>
+              <p style="margin:0; font-family:{{ sans }}; font-size:10px; line-height:16px; color:#999999;">Kim Meller Imports Pty Ltd As Trustee For The Kim Meller Family Trust ABN 41226714743</p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

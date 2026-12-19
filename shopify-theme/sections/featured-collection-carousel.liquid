@@ -1,0 +1,125 @@
+{%- comment -%}
+  `.arrivals-section`: big centred heading, subheading, 4-up (2-up on mobile) infinite product slider with
+  outside arrows, CTA button.
+{%- endcomment -%}
+{%- liquid
+  assign collection = section.settings.collection
+  assign heading_link = section.settings.heading_link | default: collection.url
+  assign limit = section.settings.products_to_show
+-%}
+<section class="product-carousel-section" {{ section.shopify_attributes }}>
+  <div class="product-carousel-section__intro">
+    {%- if section.settings.heading != blank -%}
+      {%- if heading_link != blank -%}<a href="{{ heading_link }}" class="product-carousel-section__title-link">{%- endif -%}
+      <h2 class="product-carousel-section__title">{{ section.settings.heading | escape }}</h2>
+      {%- if heading_link != blank -%}</a>{%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="product-carousel-section__subtitle">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <div
+    class="carousel product-carousel-section__carousel"
+    aria-roledescription="carousel"
+    aria-label="{{ section.settings.heading | escape }}"
+    data-carousel
+  >
+    <div class="carousel__list" data-carousel-list>
+      <div class="carousel__track" data-carousel-track>
+        {%- if collection != blank and collection.products_count > 0 -%}
+          {%- for product in collection.products limit: limit -%}
+            <div class="carousel__slide product-carousel-section__slide" data-carousel-slide>
+              {% render 'product-card', product: product, quick_view: section.settings.quick_view %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="carousel__slide product-carousel-section__slide" data-carousel-slide>
+              {% render 'product-card', product: blank %}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+    <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="{{ 'general.previous' | t }}" data-carousel-prev hidden>
+      <img src="{{ 'arrow-left.webp' | asset_url }}" alt="" width="25" height="25">
+    </button>
+    <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="{{ 'general.next' | t }}" data-carousel-next hidden>
+      <img src="{{ 'arrow-right.webp' | asset_url }}" alt="" width="25" height="25">
+    </button>
+  </div>
+
+  {%- if section.settings.button_label != blank -%}
+    <div class="product-carousel-section__cta">
+      <a href="{{ section.settings.button_link | default: collection.url }}" class="button product-carousel-section__button">
+        {{- section.settings.button_label | escape -}}
+      </a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "div",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "url",
+      "id": "heading_link",
+      "label": "Heading link",
+      "info": "Defaults to the collection."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover new season styles"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "quick_view",
+      "label": "Show QUICK VIEW links",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NEW IN"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to the collection."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection carousel"
+    }
+  ]
+}
+{% endschema %}

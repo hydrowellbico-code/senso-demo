@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-login",
+      "settings": { "show_guest": true }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

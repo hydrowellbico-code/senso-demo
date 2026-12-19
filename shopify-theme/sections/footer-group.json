@@ -1,0 +1,39 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "blurb": "<p>ESTABLISHED IN THE 80s, SENSO IS A FAMILY-OWNED AUSTRALIAN FOOTWEAR BRAND.<br/>THREE DECADES ON, SENSO IS STILL THE ‘GO-TO’ LABEL FOR THE STYLE CONSCIOUS.</p>",
+        "show_instagram": true,
+        "instagram_heading": "Instagram",
+        "handle_text": "@senso instagram",
+        "show_afterpay": true,
+        "show_newsletter": true,
+        "menu_1": "footer-sale",
+        "menu_2": "footer-senso",
+        "menu_3": "footer-customer-care",
+        "copyright_text": "<p>Kim Meller Imports Pty Ltd As Trustee For<br/>The Kim Meller Family Trust ABN 41226714743</p>"
+      }
+    },
+    "country_popup": {
+      "type": "country-popup",
+      "blocks": {
+        "au": { "type": "region", "settings": { "label": "Australia & New Zealand", "code": "AU" } },
+        "us": { "type": "region", "settings": { "label": "The Americas", "code": "US" } },
+        "gb": { "type": "region", "settings": { "label": "United Kingdom", "code": "GB" } },
+        "eur": { "type": "region", "settings": { "label": "Europe", "code": "EUR" } },
+        "asia": { "type": "region", "settings": { "label": "Asia", "code": "US-ASIA" } },
+        "me": { "type": "region", "settings": { "label": "Middle East", "code": "US-ME" } },
+        "af": { "type": "region", "settings": { "label": "Africa", "code": "US-AF" } }
+      },
+      "block_order": ["au", "us", "gb", "eur", "asia", "me", "af"],
+      "settings": {
+        "heading": "Select your country:",
+        "text": "<p>You can choose to visit your local site, or <br/>continue to SENSO Australia.</p>"
+      }
+    }
+  },
+  "order": ["footer", "country_popup"]
+}

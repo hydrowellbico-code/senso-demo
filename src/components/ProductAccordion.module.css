@@ -1,0 +1,120 @@
+.accordion {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.title {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 13px 40px 13px 0;
+  border: 0;
+  border-top: 1px solid rgba(151, 151, 151, 0.1);
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 2px;
+  text-align: left;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+}
+
+.item:last-child:not(.active) .title {
+  border-bottom: 1px solid rgba(151, 151, 151, 0.1);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 7px;
+  height: 5px;
+  margin-top: -3px;
+  transition: transform 0.2s;
+}
+
+.active .chevron {
+  transform: rotate(180deg);
+}
+
+.content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease-in-out;
+}
+
+.contentOpen {
+  grid-template-rows: 1fr;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  padding: 5px 0 20px;
+}
+
+/* Body copy is 13px / 1.6 below 640px. */
+@media (max-width: 639.98px) {
+  .content {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.html :global(p) {
+  margin: 0;
+}
+
+.html :global(a) {
+  color: #000;
+}
+
+.html :global(.link-underline) {
+  position: relative;
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.html :global(.shipping-returns) {
+  margin-bottom: 10px;
+}
+
+/* .row > .columns.medium-4.small-4 > .available_in_product_container */
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.variant {
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+  padding: 0 15px;
+  color: #000;
+}
+
+.variantImage {
+  display: block;
+  margin: 10px 0;
+}
+
+.variant > span:last-child {
+  display: block;
+}
+
+.variantImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

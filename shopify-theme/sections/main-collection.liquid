@@ -1,0 +1,126 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-main-collection.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign sort_current = collection.sort_by | default: collection.default_sort_by
+  assign menu = section.settings.styles_menu
+  if menu == blank
+    assign menu = linklists['shop-styles']
+  endif
+
+  assign sort_pairs = ''
+  for option in collection.sort_options
+    case option.value
+      when 'manual'
+        assign option_label = 'collections.sort_default' | t
+      when 'best-selling'
+        assign option_label = 'collections.sort_popularity' | t
+      when 'created-descending'
+        assign option_label = 'collections.sort_newness' | t
+      when 'price-ascending'
+        assign option_label = 'collections.sort_price_ascending' | t
+      when 'price-descending'
+        assign option_label = 'collections.sort_price_descending' | t
+      else
+        continue
+    endcase
+    if sort_pairs != ''
+      assign sort_pairs = sort_pairs | append: '||'
+    endif
+    assign sort_pairs = sort_pairs | append: option.value | append: '::' | append: option_label
+  endfor
+
+  assign newest_label = 'collections.sort_newest' | t
+  assign oldest_label = 'collections.sort_oldest' | t
+  assign mobile_sort_pairs = 'created-descending::' | append: newest_label | append: '||created-ascending::' | append: oldest_label
+-%}
+
+<section
+  class="archive"
+  data-archive
+  data-section-id="{{ section.id }}"
+  data-view-default="{{ section.settings.default_view }}"
+>
+  <header class="archive__header">
+    <h1 class="archive__title">{{ collection.title | escape }}</h1>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="archive__description">{{ collection.description }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {% render 'archive-body',
+      items: collection.products,
+      sort_pairs: sort_pairs,
+      mobile_sort_pairs: mobile_sort_pairs,
+      sort_current: sort_current,
+      menu: menu,
+      menu_title: section.settings.menu_title,
+      paginate: paginate,
+      view_default: section.settings.default_view,
+      empty_text: section.settings.empty_text
+    %}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "tag": "div",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "info": "Page size used by the pagination. The \"View\" menu shows more by loading the next pages.",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "default_view",
+      "label": "Default \"View\" value",
+      "options": [
+        { "value": "12", "label": "12 per page" },
+        { "value": "24", "label": "24 per page" },
+        { "value": "36", "label": "36 per page" },
+        { "value": "48", "label": "48 per page" },
+        { "value": "64", "label": "64 per page" },
+        { "value": "-1", "label": "All" }
+      ],
+      "default": "24"
+    },
+    {
+      "type": "header",
+      "content": "Sidebar"
+    },
+    {
+      "type": "text",
+      "id": "menu_title",
+      "label": "Menu heading",
+      "default": "Styles"
+    },
+    {
+      "type": "link_list",
+      "id": "styles_menu",
+      "label": "Styles menu",
+      "info": "Falls back to a menu with the handle \"shop-styles\"."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty collection text",
+      "default": "No products were found matching your selection."
+    }
+  ]
+}
+{% endschema %}

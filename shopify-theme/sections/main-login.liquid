@@ -1,0 +1,142 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-customer.js' | asset_url }}" defer="defer"></script>
+
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <div class="acc-wrap">
+    <h1 class="cp-sr-only">{{ 'customer.login.title' | t }}</h1>
+    <section class="acc-section">
+      <div class="acc-grid">
+        <div class="acc-col">
+          {%- comment -%} Login {%- endcomment -%}
+          <div class="acc-box" id="login" data-login-box>
+            <h6 class="acc-heading">{{ 'customer.login.have_account' | t }}</h6>
+            <p>{{ 'customer.login.intro' | t }}</p>
+            {%- form 'customer_login', novalidate: 'novalidate' -%}
+              {%- if form.errors -%}
+                <div class="cp-error" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <label for="CustomerEmail" class="cp-sr-only">{{ 'customer.login.email' | t }}</label>
+              <input
+                id="CustomerEmail"
+                name="customer[email]"
+                type="email"
+                placeholder="{{ 'customer.login.email' | t }}"
+                autocomplete="email"
+                autocapitalize="off"
+                class="acc-control"
+                required
+              >
+              {%- if form.password_needed -%}
+                <label for="CustomerPassword" class="cp-sr-only">{{ 'customer.login.password' | t }}</label>
+                <input
+                  id="CustomerPassword"
+                  name="customer[password]"
+                  type="password"
+                  placeholder="{{ 'customer.login.password' | t }}"
+                  autocomplete="current-password"
+                  class="acc-control"
+                  required
+                >
+              {%- endif -%}
+              <div class="acc-actions">
+                {%- if form.password_needed -%}
+                  <a href="#recover" class="cp-underline" data-show-recover>{{ 'customer.login.forgot_password' | t }}</a>
+                {%- endif -%}
+                <button type="submit" class="cp-button">{{ 'customer.login.submit' | t }}</button>
+              </div>
+            {%- endform -%}
+            <p class="acc-link-row">
+              <a href="{{ routes.account_register_url }}" class="cp-underline">{{ 'customer.login.create_account' | t }}</a>
+            </p>
+          </div>
+
+          {%- comment -%} Recover password {%- endcomment -%}
+          <div class="acc-box" id="recover" hidden data-recover-box>
+            <h6 class="acc-heading">{{ 'customer.recover_password.title' | t }}</h6>
+            {%- form 'recover_customer_password' -%}
+              {%- if form.posted_successfully? -%}
+                <p class="cp-notice" role="status" data-recover-success>{{ 'customer.recover_password.success' | t }}</p>
+              {%- endif -%}
+              {%- if form.errors -%}
+                <div class="cp-error" role="alert" data-recover-error>{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <p>{{ 'customer.recover_password.text' | t }}</p>
+              <label for="RecoverEmail" class="cp-sr-only">{{ 'customer.login.email' | t }}</label>
+              <input
+                id="RecoverEmail"
+                name="email"
+                type="email"
+                placeholder="{{ 'customer.login.email' | t }}"
+                autocomplete="email"
+                autocapitalize="off"
+                class="acc-control"
+                required
+              >
+              <div class="acc-actions">
+                <a href="#login" class="cp-underline" data-hide-recover>{{ 'customer.recover_password.cancel' | t }}</a>
+                <button type="submit" class="cp-button">{{ 'customer.recover_password.submit' | t }}</button>
+              </div>
+            {%- endform -%}
+          </div>
+        </div>
+
+        {%- if section.settings.show_guest -%}
+          <div class="acc-col">
+            <div class="acc-box">
+              <h6 class="acc-heading">{{ 'customer.login.new_customer' | t }}</h6>
+              <p>{{ 'customer.login.guest_text' | t }}</p>
+              {%- liquid
+                assign checkout_url = routes.root_url | append: '/checkout'
+                if routes.root_url == '/'
+                  assign checkout_url = '/checkout'
+                endif
+              -%}
+              <form action="{{ checkout_url }}" method="get" novalidate>
+                <label for="GuestEmail" class="cp-sr-only">{{ 'customer.login.email' | t }}</label>
+                <input
+                  id="GuestEmail"
+                  name="checkout[email]"
+                  type="email"
+                  placeholder="{{ 'customer.login.email' | t }}"
+                  autocomplete="email"
+                  class="acc-control"
+                >
+                <div class="acc-checkbox-field">
+                  <input
+                    type="checkbox"
+                    id="GuestUpdates"
+                    name="checkout[buyer_accepts_marketing]"
+                    value="1"
+                    class="cp-checkbox"
+                  >
+                  <label for="GuestUpdates" class="cp-checkbox-label">{{ 'customer.login.guest_updates' | t }}</label>
+                </div>
+                <div class="acc-actions acc-actions--end">
+                  <button type="submit" class="cp-button">{{ 'customer.login.next' | t }}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "tag": "div",
+  "class": "section-main-login",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_guest",
+      "label": "Show \"New Customer\" guest checkout box",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

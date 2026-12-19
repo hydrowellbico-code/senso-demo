@@ -1,0 +1,127 @@
+{
+  "sections": {
+    "heading": {
+      "type": "page-heading",
+      "settings": {
+        "show_clear_line": true,
+        "show_breadcrumbs": true,
+        "breadcrumb_label": "Our Story"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "fallback_asset": "page-our-story-family.webp",
+        "fallback_width": 1200,
+        "fallback_height": 969,
+        "image_position": "left",
+        "heading": "OUR STORY",
+        "text": "<p>Established in the 80’s, SENSO is an Australian footwear brand originally founded by husband and wife, Scarlett and Kim Meller. Noticing a gap in the market for high-quality yet affordable fashion footwear, the pair launched what is now one of Australia’s most sought-after and iconic labels.</p><p>In 2010, the Meller’s three daughters: Alicia, Imogen and Skye, joined the family business, injecting a new, youthful vision and perspective into design, marketing, social media and more – keeping the brand fresh and attracting new audiences.</p><p>Three decades on, SENSO is still the “go-to” label for the style conscious, staying true to its vision to deliver shoes – from wardrobe staples to eye-catching silhouettes – with a distinct point of view, an edge, and a touch of fun.</p>",
+        "spaced": false,
+        "padding_top": true,
+        "divider": false
+      }
+    },
+    "seen_in": {
+      "type": "image-with-text",
+      "settings": {
+        "fallback_asset": "page-our-story-seen-in-senso.webp",
+        "fallback_width": 1200,
+        "fallback_height": 1031,
+        "image_position": "right",
+        "heading": "SEEN IN SENSO",
+        "text": "<p>SENSO is a favourite of some of the world’s most influential creators and celebrities, with a buzzing digital presence and online community of over 250,000 followers.</p>",
+        "link_label": "SHOP INSTAGRAM",
+        "link_url": "/pages/shop-instagram",
+        "spaced": true,
+        "padding_top": false,
+        "divider": true
+      }
+    },
+    "boutique": {
+      "type": "image-with-text",
+      "settings": {
+        "fallback_asset": "page-our-story-boutique.webp",
+        "fallback_width": 1200,
+        "fallback_height": 1273,
+        "image_position": "left",
+        "heading": "OUR BOUTIQUE",
+        "text": "<p>In 2023, SENSO opened its first flagship store at The Intersection, in Paddington, Sydney, sitting alongside other established Australian designers.</p>",
+        "link_label": "VISIT US",
+        "link_url": "/pages/sydney-boutique",
+        "spaced": true,
+        "padding_top": true,
+        "divider": false
+      }
+    },
+    "stockists": {
+      "type": "image-with-text",
+      "settings": {
+        "fallback_asset": "page-our-story-stockists.webp",
+        "fallback_width": 1200,
+        "fallback_height": 1031,
+        "image_position": "right",
+        "heading": "OUR STOCKISTS",
+        "text": "<p>You can find us stocked in premium boutiques, department stores and select online e-tailers worldwide including Farfetch, The Iconic, David Jones, Level and many more.</p>",
+        "link_label": "FIND A STOCKIST",
+        "link_url": "/pages/stockists",
+        "spaced": true,
+        "padding_top": false,
+        "divider": true
+      }
+    },
+    "tiles": {
+      "type": "link-tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "page-tile-new-arrivals.webp",
+            "title": "SHOP NEW ARRIVALS",
+            "link": "shopify://collections/new-arrivals"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "page-tile-stockist.webp",
+            "title": "FIND A STOCKIST",
+            "link": "/pages/stockists"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "fallback_asset": "page-tile-work-with-us.webp",
+            "title": "WORK WITH US",
+            "link": "/pages/careers"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3"
+      ],
+      "settings": {
+        "label": "Discover Senso"
+      }
+    },
+    "statement": {
+      "type": "brand-statement",
+      "settings": {
+        "lines": "ESTABLISHED IN THE 80s, SENSO IS A FAMILY-OWNED AUSTRALIAN FOOTWEAR BRAND.\nTHREE DECADES ON, SENSO IS STILL THE ‘GO-TO’ LABEL FOR THE STYLE CONSCIOUS.",
+        "spacing": true
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "story",
+    "seen_in",
+    "boutique",
+    "stockists",
+    "tiles",
+    "statement"
+  ]
+}

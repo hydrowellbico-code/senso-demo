@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "articles_per_page": 8,
+        "tags_title": "Topics"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

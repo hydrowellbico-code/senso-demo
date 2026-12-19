@@ -1,0 +1,359 @@
+/* WooCommerce product archive of the sensoshoes theme (`.arrivals-section` + `.arrival-prods-container`). */
+.breadcrumb {
+  max-width: 79.375rem;
+  margin: 0 auto;
+}
+
+.section {
+  padding-top: 61px;
+  font-family: var(--font-book);
+  font-size: 14px;
+  line-height: 1.42;
+  color: #000;
+}
+
+.header {
+  max-width: 79.375rem;
+  margin: 0 auto;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.title {
+  max-width: 816px;
+  margin: 0 auto 65px;
+  font-family: var(--font-book);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.searchTitle {
+  font-size: 15.4px;
+}
+
+.description {
+  max-width: 816px;
+  margin: -50px auto 65px;
+  font-size: 14px;
+}
+
+.description p {
+  margin: 0 0 1em;
+}
+
+.container {
+  max-width: 79.375rem;
+  margin: 0 auto;
+}
+
+.line {
+  margin: 0 15px;
+  border: 0;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.body {
+  display: flex;
+}
+
+.loader {
+  height: 30px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebarColumn {
+  flex: 0 0 auto;
+  margin-bottom: 30px;
+  padding: 0 15px;
+}
+
+.filterPane {
+  padding-top: 15px;
+}
+
+.toggleFilter {
+  display: none;
+}
+
+.sidebar {
+  width: 230px;
+  padding-right: 30px;
+}
+
+.widgetTitle {
+  position: relative;
+  margin: 0;
+  padding: 15px 0;
+  font-family: var(--font-book);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.widgetChevron {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  width: 9px;
+  height: 6px;
+  margin-top: -4px;
+  transition: transform 0.2s;
+}
+
+/* Desktop: chevron points down while the list is open, up once collapsed. */
+.widgetToggled .widgetChevron {
+  transform: rotate(180deg);
+}
+
+.menu {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.widgetToggled .menu {
+  display: none;
+}
+
+.menu a {
+  display: block;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.mobileToolbar {
+  display: none;
+}
+
+/* ---------- Toolbar ---------- */
+.mainColumn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px 12px 45px;
+}
+
+.toolbarSelect {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid #e7e7e7;
+  font-size: 13px;
+}
+
+.toolbarSelect > div {
+  margin-left: 15px;
+}
+
+/* Each select sits in a Foundation `.columns` (15px gutter). */
+.toolbar > .toolbarSelect {
+  margin: 0 15px;
+}
+
+.toolbarLine {
+  margin: 0 15px;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 70px;
+}
+
+.column {
+  flex: 0 0 25%;
+  max-width: 25%;
+  margin-bottom: 40px;
+  padding: 0 15px;
+}
+
+/* `.woocommerce-no-products-found`: flush with the row edge, no column gutter. */
+.info {
+  margin: 0;
+  line-height: 1.42;
+}
+
+@media screen and (max-width: 1023px) {
+  .section {
+    padding-top: 4.5vw;
+  }
+
+  .title {
+    margin-bottom: 4.5vw;
+  }
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .toolbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .toolbarSelect > div {
+    margin-left: 5px;
+  }
+
+  .column {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .section {
+    font-size: 13px;
+    padding-top: 4.5vw;
+  }
+
+  .title {
+    margin-top: 20px;
+    font-size: 24px;
+  }
+
+  .searchTitle {
+    font-size: 14.3px;
+  }
+
+  .description {
+    margin-top: 0;
+  }
+
+  .line,
+  .toolbar {
+    display: none;
+  }
+
+  .body {
+    flex-direction: column;
+  }
+
+  .sidebarColumn {
+    width: 100%;
+  }
+
+  .toggleFilter {
+    display: block;
+    margin-bottom: 10px;
+    padding: 8.4px;
+    border: 1px solid transparent;
+    background-color: #282828;
+    color: #fefefe;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* Foundation `.button:hover, .button:focus` (stays grey once tapped). */
+  .toggleFilter:hover,
+  .toggleFilter:focus {
+    background-color: #808080;
+    color: #fff;
+  }
+
+  .sidebar {
+    display: none;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 20px 20px 15px;
+    border: 1px solid #e7e7e7;
+    background: #fff;
+  }
+
+  .sidebarOpen {
+    display: block;
+  }
+
+  .widget {
+    margin-bottom: 10px;
+    /* 0.8em / 0.6em of the theme's 16px base */
+    padding: 12.8px 13px 9.6px;
+    border: 1px solid #e7e7e7;
+  }
+
+  .widgetTitle {
+    padding: 0;
+    letter-spacing: 0;
+  }
+
+  .widgetChevron {
+    right: 0;
+    transform: none;
+  }
+
+  .menu {
+    display: none;
+    margin: 10px 0 0;
+  }
+
+  .widgetToggled .menu {
+    display: block;
+  }
+
+  .widgetToggled .widgetChevron {
+    transform: rotate(180deg);
+  }
+
+  .mobileToolbar {
+    display: flex;
+  }
+
+  .mobileToolbar .toolbarSelect {
+    flex: 0 0 calc(50% - 4px);
+    padding: 6px 8px;
+  }
+
+  .mobileToolbar .toolbarSelect + .toolbarSelect {
+    margin-left: 8px;
+  }
+
+  .mobileToolbar .toolbarSelect span {
+    display: none;
+  }
+
+  .mobileToolbar .toolbarSelect > div {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 5px;
+  }
+
+  .mobileDk > div:first-child {
+    border-left: 0;
+    padding: 4px 20px 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .mobileDk svg {
+    right: 13px;
+  }
+
+  .grid {
+    padding-top: 6vw;
+  }
+
+  .column {
+    margin-bottom: 0;
+  }
+}

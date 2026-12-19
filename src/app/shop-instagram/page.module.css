@@ -1,0 +1,100 @@
+/* Foursixty "lookbook" embed: six square posts per row, 120px narrower than the content row. */
+.section {
+  padding: 14px 0;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding: 44px 0;
+  }
+}
+
+/* The embed lays its posts out as inline-blocks: each row carries ~5.7px of line descent below it. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 5.72px;
+  width: calc(100% - 120px);
+  margin: 0 auto;
+  padding: 0 0 5.72px;
+  list-style: none;
+}
+
+/* The mobile ("narrow") lookbook loads its first 10 posts. */
+@media (max-width: 639.98px) {
+  .grid > :nth-child(n + 11) {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.entry {
+  position: relative;
+  padding-top: 100%;
+}
+
+.tile {
+  position: absolute;
+  inset: 4px;
+  display: block;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tile:hover .overlay,
+.tile:focus-visible .overlay {
+  opacity: 1;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+@media (max-width: 639px) {
+  .tile {
+    inset: 2px;
+  }
+
+  .products {
+    display: none;
+  }
+}

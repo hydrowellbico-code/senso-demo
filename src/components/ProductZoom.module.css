@@ -1,0 +1,81 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #fff;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  width: 53px;
+  height: 53px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.close:hover {
+  width: 180px;
+  border-color: #ccc;
+}
+
+.close img {
+  width: 25px;
+  opacity: 0.2;
+}
+
+.close span {
+  position: absolute;
+  top: 50%;
+  left: 49px;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #aaa;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.close:hover span {
+  opacity: 1;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.zoomed {
+  cursor: zoom-out;
+}
+
+/* .zoom img:not(.zoomImg): 70% of the viewport height (the theme shows the 2560px "scaled" file). */
+.zoom img {
+  max-width: 2000px;
+  height: 70%;
+  width: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  transition: transform 0.2s ease-out;
+  user-select: none;
+}

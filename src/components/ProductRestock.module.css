@@ -1,0 +1,120 @@
+/* #subscribe-for-stock (.dropdown-pane.out-of-stock-notify), placed by Foundation's "left / center" logic. */
+.pane {
+  position: absolute;
+  top: calc(100% + 75px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  background: #fefefe;
+  box-shadow: 0 0 10px -1px rgba(0, 0, 0, 0.3);
+  font-size: 16px;
+  line-height: 1.42;
+  text-align: left;
+}
+
+.inner {
+  position: relative;
+  padding: 40px;
+  background: #fff;
+}
+
+.inner h3 {
+  margin: 0 0 15px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -1.8px;
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 32px;
+  line-height: 1;
+  color: #000;
+  cursor: pointer;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+}
+
+.form input[type="text"],
+.form input[type="email"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 38px;
+  margin: 0 0 16px;
+  padding: 7px 11px;
+  border: 1px solid #a6a4a4;
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #000;
+}
+
+.form input[readonly] {
+  background: #e6e6e6;
+}
+
+/* Size and colour share a row (.columns.small-6). */
+.form input:nth-child(2),
+.form input:nth-child(3) {
+  grid-column: auto;
+}
+
+.check {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 23px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #0a0a0a;
+}
+
+.submit {
+  grid-column: 1 / -1;
+  width: 49%;
+  height: 55px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  background: #000;
+  color: #fefefe;
+  font: inherit;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+}
+
+.submitWide {
+  width: 100%;
+}
+
+.thanks {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .pane {
+    top: -202px;
+    right: calc(100% + 30px);
+    left: auto;
+    width: 378px;
+  }
+}

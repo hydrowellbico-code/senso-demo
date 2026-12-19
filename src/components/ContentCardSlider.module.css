@@ -1,0 +1,94 @@
+.slider {
+  max-width: 1501px;
+  margin: 0 auto;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 10%;
+  scroll-padding: 0 10%;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 7px;
+  scroll-snap-align: center;
+}
+
+.slide > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .track {
+    padding: 0 25%;
+    scroll-padding: 0 25%;
+  }
+
+  .slide {
+    padding: 0 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .track {
+    padding: 0;
+    scroll-padding: 0;
+  }
+
+  .slide {
+    flex-basis: 33.3333%;
+    scroll-snap-align: start;
+  }
+}
+
+/* .slick-dots: 9px dots, 3px margins */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  display: flex;
+  margin: 3px;
+}
+
+.dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #4a4a4a;
+  opacity: 0.23;
+  cursor: pointer;
+}
+
+.dots .dotActive button {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .dots {
+    display: none;
+  }
+}

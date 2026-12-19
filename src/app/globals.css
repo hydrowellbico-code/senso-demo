@@ -1,0 +1,417 @@
+/* =====================================================================
+   Senso design tokens + base styles (mirrors the "sensoshoes" theme:
+   Foundation 6 base, app.css, custom.css, app-fix.css).
+   Gotham → Montserrat (--font-book), Butler → Playfair Display (--font-serif).
+   Breakpoints (Foundation): medium ≥ 640px, large ≥ 1024px.
+   ===================================================================== */
+
+:root {
+  /* Fonts */
+  --font-book: var(--font-gotham), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-butler), Georgia, serif;
+  --fw-light: 300; /* Gotham Light */
+  --fw-book: 400; /* Gotham Book */
+  --fw-bold: 600; /* Gotham Bold */
+
+  /* Colours */
+  --black: #000;
+  --white: #fff;
+  --ink: #0a0a0a;
+  --button-bg: #282828; /* Foundation .button background */
+  --button-hover: #808080; /* theme .button:hover */
+  --border: #e7e7e7; /* inputs, hr.clear-line, head-middle bottom line */
+  --border-light: #ebebeb; /* footer / head-right separators */
+  --border-section: #e5e5e5; /* instagram section top rule */
+  --muted: #979797; /* breadcrumbs */
+  --placeholder: #3b3738;
+  --sale: #d0021b; /* <del> / sale prices */
+  --overlay: rgba(10, 10, 10, 0.45); /* Foundation reveal overlay */
+
+  /* Layout */
+  --container: 1270px; /* Foundation .row max-width 79.375rem */
+  --gutter: 15px; /* column padding (0.9375rem) */
+  --header-z: 100;
+  --modal-z: 1005;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-book);
+  font-weight: var(--fw-book);
+  font-size: 14px;
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+p {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+strong,
+b {
+  font-weight: var(--fw-bold);
+}
+
+del {
+  color: var(--sale);
+}
+
+/* ---- Headings: all set in Gotham Book, uppercase (theme override of Butler) ---- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-book);
+  font-weight: var(--fw-book);
+  font-style: normal;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-rendering: optimizeLegibility;
+}
+
+h1 {
+  font-size: 48px;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 3.4em; /* 47.6px */
+  line-height: 1;
+  margin-bottom: 0.5em;
+}
+
+h3 {
+  font-size: 2.4em; /* 33.6px */
+  line-height: 1;
+}
+
+h4 {
+  font-size: 14px;
+  text-transform: none;
+}
+
+h5 {
+  font-size: 0.95em; /* 13.3px */
+}
+
+h6 {
+  font-size: 0.85em;
+}
+
+@media (max-width: 1023.98px) {
+  h1 {
+    font-size: 2.4em;
+  }
+  h2 {
+    font-size: 2.4em;
+  }
+  h3 {
+    font-size: 2.1em;
+  }
+}
+
+@media (max-width: 639.98px) {
+  body {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 2.1em;
+  }
+  h3 {
+    font-size: 1.9em;
+  }
+}
+
+/* ---- Layout ---- */
+
+/* .container — Foundation ".row > .columns": 1270px max, 15px side gutters. */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* .section-title — big centred section heading (e.g. "NEW ARRIVALS", "INSTAGRAM"): 47.6px Gotham Book uppercase. */
+.section-title {
+  margin: 0 0 0.5em;
+  font-size: 3.4em;
+  font-weight: var(--fw-book);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* .section-subtitle — small line under a .section-title ("Discover new season styles"). */
+.section-subtitle {
+  margin: -0.6em 0 1.5rem;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1023.98px) {
+  .section-title {
+    font-size: 2.4em;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .section-title {
+    font-size: 2.1em;
+  }
+}
+
+/* ---- Buttons ---- */
+
+/* .button — black square button, Gotham Bold uppercase 13px, letter-spacing 2px; grey on hover. */
+.button {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+  padding: 17px 30px 15px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: var(--button-bg);
+  color: #fefefe;
+  font-family: var(--font-book);
+  font-weight: var(--fw-bold);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--button-hover);
+  color: #fff;
+}
+
+/* .button--outline — "hollow" white button with light grey border, Gotham Book (e.g. "Back to shop"). */
+.button--outline {
+  background-color: #fff;
+  border-color: var(--border);
+  color: var(--black);
+  font-weight: var(--fw-book);
+}
+
+.button--outline:hover,
+.button--outline:focus-visible {
+  background-color: var(--button-hover);
+  border-color: var(--button-hover);
+  color: #fff;
+}
+
+/* .button--white — white fill, black text. */
+.button--white {
+  background-color: #fff;
+  color: var(--black);
+}
+
+/* .button--small — 12px vertical padding, sentence case, no tracking. */
+.button--small {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  font-weight: var(--fw-book);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* .button--expanded — full width block button. */
+.button--expanded {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 639.98px) {
+  .button {
+    letter-spacing: 0;
+  }
+}
+
+/* ---- Links ---- */
+
+/* .link-underline — permanent 1px underline that wipes away on hover ("Find out more", "Chat with support"). */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(1);
+  transform-origin: 0;
+  transition: transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.link-underline:hover::before {
+  visibility: hidden;
+  transform: scaleX(0);
+}
+
+/* .hover-line — the theme's default link hover: an underline that grows under the text. */
+.hover-line {
+  position: relative;
+}
+
+.hover-line::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 0;
+  border-bottom: 1px solid;
+  transition: width 0.3s;
+}
+
+.hover-line:hover::after {
+  width: 100%;
+  left: auto;
+  right: 0;
+}
+
+/* ---- Forms ---- */
+
+/* .form-control — 38px text input, grey border, 13px text. */
+.form-control {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 7px 11px;
+  border: 1px solid #a6a4a4;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #fff;
+  color: #000;
+  font-family: var(--font-book);
+  font-size: 13px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #8a8a8a;
+  box-shadow: 0 0 5px #cacaca;
+}
+
+.form-control::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+/* .form-control--lg — 48px tall variant used by Gravity Forms / newsletter fields. */
+.form-control--lg {
+  height: 48px;
+  padding: 10px 20px;
+  border-color: var(--border);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 150px;
+  padding: 10px 11px;
+}
+
+/* ---- Misc ---- */
+
+/* hr.clear-line — thin full-width grey rule. */
+hr.clear-line {
+  width: 100%;
+  max-width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* .sr-only — visually hidden but readable by screen readers. */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* .show-for-large / .hide-for-large — Foundation visibility helpers (1024px). */
+@media (max-width: 1023.98px) {
+  .show-for-large {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hide-for-large {
+    display: none !important;
+  }
+}
+
+/* body.no-scroll — set by the mobile drawer / modals to lock page scroll. */
+body.no-scroll {
+  overflow: hidden;
+}

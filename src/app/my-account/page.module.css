@@ -1,0 +1,19 @@
+.wrap {
+  max-width: 1270px;
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    padding-bottom: 100px;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

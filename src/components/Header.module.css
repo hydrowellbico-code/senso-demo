@@ -1,0 +1,379 @@
+.header {
+  position: relative;
+  z-index: var(--header-z);
+  background: #fff;
+}
+
+/* ---------- Announcement bar (.head-top) ---------- */
+.top {
+  padding: 15px 0;
+  background-color: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.7px;
+  line-height: 19px;
+  text-transform: uppercase;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topBar {
+  white-space: nowrap;
+}
+
+.topLinks {
+  display: flex;
+  align-items: center;
+}
+
+.topMenu {
+  display: flex;
+  list-style: none;
+}
+
+.topMenu a {
+  display: block;
+  padding: 0 16px;
+}
+
+.topMenu a:hover,
+.topSocialLink:hover {
+  opacity: 0.5;
+}
+
+.topSocial {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.topSocialLink {
+  display: block;
+  padding: 0 5px;
+}
+
+.topSocialIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.mobileSearch {
+  display: none;
+}
+
+/* ---------- Search / logo / cart (.head-middle) ---------- */
+.middle {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.middleRow {
+  display: flex;
+  align-items: flex-start;
+  min-height: 50px;
+  justify-content: space-between;
+}
+
+.menuToggleCol {
+  display: none;
+}
+
+.searchCol {
+  flex: 1 1 0;
+  padding-top: 5px;
+}
+
+.search {
+  position: relative;
+  width: 180px;
+}
+
+.searchField {
+  display: block;
+  width: 180px;
+  height: 40px;
+  margin: 0;
+  padding: 7px 11px 7px 36px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-book);
+  font-size: 13px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.searchField::placeholder {
+  color: var(--placeholder);
+}
+
+.searchField:focus {
+  outline: none;
+  border-color: #8a8a8a;
+  box-shadow: 0 0 5px #cacaca;
+}
+
+.searchButton {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.searchIcon {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+
+.logoCol {
+  flex: 0 0 auto;
+  padding-top: 5px;
+  text-align: center;
+}
+
+.logo {
+  display: inline-block;
+  width: 200px;
+  vertical-align: middle;
+}
+
+.logo img {
+  width: 100%;
+}
+
+.rightCol {
+  display: flex;
+  flex: 1 1 0;
+  align-self: flex-start;
+  justify-content: flex-end;
+}
+
+.headRight {
+  display: flex;
+  align-items: center;
+}
+
+.wishlist,
+.cartCol {
+  padding: 0 15px;
+  line-height: 20px;
+}
+
+.cartCol {
+  padding-right: 0;
+  border-left: 1px solid var(--border-light);
+}
+
+.wishlist a {
+  display: block;
+}
+
+.wishlist a:hover {
+  opacity: 0.6;
+}
+
+.heartIcon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Main nav (.head-nav) ---------- */
+.navArea {
+  position: relative;
+}
+
+.nav {
+  padding: 22px 0;
+}
+
+.navList {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+.navItem {
+  padding: 0 24px;
+}
+
+.navItem a {
+  display: block;
+  font-size: 16.1px;
+  letter-spacing: 0.25px;
+  line-height: 16.1px;
+}
+
+@media (max-width: 1191px) {
+  .navItem {
+    padding: 0 17px;
+  }
+
+  .navItem a {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Mobile (< 1024px) ---------- */
+@media (max-width: 1023.98px) {
+  .top {
+    padding: 6px 0 26px;
+    font-size: 9px;
+    letter-spacing: 0.2px;
+    line-height: 13px;
+  }
+
+  .topLinks {
+    display: none;
+  }
+
+  .mobileSearch {
+    display: flex;
+    height: 44px;
+    background: #fefefe;
+  }
+
+  .mobileSearchButton {
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: -1px;
+    padding: 0;
+    border: 1px solid #d8d8d8;
+    background: #ededed;
+    cursor: pointer;
+  }
+
+  .mobileSearchIcon {
+    width: 24px;
+    height: 24px;
+    color: #fff;
+  }
+
+  .mobileSearchField {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 6px 40px 6px 15px;
+    border: 1px solid #d8d8d8;
+    border-radius: 0;
+    background: #fefefe;
+    color: #313131;
+    font-family: var(--font-book);
+    font-size: 16px;
+    font-weight: var(--fw-bold);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .mobileSearchField::placeholder {
+    color: #000;
+  }
+
+  .mobileSearchField:focus {
+    outline: none;
+  }
+
+  .middle {
+    padding: 16px 0;
+  }
+
+  /* Live columns: menu .columns.shrink is 88px wide, the logo column takes the rest, the right column 97px. */
+  .menuToggleCol {
+    display: block;
+    flex: 0 0 73px;
+  }
+
+  /* a.menu-open: 20px icon font on a 28.4px line, margin 3px 0 0 8px → the row is 31px tall. */
+  .menuToggle {
+    display: block;
+    height: 28px;
+    margin: 3px 0 0 8px;
+    padding: 2px 0 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menuIcon {
+    display: block;
+    width: 18px;
+    height: 20px;
+  }
+
+  .searchCol {
+    display: none;
+  }
+
+  .logo {
+    width: 100px;
+  }
+
+  .rightCol {
+    flex: 0 0 auto;
+    align-self: center;
+  }
+
+  /* .head-right.row: margin 0 -15px */
+  .headRight {
+    margin-right: -15px;
+  }
+
+  .wishlist {
+    width: 50px;
+    padding: 0 2px 0 15px;
+    text-align: center;
+  }
+
+  .wishlist a {
+    display: inline-block;
+  }
+
+  .heartIcon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .middleRow {
+    align-items: center;
+    min-height: 0;
+    padding-right: 0;
+  }
+
+  .logoCol {
+    flex: 1 1 0;
+    padding-top: 0;
+  }
+
+  .cartCol {
+    padding: 0 15px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .navArea :global(#drop-down-wrapper) {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .logo {
+    width: 200px;
+  }
+}

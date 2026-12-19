@@ -1,0 +1,261 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign form_id = 'ContactForm-' | append: section.id
+  assign title = section.settings.title | default: page.title
+  assign subjects = section.settings.subjects | newline_to_br | split: '<br />'
+-%}
+<div class="cp">
+  <div class="cp-row"><hr class="cp-clear-line"></div>
+  <section class="cp-grid">
+    <div class="cp-main">
+      {% render 'content-breadcrumb', current: title %}
+      <div class="cp-content">
+        <h2 class="cp-title">{{ title | escape }}</h2>
+        {%- if section.settings.intro != blank -%}
+          <div class="cp-rich">{{ section.settings.intro }}</div>
+        {%- endif -%}
+
+        {%- form 'contact', id: form_id, class: 'cp-form', novalidate: 'novalidate' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="cp-form__confirmation" role="status" tabindex="-1" autofocus>
+              {{ section.settings.success_text | escape }}
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="cp-error" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <label class="cp-sr-only" for="{{ form_id }}-first">{{ 'contact.first_name' | t }}</label>
+            <input
+              id="{{ form_id }}-first"
+              name="contact[first_name]"
+              type="text"
+              placeholder="{{ 'contact.first_name' | t }}"
+              class="cp-input"
+              autocomplete="given-name"
+              value="{{ form.first_name }}"
+            >
+            <label class="cp-sr-only" for="{{ form_id }}-last">{{ 'contact.last_name' | t }}</label>
+            <input
+              id="{{ form_id }}-last"
+              name="contact[last_name]"
+              type="text"
+              placeholder="{{ 'contact.last_name' | t }}"
+              class="cp-input"
+              autocomplete="family-name"
+              value="{{ form.last_name }}"
+            >
+            <label class="cp-sr-only" for="{{ form_id }}-email">{{ 'contact.email' | t }}</label>
+            <input
+              id="{{ form_id }}-email"
+              name="contact[email]"
+              type="email"
+              placeholder="{{ 'contact.email' | t }}"
+              class="cp-input"
+              autocomplete="email"
+              required
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+              {% endif %}
+            >
+            <label class="cp-sr-only" for="{{ form_id }}-phone">{{ 'contact.phone' | t }}</label>
+            <input
+              id="{{ form_id }}-phone"
+              name="contact[phone]"
+              type="tel"
+              placeholder="{{ 'contact.phone' | t }}"
+              class="cp-input"
+              autocomplete="tel"
+              value="{{ form.phone }}"
+            >
+            <label class="cp-sr-only" for="{{ form_id }}-subject">{{ 'contact.subject' | t }}</label>
+            <select id="{{ form_id }}-subject" name="contact[subject]" class="cp-input cp-select">
+              <option value="">{{ 'contact.subject' | t }}</option>
+              {%- for subject in subjects -%}
+                {%- assign subject_clean = subject | strip -%}
+                {%- if subject_clean != blank -%}
+                  <option value="{{ subject_clean | escape }}">{{ subject_clean | escape }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+            <label class="cp-sr-only" for="{{ form_id }}-message">{{ 'contact.message' | t }}</label>
+            <textarea
+              id="{{ form_id }}-message"
+              name="contact[body]"
+              placeholder="{{ 'contact.message' | t }}"
+              rows="10"
+              class="cp-input cp-textarea"
+              required
+            >{{ form.body }}</textarea>
+            <div class="cp-form__copy">
+              <input id="{{ form_id }}-copy" name="contact[send_me_a_copy]" value="yes" type="checkbox" class="cp-checkbox">
+              <label for="{{ form_id }}-copy" class="cp-checkbox-label">{{ 'contact.send_copy' | t }}</label>
+            </div>
+            <div class="cp-form__footer">
+              <button type="submit" class="cp-button cp-form__submit">{{ 'contact.submit_form' | t }}</button>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if page.content != blank and section.settings.show_page_content -%}
+          <div class="cp-rich">{{ page.content }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="cp-aside">
+      <aside class="cp-sidebar">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'office' -%}
+              <div class="cp-widget" {{ block.shopify_attributes }}>
+                <h4 class="cp-widget__title">{{ block.settings.title | escape }}</h4>
+                <ul class="cp-widget__list cp-widget__list--tight">
+                  {%- if block.settings.phone != blank -%}
+                    <li>
+                      T:
+                      <a
+                        href="tel:{{ block.settings.phone | remove: ' ' }}"
+                        title="{{ 'contact.call' | t: name: block.settings.title | escape }}"
+                        >{{ block.settings.phone | escape }}</a
+                      >
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.email != blank -%}
+                    <li>
+                      <a
+                        class="cp-underline"
+                        href="mailto:{{ block.settings.email }}"
+                        title="{{ 'contact.email_to' | t: name: block.settings.title | escape }}"
+                        >{{ block.settings.email | escape }}</a
+                      >
+                    </li>
+                  {%- endif -%}
+                </ul>
+              </div>
+            {%- when 'social' -%}
+              <div class="cp-widget" {{ block.shopify_attributes }}>
+                <h4 class="cp-widget__title">{{ block.settings.title | escape }}</h4>
+                {% render 'social-links', class: 'cp-social' %}
+              </div>
+            {%- when 'text' -%}
+              <div class="cp-widget" {{ block.shopify_attributes }}>
+                {%- if block.settings.title != blank -%}
+                  <h4 class="cp-widget__title">{{ block.settings.title | escape }}</h4>
+                {%- endif -%}
+                <div class="cp-rich">{{ block.settings.text }}</div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </aside>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "div",
+  "class": "section-contact-form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "Defaults to the page title."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>We endeavour to respond to all enquiries within 24 hours, Monday to Friday.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "subjects",
+      "label": "Subjects",
+      "info": "One per line.",
+      "default": "Customer Care\nReturns\nMedia Enquiries\nCareers\nGeneral\nOrder information"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Success message",
+      "default": "Thanks for contacting us! We will get in touch with you shortly."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_content",
+      "label": "Show page content under the form",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "office",
+      "name": "Office",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Head Office"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Links come from Theme settings > Social media."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Find us on social"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Opening hours, address…</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form",
+      "blocks": [
+        { "type": "office" },
+        { "type": "social" }
+      ]
+    }
+  ]
+}
+{% endschema %}

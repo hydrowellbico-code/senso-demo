@@ -1,0 +1,178 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* .contact-section */
+.section {
+  padding: 3vw 0;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 80px 0;
+  }
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0 15px;
+}
+
+.col + .col {
+  border-top: 1px solid #e7e7e7;
+}
+
+@media (min-width: 640px) {
+  .col {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  .col + .col {
+    border-top: 0;
+    border-left: 1px solid #e7e7e7;
+  }
+}
+
+.box {
+  padding: 20px 0;
+}
+
+@media (min-width: 640px) {
+  .box {
+    padding: 30px 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .box {
+    padding: 40px 80px;
+  }
+}
+
+.box p {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.heading {
+  margin: 0 0 26px;
+  font-family: var(--font-book);
+  font-weight: 400;
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* .form-control */
+.control {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin: 0 0 1rem;
+  padding: 7px 11px;
+  border: 1px solid #a6a4a4;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  color: #000;
+  font-family: var(--font-book);
+  font-size: 13px;
+  appearance: none;
+}
+
+.control::placeholder {
+  color: #3b3738;
+  opacity: 1;
+}
+
+.control:focus {
+  outline: none;
+  border-color: #8a8a8a;
+  box-shadow: 0 0 5px #cacaca;
+}
+
+@media (max-width: 1023px) {
+  .control {
+    height: 37px;
+    border-color: #535050;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.actionsEnd {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.checkboxField {
+  height: 48px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 639px) {
+  .checkboxField {
+    height: auto;
+  }
+}
+
+/* p.mailchimp-newsletter > label (display block, 25.2px line) */
+.newsletter {
+  font-size: inherit;
+}
+
+.newsletter label {
+  display: block;
+  font-size: 14px;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+.hiddenCheckbox {
+  display: none;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .actionsEnd button {
+    width: 100%;
+  }
+
+  /* .row.align-middle > .columns (link) + .columns.text-right (button, width 100%): two equal halves. */
+  .actions {
+    gap: 30px;
+  }
+
+  .actions > a {
+    flex: 1 1 0;
+    align-self: center;
+  }
+
+  .actions > button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

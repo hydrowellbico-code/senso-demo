@@ -1,0 +1,342 @@
+{{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-main-cart.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign size_name = settings.size_option_name | default: 'Size' | downcase
+  assign shop_url = section.settings.shop_url | default: routes.all_products_collection_url
+
+  assign gift = section.settings.gift_product
+  assign threshold_cents = section.settings.gift_threshold | times: 100
+  assign gift_in_cart = false
+  if gift != blank
+    for item in cart.items
+      if item.product_id == gift.id
+        assign gift_in_cart = true
+        break
+      endif
+    endfor
+  endif
+  assign remaining = threshold_cents | minus: cart.total_price
+  if remaining < 0
+    assign remaining = 0
+  endif
+  assign progress = 100
+  if threshold_cents > 0
+    assign progress = cart.total_price | times: 100 | divided_by: threshold_cents
+    if progress > 100
+      assign progress = 100
+    endif
+  endif
+-%}
+
+<section
+  class="cart-page"
+  data-cart-page
+  data-section-id="{{ section.id }}"
+  data-removed-template="{{ 'cart.removed' | t: title: '[title]' | escape }}"
+  data-undo-label="{{ 'cart.undo' | t | escape }}"
+>
+  <div class="cart-page__inner">
+    <div class="cart-page__heading">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.help_text != blank -%}
+        <p>{{ section.settings.help_text }}</p>
+      {%- endif -%}
+    </div>
+    <hr class="cart-page__rule">
+
+    {%- comment -%} "“X” removed. Undo?" notice, filled by section-main-cart.js after a Remove. {%- endcomment -%}
+    <div class="cart-page__notices" data-cart-notices></div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-page__empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <p class="cart-page__return">
+          <a href="{{ shop_url }}" class="button cart-page__return-button">{{ 'cart.return_to_shop' | t }}</a>
+        </p>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartForm-{{ section.id }}" novalidate data-cart-form>
+        <table class="cart-page__table">
+          <caption class="cart-page__sr-only">{{ section.settings.heading | escape }}</caption>
+          <tbody>
+            {%- for item in cart.items -%}
+              {%- liquid
+                assign item_size = ''
+                assign item_colour = item.product.metafields.senso.colour.value
+                for option in item.options_with_values
+                  assign option_down = option.name | downcase
+                  if option_down == size_name
+                    assign item_size = option.value
+                  elsif option_down == 'colour' or option_down == 'color'
+                    if item_colour == blank
+                      assign item_colour = option.value
+                    endif
+                  endif
+                endfor
+                assign size_down = item_size | downcase
+                if size_down == 'one-size' or size_down == 'one size'
+                  assign item_size = ''
+                endif
+
+                comment
+                  Sale rows (compare-at price) get del/ins + the Afterpay instalments; a line discount such as the free
+                  tote's automatic discount only shows the final price ($0.00), like on live.
+                endcomment
+                assign compare_price = item.variant.compare_at_price | default: 0
+                assign on_sale = false
+                if compare_price > item.original_price
+                  assign on_sale = true
+                endif
+              -%}
+              <tr class="cart-page__row" data-cart-line="{{ forloop.index }}">
+                <td class="cart-page__image">
+                  <a href="{{ item.url }}">
+                    {%- if item.image -%}
+                      {{ item.image | image_url: width: 600 | image_tag: width: 300, loading: 'lazy', alt: item.product.title }}
+                    {%- endif -%}
+                  </a>
+                </td>
+                <td class="cart-page__info">
+                  <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  <br>{{ item_colour | escape }}
+                  {%- for property in item.properties -%}
+                    {%- assign first_char = property.first | slice: 0 -%}
+                    {%- if property.last != blank and first_char != '_' -%}
+                      <br>{{ property.first | escape }}: {{ property.last | escape }}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </td>
+                <td class="cart-page__colour">{{ item_colour | escape }}</td>
+                <td class="cart-page__size">{{ 'cart.size_label' | t: size: item_size | escape }}</td>
+                <td class="cart-page__price">
+                  {%- if on_sale -%}
+                    <del>{{ compare_price | money }}</del>
+                    {{ ' ' }}
+                    <ins>{{ item.final_price | money }}</ins>
+                    {%- assign installment = item.final_price | divided_by: 4 | money -%}
+                    <p class="cart-page__afterpay">
+                      {{ 'cart.afterpay' | t: amount: installment }}
+                      <span class="cart-page__afterpay-badge">
+                        {%- render 'icon', icon: 'afterpay', class: 'cart-page__afterpay-logo' -%}
+                      </span>
+                      <button
+                        type="button"
+                        class="cart-page__afterpay-info"
+                        data-modal-open="AfterpayPopup"
+                        aria-label="{{ 'cart.afterpay_more' | t }}"
+                      >
+                        ⓘ
+                      </button>
+                    </p>
+                  {%- else -%}
+                    <span class="cart-page__amount">{{ item.final_price | money }}</span>
+                  {%- endif %}
+                  <a href="#" class="cart-page__heart" data-cart-heart aria-label="{{ 'cart.add_to_wishlist' | t }}">
+                    {%- render 'icon', icon: 'heart-outline' -%}
+                  </a>
+                </td>
+                <td class="cart-page__quantity">
+                  <label class="cart-page__qty">
+                    <span>{{ 'cart.qty' | t }}</span>
+                    <select
+                      name="updates[]"
+                      aria-label="{{ 'products.product.quantity.label' | t }}"
+                      data-cart-quantity
+                      data-line="{{ forloop.index }}"
+                    >
+                      {%- for quantity in (1..5) -%}
+                        <option value="{{ quantity }}" {% if quantity == item.quantity %}selected{% endif %}>
+                          {{- quantity -}}
+                        </option>
+                      {%- endfor -%}
+                      {%- if item.quantity > 5 -%}
+                        <option value="{{ item.quantity }}" selected>{{ item.quantity }}</option>
+                      {%- endif -%}
+                    </select>
+                  </label>
+                </td>
+                <td class="cart-page__remove">
+                  <a
+                    href="{{ item.url_to_remove }}"
+                    class="cart-page__remove-link"
+                    aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape }}"
+                    data-cart-page-remove
+                    data-line="{{ forloop.index }}"
+                    data-variant-id="{{ item.variant_id }}"
+                    data-quantity="{{ item.quantity }}"
+                    data-title="{{ item.product.title | escape }}"
+                    data-properties="{{ item.properties | json | escape }}"
+                  >
+                    {{- 'cart.remove' | t -}}
+                  </a>
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <noscript>
+          <p class="cart-page__update">
+            <button type="submit" name="update" class="cart-page__hollow">{{ 'cart.update' | t }}</button>
+          </p>
+        </noscript>
+
+        <div class="cart-page__totals">
+          <a href="{{ shop_url }}" class="cart-page__hollow cart-page__back--desktop">{{ 'cart.back_to_shop' | t }}</a>
+          <div class="cart-page__summary">
+            <ul>
+              <li>
+                <span>{{ 'cart.subtotal' | t }}</span>
+                <span>{{ cart.items_subtotal_price | money }}</span>
+              </li>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li>
+                  <span>{{ discount.title | escape }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+              <li>
+                <span>{{ 'cart.total' | t }}</span>
+                <span>{{ cart.total_price | money }}</span>
+              </li>
+            </ul>
+            <button type="submit" name="checkout" class="button cart-page__checkout">
+              {{- 'cart.proceed_to_checkout' | t -}}
+            </button>
+          </div>
+        </div>
+      </form>
+
+      {%- if section.settings.show_gift -%}
+        <div class="cart-page__tote{% if gift_in_cart %} is-added{% endif %}" data-cart-gift>
+          {%- if gift_in_cart -%}
+            <p class="cart-page__tote-unlocked">
+              {{- 'cart.gift_added' | t: title: gift.title -}}
+              <img src="{{ 'cart-tote-tick.svg' | asset_url }}" alt="" width="94" height="94" loading="lazy">
+            </p>
+            <div class="cart-page__tote-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="cart-page__tote-bar" style="width: 100%;"></div>
+            </div>
+          {%- else -%}
+            <p class="cart-page__tote-message">
+              {%- if remaining > 0 -%}
+                {%- assign remaining_money = remaining | money -%}
+                {{ 'cart.gift_remaining' | t: amount: remaining_money }}
+              {%- else -%}
+                {{ 'cart.gift_unlocked' | t }}
+              {%- endif -%}
+            </p>
+            <div class="cart-page__tote-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+              <div class="cart-page__tote-bar" style="width: {{ progress }}%;"></div>
+            </div>
+            <div class="cart-page__tote-box">
+              <div class="cart-page__tote-image">
+                {%- if section.settings.gift_image != blank -%}
+                  {{ section.settings.gift_image | image_url: width: 400 | image_tag: width: 200, loading: 'lazy', alt: section.settings.gift_heading }}
+                {%- elsif gift != blank and gift.featured_image -%}
+                  {{ gift.featured_image | image_url: width: 400 | image_tag: width: 200, loading: 'lazy', alt: section.settings.gift_heading }}
+                {%- else -%}
+                  <img src="{{ 'cart-gift-tote.webp' | asset_url }}" alt="{{ section.settings.gift_heading | escape }}" width="300" height="353" loading="lazy">
+                {%- endif -%}
+              </div>
+              <div class="cart-page__tote-content">
+                {%- if section.settings.gift_heading != blank -%}
+                  <h4>{{ section.settings.gift_heading | escape }}</h4>
+                {%- endif -%}
+                {%- if section.settings.gift_text != blank -%}
+                  <p>{{ section.settings.gift_text | escape }}</p>
+                {%- endif -%}
+                {%- if gift != blank and gift.available -%}
+                  <form action="{{ routes.cart_add_url }}" method="post" data-cart-gift-form>
+                    <input type="hidden" name="id" value="{{ gift.selected_or_first_available_variant.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+                    <button type="submit" class="cart-page__tote-button">
+                      {%- if remaining > 0 -%}
+                        {%- assign gift_price = gift.price | money_without_trailing_zeros -%}
+                        {{- 'cart.gift_add' | t: price: gift_price -}}
+                      {%- else -%}
+                        {{- 'cart.gift_add_free' | t -}}
+                      {%- endif -%}
+                    </button>
+                  </form>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <a href="{{ shop_url }}" class="cart-page__hollow cart-page__back--mobile">{{ 'cart.back_to_shop' | t }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Shopping Bag"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "help_text",
+      "label": "Help text",
+      "default": "Need help? <b><a href=\"/pages/contact\">Chat with support</a></b>"
+    },
+    {
+      "type": "url",
+      "id": "shop_url",
+      "label": "\"Back to shop\" link",
+      "info": "Defaults to the all products collection."
+    },
+    {
+      "type": "header",
+      "content": "Free gift progress"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift",
+      "label": "Show free gift block",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "gift_threshold",
+      "label": "Threshold (store currency, whole units)",
+      "default": 300
+    },
+    {
+      "type": "product",
+      "id": "gift_product",
+      "label": "Gift product",
+      "info": "\"+ or add to cart for …\" below the threshold, \"Add to cart for free\" above it. Use an automatic discount to make it free over the threshold."
+    },
+    {
+      "type": "image_picker",
+      "id": "gift_image",
+      "label": "Gift image",
+      "info": "Defaults to the gift product image, then to the tote bag image of the theme."
+    },
+    {
+      "type": "text",
+      "id": "gift_heading",
+      "label": "Gift heading",
+      "default": "Receive a Senso Tote Bag"
+    },
+    {
+      "type": "text",
+      "id": "gift_text",
+      "label": "Gift text",
+      "default": "Free for all orders over $300 AUD"
+    }
+  ]
+}
+{% endschema %}

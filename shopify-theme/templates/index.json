@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_1": { "type": "slide", "settings": { "link": "/collections/loafers", "alt": "Adventure ready loafers" } },
+        "slide_2": { "type": "slide", "settings": { "link": "/collections/heels", "alt": "Viktoria" } },
+        "slide_3": { "type": "slide", "settings": { "link": "/collections/heels", "alt": "Nina" } },
+        "slide_4": { "type": "slide", "settings": { "link": "/collections/spring-summer", "alt": "Heatwave - Spring/Summer" } }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3", "slide_4"],
+      "settings": { "label": "Featured", "autoplay_speed": 3 }
+    },
+    "new_arrivals": {
+      "type": "featured-collection-carousel",
+      "settings": {
+        "collection": "new-arrivals",
+        "heading": "NEW ARRIVALS",
+        "subheading": "Discover new season styles",
+        "products_to_show": 24,
+        "quick_view": false,
+        "button_label": "SHOP NEW IN",
+        "button_link": "/collections/new-arrivals"
+      }
+    },
+    "tiles_1": {
+      "type": "category-tiles",
+      "blocks": {
+        "new_arrivals": { "type": "tile", "settings": { "title": "NEW ARRIVALS", "link": "/collections/new-arrivals", "link_label": "VIEW STYLES" } },
+        "heels": { "type": "tile", "settings": { "title": "HEELS", "link": "/collections/heels", "link_label": "VIEW STYLES" } },
+        "ballet_flats": { "type": "tile", "settings": { "title": "BALLET FLATS", "link": "/collections/ballet-flats", "link_label": "VIEW STYLES" } }
+      },
+      "block_order": ["new_arrivals", "heels", "ballet_flats"],
+      "settings": { "label": "Shop by category" }
+    },
+    "tiles_2": {
+      "type": "category-tiles",
+      "blocks": {
+        "boots": { "type": "tile", "settings": { "title": "BOOTS", "link": "/collections/boots", "link_label": "VIEW STYLES" } },
+        "accessories": { "type": "tile", "settings": { "title": "ACCESSORIES", "link": "/collections/accessories", "link_label": "VIEW STYLES" } },
+        "loafers": { "type": "tile", "settings": { "title": "LOAFERS", "link": "/collections/loafers", "link_label": "VIEW STYLES" } }
+      },
+      "block_order": ["boots", "accessories", "loafers"],
+      "settings": { "label": "Shop by category" }
+    },
+    "best_sellers": {
+      "type": "featured-collection-carousel",
+      "settings": {
+        "collection": "bestsellers",
+        "heading": "BEST SELLERS",
+        "heading_link": "/collections/fall-winter",
+        "subheading": "Shop our best-selling styles",
+        "products_to_show": 24,
+        "quick_view": false,
+        "button_label": "DISCOVER BEST SELLERS",
+        "button_link": "/collections/bestsellers"
+      }
+    },
+    "feature_banners": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "banner_1": { "type": "slide", "settings": { "link": "/collections/belts", "alt": "Bowden belt" } },
+        "banner_2": { "type": "slide", "settings": { "link": "/collections/bags", "alt": "Daryl III tote" } },
+        "banner_3": { "type": "slide", "settings": { "link": "/collections/belts", "alt": "Brianna belt" } },
+        "banner_4": { "type": "slide", "settings": { "link": "/collections/bags", "alt": "Daryl II tote" } }
+      },
+      "block_order": ["banner_1", "banner_2", "banner_3", "banner_4"],
+      "settings": { "label": "Accessories", "autoplay_speed": 3 }
+    }
+  },
+  "order": ["hero", "new_arrivals", "tiles_1", "tiles_2", "best_sellers", "feature_banners"]
+}

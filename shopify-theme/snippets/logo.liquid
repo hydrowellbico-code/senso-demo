@@ -1,0 +1,32 @@
+{% doc %}
+  Store logo: the uploaded logo (Theme settings > Logo) or the bundled SENSO wordmark.
+
+  @param {number} [width] - Rendered width hint in px (default 200)
+  @param {string} [class] - Class on the <img>
+  @param {string} [loading] - 'eager' or 'lazy' (default 'lazy')
+
+  @example
+  {% render 'logo', width: 200, loading: 'eager' %}
+{% enddoc %}
+{%- liquid
+  assign w = width | default: 200
+  assign load = loading | default: 'lazy'
+-%}
+{%- if settings.logo != blank -%}
+  {%- assign w2 = w | times: 2 -%}
+  {{
+    settings.logo
+    | image_url: width: w2
+    | image_tag: alt: shop.name, class: class, loading: load, width: w
+  }}
+{%- else -%}
+  {%- assign h = w | times: 121.9 | divided_by: 598.7 | round -%}
+  <img
+    src="{{ 'senso-logo.svg' | asset_url }}"
+    alt="{{ shop.name | escape }}"
+    width="{{ w }}"
+    height="{{ h }}"
+    class="{{ class }}"
+    loading="{{ load }}"
+  >
+{%- endif -%}

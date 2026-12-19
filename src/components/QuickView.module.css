@@ -1,0 +1,322 @@
+/* YITH WooCommerce Quick View (plugin css + theme overrides). */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-book);
+  color: #000;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.wrapper {
+  position: relative;
+  width: 1000px;
+  max-width: calc(100vw - 30px);
+  height: 600px;
+  max-height: calc(100vh - 30px);
+  text-align: left;
+}
+
+.main {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 1px 30px rgba(0, 0, 0, 0.25);
+}
+
+.head {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  width: 30px;
+  height: 30px;
+}
+
+.close {
+  display: block;
+  width: 30px;
+  height: 30px;
+  color: #000;
+}
+
+.close svg {
+  width: 30px;
+  height: 30px;
+}
+
+.content {
+  display: flex;
+  min-height: 100%;
+}
+
+.images {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.images a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 420px;
+  font-size: 0;
+}
+
+/* The live modal shows the 300px WooCommerce thumbnail, so packshots stay small. */
+.images img {
+  width: 300px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.summary {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 15px 30px;
+  font-size: 16px;
+}
+
+.eyebrow,
+.name,
+.colour,
+.price,
+.label {
+  margin: 0 0 8px;
+  font-family: var(--font-book);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-size: 15.2px;
+  line-height: 1.4;
+}
+
+.name {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 5.2px;
+}
+
+.colour {
+  font-size: 38.4px;
+  line-height: 1;
+}
+
+.price {
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.price del {
+  color: #d0021b;
+}
+
+.price ins {
+  margin-left: 4px;
+  text-decoration: none;
+}
+
+.variations {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(151, 151, 151, 0.1);
+}
+
+.label {
+  font-size: 14px;
+  line-height: 25.2px;
+}
+
+/* Several lists (now / pre-order batches): 20px apart, hairline between them. */
+.multi {
+  padding-bottom: 20px;
+}
+
+.multi + .multi {
+  margin-top: 20px;
+}
+
+.multi:not(:last-child) {
+  border-bottom: 1px solid rgba(151, 151, 151, 0.1);
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 400px;
+  margin: 0 0 30px;
+  padding: 0 0 0 15px;
+  list-style: none;
+}
+
+.sizes li {
+  margin-right: 15px;
+  font-size: 14px;
+  line-height: 25.2px;
+  color: #0a0a0a;
+}
+
+.sizes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sizes label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sizes label::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+
+.sizes input:checked + label::before {
+  background-color: #000;
+}
+
+.sizes input:focus-visible + label::before {
+  outline: 1px dotted #000;
+  outline-offset: 2px;
+}
+
+/* Sold out: not clickable, with a faint diagonal stroke across the radio (`li.out-of-stock::before`). */
+.sizes .outOfStock {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sizes .outOfStock::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -25px;
+  width: 100px;
+  height: 1px;
+  background-color: #e7e7e7;
+  transform: rotate(-45deg);
+}
+
+.button {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 17px 30px 15px;
+  border: 1px solid transparent;
+  background-color: #282828;
+  color: #fefefe;
+  font-family: var(--font-book);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #808080;
+}
+
+.buttonDisabled {
+  background-color: #000;
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.buttonDisabled:hover {
+  background-color: #000;
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    max-width: 450px;
+    height: calc(100vh - 100px);
+  }
+
+  .content {
+    flex-direction: column;
+  }
+
+  .images,
+  .summary {
+    max-width: 100%;
+    flex-basis: auto;
+  }
+
+  .images a {
+    height: 260px;
+  }
+
+  .summary {
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Full-width packshot, full-width button, 300px size lists. */
+  .images a {
+    display: block;
+    height: auto;
+  }
+
+  .images img {
+    display: block;
+    width: 100%;
+    max-height: none;
+  }
+
+  .colour {
+    font-size: 30.4px;
+  }
+
+  .sizes {
+    max-width: none;
+    padding: 0 15px;
+  }
+
+  .button {
+    display: block;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .main {
+    border-radius: 0;
+  }
+}

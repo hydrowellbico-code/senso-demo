@@ -1,0 +1,117 @@
+/* `.arrivals-section` (theme app.css + page inline styles). */
+.section {
+  position: relative;
+  padding: 61px 0 40px;
+}
+
+.intro {
+  /* large-4 column of a 1270px Foundation row */
+  width: calc(min(100%, 1270px) / 3);
+  margin: 0 auto;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.titleLink {
+  display: block;
+}
+
+.title {
+  margin: 0 0 0.3em;
+  font-family: var(--font-book);
+  font-size: 47.6px;
+  font-weight: 400;
+  line-height: 1;
+  /* Montserrat runs ~4% narrower than Gotham Book */
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.carousel {
+  --show: 4;
+  max-width: 1270px;
+  margin: 0 auto 20px;
+  padding-top: 40px;
+}
+
+.slide {
+  padding: 0 15px;
+  text-align: center;
+}
+
+.cta {
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 17px 30px 15px;
+  border: 1px solid transparent;
+  background-color: #282828;
+  color: #fefefe;
+  font-family: var(--font-book);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease-out;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: #808080;
+  color: #fff;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding: 4.5vw 0 3vw;
+  }
+
+  .intro {
+    width: 50%;
+  }
+
+  .title {
+    margin-top: 0.3em;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 639px) {
+  .intro {
+    width: 100%;
+  }
+
+  .carousel {
+    --show: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    margin: 0.3em 0;
+    font-size: 19.5px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .carousel {
+    width: 90%;
+    margin: 0 auto 20px;
+    padding-top: 0;
+  }
+
+  .cta {
+    display: none;
+  }
+}

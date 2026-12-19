@@ -1,0 +1,71 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+
+<section class="archive archive--list">
+  <header class="archive__header">
+    <h1 class="archive__title">{{ section.settings.title | escape }}</h1>
+  </header>
+
+  <div class="archive__container">
+    <hr class="archive__line">
+    {%- paginate collections by 24 -%}
+      <div class="archive__grid archive__grid--collections">
+        {%- for item in collections -%}
+          {%- if item.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+          <div class="archive__col">
+            <a href="{{ item.url }}" class="archive-tile">
+              <span class="archive-tile__media">
+                {%- assign tile_image = item.featured_image | default: item.products.first.featured_image -%}
+                {%- if tile_image -%}
+                  {{
+                    tile_image
+                    | image_url: width: 600
+                    | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1024px) 300px, 50vw', alt: item.title
+                  }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'archive-tile__placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="archive-tile__title">{{ item.title | escape }}</span>
+              <span class="archive-tile__count">
+                {{- 'collections.products_count' | t: count: item.products_count -}}
+              </span>
+            </a>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="archive__pagination" aria-label="{{ 'general.pagination' | t }}">
+          <ul>
+            {%- for part in paginate.parts -%}
+              <li>
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}">{{ part.title }}</a>
+                {%- elsif part.title == paginate.current_page -%}
+                  <span class="is-current" aria-current="page">{{ part.title }}</span>
+                {%- else -%}
+                  <span>{{ part.title }}</span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "div",
+  "class": "section-main-list-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,222 @@
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+{{ 'section-stockist-list.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-stockist-list.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign regions = ''
+  for block in section.blocks
+    assign region_name = block.settings.region | strip
+    if region_name == blank
+      continue
+    endif
+    assign regions = regions | append: region_name | append: '|'
+  endfor
+  assign regions = regions | split: '|' | uniq
+  assign default_region = section.settings.default_region | handleize
+  if default_region == blank
+    assign default_region = regions.first | handleize
+  endif
+-%}
+<div class="cp">
+  <div class="cp-row">
+    <div class="sl" data-stockists data-default-region="{{ default_region }}">
+      <ul class="sl__region-tabs" role="tablist">
+        {%- for region in regions -%}
+          {%- assign region_handle = region | handleize -%}
+          <li class="sl__tab" role="presentation">
+            <button
+              type="button"
+              role="tab"
+              id="StockistTab-{{ section.id }}-{{ region_handle }}"
+              aria-controls="StockistPanel-{{ section.id }}-{{ region_handle }}"
+              aria-selected="{% if region_handle == default_region %}true{% else %}false{% endif %}"
+              data-region="{{ region_handle }}"
+            >
+              {{- region | escape -}}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="sl__region-select">
+        <label for="StockistRegion-{{ section.id }}" class="cp-sr-only">{{ section.settings.region_label | escape }}</label>
+        <select id="StockistRegion-{{ section.id }}" data-region-select>
+          {%- for region in regions -%}
+            {%- assign region_handle = region | handleize -%}
+            <option value="{{ region_handle }}" {% if region_handle == default_region %}selected{% endif %}>
+              {{- region | escape -}}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+
+      <div class="sl__grid">
+        <div class="sl__list-col">
+          {%- for region in regions -%}
+            {%- liquid
+              assign region_handle = region | handleize
+              assign group_count = 0
+              assign has_label = false
+              for block in section.blocks
+                assign block_region = block.settings.region | strip | handleize
+                if block_region == region_handle
+                  assign group_count = group_count | plus: 1
+                  if block.settings.label != blank
+                    assign has_label = true
+                  endif
+                endif
+              endfor
+              assign first_group = true
+            -%}
+            <div
+              class="sl__panel"
+              role="tabpanel"
+              id="StockistPanel-{{ section.id }}-{{ region_handle }}"
+              aria-labelledby="StockistTab-{{ section.id }}-{{ region_handle }}"
+              data-region-panel="{{ region_handle }}"
+              {% unless region_handle == default_region %}
+                hidden
+              {% endunless %}
+            >
+              {%- if group_count > 1 or has_label -%}
+                <ul class="sl__sub-tabs" role="tablist">
+                  {%- for block in section.blocks -%}
+                    {%- assign block_region = block.settings.region | strip | handleize -%}
+                    {%- if block_region != region_handle -%}{%- continue -%}{%- endif -%}
+                    <li role="presentation">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="{{ first_group }}"
+                        data-group="{{ block.id }}"
+                        {% if first_group %}
+                          class="is-active"
+                        {% endif %}
+                      >
+                        {{- block.settings.label | default: region | escape -}}
+                      </button>
+                    </li>
+                    {%- assign first_group = false -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- assign first_group = true -%}
+              {%- for block in section.blocks -%}
+                {%- assign block_region = block.settings.region | strip | handleize -%}
+                {%- if block_region != region_handle -%}{%- continue -%}{%- endif -%}
+                {%- assign entries = block.settings.stockists | newline_to_br | split: '<br />' -%}
+                <ul class="sl__list" data-group-list="{{ block.id }}" {% unless first_group %}hidden{% endunless %} {{ block.shopify_attributes }}>
+                  {%- for entry in entries -%}
+                    {%- liquid
+                      assign entry_clean = entry | strip
+                      if entry_clean == blank
+                        continue
+                      endif
+                      assign parts = entry_clean | split: '|'
+                      assign stockist_name = parts[0] | strip
+                      assign stockist_url = parts[1] | strip
+                    -%}
+                    <li>
+                      {%- if stockist_url != blank -%}
+                        <a href="{{ stockist_url }}" target="_blank" rel="noopener noreferrer">{{ stockist_name | escape }}</a>
+                      {%- else -%}
+                        <span>{{ stockist_name | escape }}</span>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- assign first_group = false -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="sl__image-col">
+          <div class="sl__image">
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1200
+                | image_tag: widths: '600,900,1200', sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'lazy'
+              }}
+            {%- elsif section.settings.fallback_asset != blank -%}
+              <img src="{{ section.settings.fallback_asset | asset_url }}" alt="" width="1200" height="1410" loading="lazy">
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Stockist list",
+  "tag": "section",
+  "class": "section-stockist-list",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "text",
+      "id": "default_region",
+      "label": "Region open by default",
+      "default": "Australia"
+    },
+    {
+      "type": "text",
+      "id": "region_label",
+      "label": "Region select label",
+      "default": "Region"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "fallback_asset",
+      "label": "Fallback theme asset",
+      "info": "File name in the theme assets folder, used while no image is picked.",
+      "default": "page-stockists.webp"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Stockist group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "region",
+          "label": "Region tab",
+          "info": "Groups with the same region share a tab (e.g. Australia).",
+          "default": "Australia"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Country / state",
+          "info": "Sub-tab label (e.g. NSW). Leave empty for a single list.",
+          "default": "NSW"
+        },
+        {
+          "type": "textarea",
+          "id": "stockists",
+          "label": "Stockists",
+          "info": "One per line: Name | https://link (link optional).",
+          "default": "Senso Boutique | https://www.senso.com.au"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stockist list",
+      "blocks": [
+        { "type": "group" }
+      ]
+    }
+  ]
+}
+{% endschema %}

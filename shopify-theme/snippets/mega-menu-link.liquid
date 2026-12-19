@@ -1,0 +1,48 @@
+{% doc %}
+  One mega menu column link. When a "Mega menu image" block of the header matches the link
+  (by "Column > Link" or just "Link" title), the <li> carries the tile data that theme.js shows on hover.
+
+  @param {object} item - The linklist link
+  @param {string} column_title - Title of the column (level-2 link or top link)
+  @param {object} blocks - section.blocks of the header
+  @param {object} [panel_middle] - "Mega menu middle image" block of this panel
+
+  @example
+  {% render 'mega-menu-link', item: item, column_title: column.title, blocks: section.blocks, panel_middle: panel_middle %}
+{% enddoc %}
+{%- liquid
+  assign key_full = column_title | append: ' > ' | append: item.title | handleize
+  assign key_short = item.title | handleize
+  assign tile = nil
+  for block in blocks
+    if block.type == 'link_image' and block.settings.image != blank
+      assign block_key = block.settings.menu_item | handleize
+      if block_key == key_full
+        assign tile = block
+      elsif block_key == key_short and tile == nil
+        assign tile = block
+      endif
+    endif
+  endfor
+
+  assign middle = panel_middle
+  if tile != nil and tile.settings.hide_middle
+    assign middle = nil
+  endif
+-%}
+<li
+  {% if tile != nil %}
+    data-tile
+    data-tile-right-src="{{ tile.settings.image | image_url: width: 960 }}"
+    data-tile-right-href="{{ tile.settings.link | default: item.url }}"
+    data-tile-right-alt="{{ item.title | escape }}"
+    {% if middle != nil and middle.settings.image != blank %}
+      data-tile-middle-src="{{ middle.settings.image | image_url: width: 960 }}"
+      data-tile-middle-href="{{ middle.settings.link }}"
+      data-tile-middle-alt="{{ middle.settings.alt | default: middle.settings.menu_item | escape }}"
+    {% endif %}
+    {{ tile.shopify_attributes }}
+  {% endif %}
+>
+  <a href="{{ item.url }}" class="hover-line">{{ item.title }}</a>
+</li>

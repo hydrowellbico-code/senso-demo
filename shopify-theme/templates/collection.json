@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_description": true,
+        "products_per_page": 24,
+        "default_view": "24",
+        "menu_title": "Styles",
+        "empty_text": "No products were found matching your selection."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,74 @@
+{% doc %}
+  Header cart link ("$199 (1)" on desktop, bag + count on mobile) with the hover dropdown
+  (each row: thumbnail, qty, name, size, price before discounts — the free tote shows at $10 like on live — and × remove).
+  theme.js re-renders the [data-mini-cart] element through the Section Rendering API after every cart change.
+
+  @example
+  {% render 'mini-cart' %}
+{% enddoc %}
+{%- assign size_name = settings.size_option_name | default: 'Size' | downcase -%}
+<div class="mini-cart" data-mini-cart>
+  <a
+    href="{{ routes.cart_url }}"
+    class="mini-cart__trigger"
+    aria-label="{{ 'header.cart_count' | t: count: cart.item_count }}"
+  >
+    <span class="mini-cart__bag">
+      {% render 'icon', icon: 'bag', class: 'mini-cart__bag-icon' %}
+      <span class="mini-cart__bag-count" data-cart-count>{{ cart.item_count }}</span>
+    </span>
+    <span class="mini-cart__total">
+      <span data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</span> (
+      {{- cart.item_count -}}
+      )
+    </span>
+  </a>
+
+  <div class="mini-cart__dropdown-wrap">
+    <div class="mini-cart__dropdown">
+      {%- if cart.item_count > 0 -%}
+        <div class="mini-cart__inner">
+          {%- for item in cart.items -%}
+            {%- liquid
+              assign item_size = ''
+              for option in item.options_with_values
+                assign option_down = option.name | downcase
+                if option_down == size_name
+                  assign item_size = option.value
+                endif
+              endfor
+            -%}
+            <div class="mini-cart__row">
+              <div class="mini-cart__thumb">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 100 | image_tag: alt: item.product.title, loading: 'lazy', width: 50 }}
+                {%- endif -%}
+              </div>
+              <div class="mini-cart__qty">{{ item.quantity }}</div>
+              <div class="mini-cart__info">
+                {{ item.product.title | escape }}
+                <br>{{ item_size | escape }}
+                <br>
+                <strong>{{ item.original_price | money_without_trailing_zeros }}</strong>
+                <a
+                  href="{{ item.url_to_remove }}"
+                  class="mini-cart__del"
+                  data-cart-remove="{{ item.key }}"
+                  aria-label="{{ 'mini_cart.remove' | t: title: item.product.title | escape }}"
+                >
+                  ×
+                </a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <a href="{{ routes.cart_url }}" class="button button--expanded">{{ 'mini_cart.checkout' | t }}</a>
+      {%- else -%}
+        <div class="mini-cart__inner">
+          <div class="mini-cart__empty">{{ 'mini_cart.empty' | t }}</div>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}" class="button button--expanded">{{ 'mini_cart.shop_now' | t }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
