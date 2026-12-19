@@ -1,0 +1,76 @@
+1:"$Sreact.fragment"
+2:I[22016,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],""]
+3:T20c4,<h4>Australian Shipping Information:</h4>
+<ul>
+<li>Senso uses <a href="https://www.tntexpress.com.au" target="_blank" rel="noopener noreferrer">TNT</a>,&nbsp;<a href="https://www.aramex.com.au/" target="_blank" rel="noopener noreferrer">Aramex</a>, <a href="https://www.couriersplease.com.au/tools-track" target="_blank" rel="noopener noreferrer">CouriersPlease </a>and <a href="https://auspost.com.au" target="_blank" rel="noopener noreferrer">Australia Post</a> for all orders shipped within Australia.</li>
+<li>A signature is required upon delivery. &nbsp;Should you be unavailable at your provided shipping address, the courier should leave a delivery card and re-direct your parcel to your local post office for collection.</li>
+<li>For a prompt delivery, we recommend that all packages are sent to a business address.</li>
+<li>If the parcel is undelivered and needs to be resent, the customer will be charged an administrative fee of $15 before the shoes are redelivered.</li>
+<li>In the instance that a change of address is required following dispatch, you will be charged the administrative fee of $15. &nbsp;Please ensure that all of your details are correct prior to checkout.</li>
+<li>Australian Metro (VIC, NSW, ACT, QLD) orders will take approximately 1-3 business days from the date of purchase to arrive to you.</li>
+<li>Australian Metro (WA, NT, SA) &amp; Rural&nbsp;orders will take approximately 5-10 business days from the date of purchase to arrive to you.</li>
+<li>In the event that your order has not arrived within the specified time frames, please track your order with your unique tracking number and contact your local post office.</li>
+<li>Delivery is Monday – Friday excluding public holidays.</li>
+<li>During the holiday season, there may be unforeseen delays that are out of our control. &nbsp;Please allow adequate time for delivery prior to your special occasion.</li>
+</ul>
+<h4>International Shipping Information:</h4>
+<ul>
+<li>Senso delivers internationally using <a href="http://www.dhl.com.au/en/express/tracking.html" target="_blank" rel="noopener noreferrer">DHL </a>and <a href="https://auspost.com.au/mypost/track/#/search" target="_blank" rel="noopener noreferrer">Australia Post.</a></li>
+<li>International deliveries will take approximately 3-10 business days from the date of purchase to arrive to you.</li>
+<li>A signature is required upon delivery. &nbsp;Should you be unavailable at your provided shipping address, the courier should leave a delivery card and re-direct your parcel to your local post office for collection.</li>
+<li>For a prompt delivery, we recommend that all packages are sent to a business address.</li>
+<li>Unfortunately we cannot ship to PO Box &amp; Parcel Locker addresses.</li>
+<li>There may be unforeseen delays due to customs that are out of our control. &nbsp;Should you have any concerns, please contact the courier company for assistance and have your tracking number ready.</li>
+<li>Please note we are unable to cancel orders once they have been despatched.</li>
+</ul>
+<p>Please be aware that any items shipped internationally (excluding the UK) may be subject to import duties and taxes applicable to your country/ or the country you’re shipping to. &nbsp;You will be responsible for additional charges that incur for customs clearance; Senso has no control over these charges and cannot predict what they may be. &nbsp;Customs policies vary from country to country; Senso recommends that you contact your local customs office for further information. &nbsp;If delivery/ charges are refused, the customer will be responsible for any incurred fees.</p>
+<h4>Tracking your order:</h4>
+<p>Once your parcel has left our warehouse you will be emailed tracking information so that you can follow up on the progress of your order- simply enter your tracking number on the couriers websites.</p>
+<p>Please allow 24 hours from placing your order, before trying to track it, and 5 days before querying your order with customer service representatives at Senso.</p>
+<h4>Shipping Charges:</h4>
+<p>Shipping is FREE worldwide (some exclusions apply for remote destinations, Sale, Warehouse Sale &amp; Accessories).</p>
+<p>Please be aware that any items shipped internationally (excluding the UK) may be subject to import duties and taxes applicable to your country / or the country you’re shipping to. &nbsp;You will be responsible for additional charges that incur for customs clearance; Senso has no control over these charges and cannot predict what they may be. &nbsp;Customs policies vary from country to country; Senso recommends that you contact your local customs office for further information.</p>
+<p>If the parcel is undelivered and needs to be resent, the customer will be charged an administrative fee of $15 before the shoes are redelivered.</p>
+<h4>Sizing:</h4>
+<p>Sizing information is intended for use as a guideline only and is by no means definitive. &nbsp;Sizing and fit may vary somewhat by style and material. &nbsp;Each customer can have different needs as length/width will differ from individual to another. &nbsp;If you have any queries regarding fit, please do not hesitate to contact us at enquiries@senso.com.au and we will be able to assist.</p>
+<h4>Returns:</h4>
+<p>We offer returns/exchanges on all FULL PRICED ITEMS if you notify us within 7 days of receiving your purchase.</p>
+<p>We offer credit notes/exchanges on SALE ITEMS if you notify us within 7 days of receiving your purchase. Please note that credit notes cannot be used in conjunction with other codes at checkout.</p>
+<p>We are unable to accept returns on SAMPLE SALE ITEMS for incorrect choice, fit or change of mind.</p>
+<p>Please email us at enquiries@senso.com.au stating your order number and request for an RA (Return Authorisation) number. &nbsp;You will then be sent instructions on returning your order.</p>
+<p>Returns that do not have an RA number will not be accepted and sent back to customer at their expense.</p>
+<p>All shoes must be tried on a carpeted surface until you are certain you are keeping them. &nbsp;Shoes that have marked soles or creased uppers that cannot be restored will be rejected and sent back to the customer at their expense. &nbsp;Senso will only accept items that have not been worn and are in their original shoe box. &nbsp;Please note that the shoe box and stuffing are considered apart of the product and must be included when returning your order.</p>
+<p>Please note that no refund or credit is given for Gift Wrapping and Gift Vouchers.</p>
+<p>Any returns that do not meet our Policy may be issued with a credit note or will not be accepted and will be returned to you at your own expense.</p>
+<p>When returning your product, please include your completed Return Form. &nbsp;If you do not include this paperwork, we may be unable to identify and process your return.</p>
+<p>All returns for change of size or change of mind are at the expense of the customer and must be returned via post only. Unfortunately we CANNOT allow customers into our Sydney warehouse or head office premises for any reason. &nbsp;This is company policy.</p>
+<p>We strongly advise International customers to look into return costs prior to purchasing online for an estimated charge.</p>
+<p>SENSO is not liable for the loss of an item being returned and we strongly recommend that you return it using a registered courier service.</p>
+<p>We cannot process your return until we receive your goods.</p>
+<p>Outside 7 days we will only refund your monies in the event that the goods purchased are faulty, provided the fault is not due to wear and tear, and is a manufacturing fault. &nbsp;This will be determined on the return of the item and after assessment.</p>
+<p>If a manufacturing fault occurs under normal use (not including general wear and tear) please contact us at <a href="mailto:enquiries@senso.com.au">enquiries@senso.com.au</a> with a copy of your order and a detailed description &amp; images of the fault. &nbsp;Returns will not be honoured if the item has been mistreated.</p>
+<p>We only accept items purchased through senso.com.au if you have purchased your shoes from a Senso stockist please contact the stockist in which you purchased them from for further assistance. &nbsp;Senso cannot be held accountable, or provide refunds or exchanges for purchases made outside of senso.com.au.</p>8:X
+d:X
+d:C
+0:{"buildId":"g4e4EpIgiqjW54_k5Dndr","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__page","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__row","children":["$","hr",null,{"className":"ContentPage-module__1hBTUG__clearLine"}]}],["$","section",null,{"className":"ContentPage-module__1hBTUG__contentSection","children":["$","div",null,{"className":"ContentPage-module__1hBTUG__grid","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__main","children":[["$","nav",null,{"aria-label":"Breadcrumb","children":["$","ul",null,{"className":"ContentPage-module__1hBTUG__breadcrumbs","children":[["$","li",null,{"children":["$","$L2",null,{"href":"/","title":"Senso","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Home"}]}],["$","li",null,{"aria-current":"page","children":"Shipping and Returns"}]]}]}],["$","div",null,{"className":"ContentPage-module__1hBTUG__content","children":[["$","h2",null,{"className":"ContentPage-module__1hBTUG__pageTitle","children":"Shipping and Returns"}],["$","div",null,{"className":"ContentPage-module__1hBTUG__rich","dangerouslySetInnerHTML":{"__html":"$3"}}]]}]]}],"$L4"]}]}]]}],["$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"}],"isUpgradeableISRFallback":false,"a":"$@e","rootVaryParams":null,"needsRuntimeRequest":"$@f"}
+10:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"ViewportBoundary"]
+14:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"MetadataBoundary"]
+15:I[27201,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"IconMark"]
+16:I[39756,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+17:I[37457,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+:HL["/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","style"]
+4:["$","div",null,{"className":"ContentPage-module__1hBTUG__aside","children":["$","aside",null,{"className":"ContentPage-module__1hBTUG__sidebar","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__widget","children":[["$","h4",null,{"className":"ContentPage-module__1hBTUG__widgetTitle","children":"Important Links"}],["$","ul",null,{"className":"ContentPage-module__1hBTUG__widgetList","children":[["$","li","Shipping & returns",{"children":["$","$L2",null,{"href":"/shipping-and-returns/","title":"Shipping & returns","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Shipping & returns"}]}],["$","li","Care instructions",{"children":["$","$L2",null,{"href":"/shipping-and-returns/","title":"Care instructions","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Care instructions"}]}],["$","li","Terms & Conditions",{"children":["$","$L2",null,{"href":"/terms-and-conditions/","title":"Terms & Conditions","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Terms & Conditions"}]}],["$","li","Privacy Policy",{"children":["$","$L2",null,{"href":"/privacy-policy/","title":"Privacy Policy","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Privacy Policy"}]}]]}]]}],["$","div",null,{"aria-hidden":"true","children":" "}]]}]}]
+5:["$","link","0",{"rel":"stylesheet","href":"/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","precedence":"next"}]
+6:["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]
+9:["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Shipping & Returns"}],["$","meta","1",{"name":"description","content":"Front-end recreation of the Senso storefront (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/senso-demo/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L15","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+b:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+f:true
+12:null
+8:300
+8:C
+e:0
+a:"$undefined"
+c:"$undefined"
+7:"$undefined"

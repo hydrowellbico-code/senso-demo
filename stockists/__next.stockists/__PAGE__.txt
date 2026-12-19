@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:I[22016,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js","/senso-demo/_next/static/chunks/12hko8gko-t07.js"],""]
+3:I[28006,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js","/senso-demo/_next/static/chunks/12hko8gko-t07.js"],"default"]
+4:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"ViewportBoundary"]
+a:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"MetadataBoundary"]
+b:I[27201,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"IconMark"]
+d:I[39756,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+e:I[37457,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+:HL["/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","style"]
+8:X
+10:X
+10:C
+0:{"buildId":"g4e4EpIgiqjW54_k5Dndr","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__page","children":["$","section",null,{"className":"page-module___WPTka__section","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__row","children":["$","nav",null,{"aria-label":"Breadcrumb","children":["$","ul",null,{"className":"ContentPage-module__1hBTUG__breadcrumbs","children":[["$","li",null,{"children":["$","$L2",null,{"href":"/","title":"Senso","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Home"}]}],["$","li",null,{"aria-current":"page","children":"Stockists"}]]}]}]}],["$","div",null,{"className":"ContentPage-module__1hBTUG__row","children":[["$","div",null,{"className":"page-module___WPTka__heading","children":["$","h2",null,{"children":"Stockists"}]}],["$","$L3",null,{}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","precedence":"next"}],["$","script","script-0",{"src":"/senso-demo/_next/static/chunks/12hko8gko-t07.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Stockists - Senso"}],["$","meta","1",{"name":"description","content":"Front-end recreation of the Senso storefront (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/senso-demo/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$Lb","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@c","staleTime":"$8","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Ld",null,{"parallelRouterKey":"children","template":["$","$Le",null,{}]}]]}],"isPartial":"$@f","staleTime":"$8","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+6:null
+12:true
+8:300
+8:C
+11:0
+c:"$undefined"
+f:"$undefined"
+7:"$undefined"

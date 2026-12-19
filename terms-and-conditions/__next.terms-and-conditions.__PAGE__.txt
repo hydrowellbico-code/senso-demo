@@ -1,0 +1,64 @@
+1:"$Sreact.fragment"
+2:I[22016,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],""]
+3:T1377,<h4>General Terms &amp; Conditions:</h4>
+<ul>
+<li>This web site is owned and operated by “Kim Meller Imports Pty Ltd As Trustee For The Kim Meller Family Trust Trading As Senso ABN 41226714743.</li>
+<li>Advertised prices are in Australian dollars and include GST. Typographical errors may occur, which we shall endeavour to rectify, but are not responsible for.</li>
+<li>No information on this website regarding any product or service available for purchase constitutes a warranty or promise in respect of those products.</li>
+<li>At Senso we make every effort to display the products and colours as accurately as possible. However as computer monitors vary, we cannot guarantee that your monitor’s display of colour will be completely accurate.</li>
+<li>Senso will not be held responsible for any damage to any products after delivery.</li>
+<li>You are liable for any taxes, or charges or duties applicable to your country, other than GST that may arise from the processing of your order.</li>
+<li>If a refund is warranted, you will only be refunded via the method by which you paid.</li>
+</ul>
+<h4>Disclaimer:</h4>
+<p>Due to changing market forces and other extenuating circumstances that affect product availability and price stability, we reserve the right to withdraw any product we advertise and change prices without notice.  Information contained throughout the web pages and in our database is believed to be accurate and reliable at the time of publishing. There may be misprints, human errors and omissions. We reserve the right to make changes and corrections in prices, products and specifications without notice.</p>
+<p>Senso reserves the right to review, change or modify any Terms and Conditions as a result of external market factors or other extenuating circumstances.</p>
+<h4>Shipping &amp; Returns:</h4>
+<p>Shipping is free Worldwide (Excluding Sale and Warehouse Sale).</p>
+<h4>Shipping within Australia:</h4>
+<ul>
+<li>We recommend that all packages are sent to a company/business address for faster delivery. If the parcel is undelivered and needs to be resent, the customer will be charged an additional administrative fee of $15.</li>
+<li>Delivery is Monday – Friday.</li>
+</ul>
+<h4>International Shipping Information:</h4>
+<ul>
+<li>Please be aware that any items shipped internationally may be subject to import duties and taxes applicable to your country/or the country you’re shipping to. You will be responsible for additional charges incurred for customs clearance; Senso has no control over these charges and cannot predict what they may be. Customs policies vary from country to country; consequently Senso recommends that you contact your local customs office for further information.</li>
+<li>Please visit our <a href="/senso-demo/shipping-and-returns/">Shipping &amp; Returns page</a> for international shipping rates.</li>
+<li>Please be aware that if you refuse the parcel at Customs, you will be charged the original flat-rate shipping fee</li>
+</ul>
+<h4>Returns:</h4>
+<p>We gladly offer returns on all FULL PRICED PRODUCTS. Please email us with your order number within 7 days of receiving your purchase to have your return authorised.</p>
+<ul>
+<li>We want you to be happy! If your shoes don’t fit, you want to change them or you’re simply not happy with your purchase, you are welcome to send your product back to our Sydney warehouse in its original condition and packaging within 7 days to receive a full refund.</li>
+<li>If you return your goods after 7 days we will only refund your money in the event that the goods purchased are faulty as long as the fault is not due to wear and tear. This will be determined upon the return of the item and once assessed.</li>
+<li>Unfortunately we CANNOT allow customers into our warehouse or head office premises to swap shoes over for a different size or for any other reason. This is company policy.</li>
+<li>All shoes must be tried on a carpeted surface until you are certain you are keeping them. Shoes should be returned unmarked and in their original, undamaged shoe box as this is considered part of the product. Shoes that are returned without a box or with marked soles may not be accepted, and may be sent back to the customer. Customers will be liable for shipping costs if products are deemed to have been returned in an unacceptable condition.</li>
+<li>We strongly advise International customers to look into return costs prior to purchasing online for an estimated charge.</li>
+<li>We cannot process your return until we receive your goods. All returns must be accompanied by proof of purchase.</li>
+<li>Please ensure the goods are returned to us using registered post. Unfortunately we cannot be held accountable for parcels going missing, therefore we advise you to take note of a tracking number when returning the goods.</li>
+<li>For full details please refer to the <a href="/senso-demo/shipping-and-returns/">Shipping &amp; Returns</a> section of this website.</li>
+</ul>8:X
+d:X
+d:C
+0:{"buildId":"g4e4EpIgiqjW54_k5Dndr","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__page","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__row","children":["$","hr",null,{"className":"ContentPage-module__1hBTUG__clearLine"}]}],["$","section",null,{"className":"ContentPage-module__1hBTUG__contentSection","children":["$","div",null,{"className":"ContentPage-module__1hBTUG__grid","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__main","children":[["$","nav",null,{"aria-label":"Breadcrumb","children":["$","ul",null,{"className":"ContentPage-module__1hBTUG__breadcrumbs","children":[["$","li",null,{"children":["$","$L2",null,{"href":"/","title":"Senso","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Home"}]}],["$","li",null,{"aria-current":"page","children":"Terms and Conditions"}]]}]}],["$","div",null,{"className":"ContentPage-module__1hBTUG__content","children":[["$","h2",null,{"className":"ContentPage-module__1hBTUG__pageTitle","children":"Terms and Conditions"}],["$","div",null,{"className":"ContentPage-module__1hBTUG__rich","dangerouslySetInnerHTML":{"__html":"$3"}}]]}]]}],"$L4"]}]}]]}],["$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"}],"isUpgradeableISRFallback":false,"a":"$@e","rootVaryParams":null,"needsRuntimeRequest":"$@f"}
+10:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"ViewportBoundary"]
+14:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"MetadataBoundary"]
+15:I[27201,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"IconMark"]
+16:I[39756,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+17:I[37457,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+:HL["/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","style"]
+4:["$","div",null,{"className":"ContentPage-module__1hBTUG__aside","children":["$","aside",null,{"className":"ContentPage-module__1hBTUG__sidebar","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__widget","children":[["$","h4",null,{"className":"ContentPage-module__1hBTUG__widgetTitle","children":"Important Links"}],["$","ul",null,{"className":"ContentPage-module__1hBTUG__widgetList","children":[["$","li","Shipping & returns",{"children":["$","$L2",null,{"href":"/shipping-and-returns/","title":"Shipping & returns","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Shipping & returns"}]}],["$","li","Care instructions",{"children":["$","$L2",null,{"href":"/shipping-and-returns/","title":"Care instructions","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Care instructions"}]}],["$","li","Terms & Conditions",{"children":["$","$L2",null,{"href":"/terms-and-conditions/","title":"Terms & Conditions","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Terms & Conditions"}]}],["$","li","Privacy Policy",{"children":["$","$L2",null,{"href":"/privacy-policy/","title":"Privacy Policy","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Privacy Policy"}]}]]}]]}],["$","div",null,{"aria-hidden":"true","children":" "}]]}]}]
+5:["$","link","0",{"rel":"stylesheet","href":"/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","precedence":"next"}]
+6:["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]
+9:["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Terms and Conditions"}],["$","meta","1",{"name":"description","content":"Front-end recreation of the Senso storefront (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/senso-demo/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L15","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+b:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+f:true
+12:null
+8:300
+8:C
+e:0
+a:"$undefined"
+c:"$undefined"
+7:"$undefined"

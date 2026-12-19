@@ -1,0 +1,8 @@
+:HL["/senso-demo/_next/static/chunks/2elao0bxjxe7e.css","style"]
+:HL["/senso-demo/_next/static/media/5a08025815c8c91b-s.p.2tmblev5bnh_0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/senso-demo/_next/static/media/c0ce6eeecb7babc9-s.p.1xs6cgwt8azxe.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/senso-demo/_next/static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/senso-demo/_next/static/chunks/24d857aq7dzy4.css","style"]
+:HL["/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","style"]
+:HL["/senso-demo/img/site/2018/10/senso-logo.svg","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"products","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"stevie-ii-36-sample","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"g4e4EpIgiqjW54_k5Dndr"}

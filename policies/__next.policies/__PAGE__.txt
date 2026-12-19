@@ -1,0 +1,109 @@
+1:"$Sreact.fragment"
+2:I[22016,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],""]
+3:T1c74,<h4>Ethical Trade Policy:</h4>
+<ul>
+	SENSO (Kim Meller Imports PTY LTD) is committed to conducting business in an ethical and legal manner that protects the environment. Our Code of Conduct references the Global Social Compliance<br>
+        Programme’s (GSCP) Code of Conduct which represents international standards for fair labour conditions and fundamental labour rights.<p></p>
+<p>	 All our suppliers must commit to adhering to our Code of Conduct. Requirements in our Code of Conduct apply to the whole supply chain, including sub-suppliers and subcontractors. Standards comprised in our Code of Conduct equally apply to permanent, temporary, and agency workers, as well as piece-rate, salaried, hourly, part  time, night workers, homeworkers, young workers and migrant workers.
+</p></ul>
+<ul>
+<li>1. Employment is Freely Chosen.<br>
+All work must be conducted on a voluntary basis, and not under threat of any penalty or sanctions.<p></p>
+<p>The use of forced or compulsory labour in all its forms, including prison labour is prohibited.</p>
+<p>Bonded labour is prohibited. Our suppliers shall not use any form of bonded labour nor permit or encourage workers to incur debt through recruitment fees, fines, or other means.</p>
+<p>Indentured labour is prohibited. Our suppliers shall respect the right of workers to terminate their employment after reasonable notice. Our suppliers shall respect the right of workers to leave the workplace after their shift.</p>
+</li><li>2. Child labour
+<p>Our suppliers shall comply with:<br>
+•	the national minimum age for employment;<br>
+•	or the age of completion of compulsory education;<br>
+•	or any otherwise specified exceptions;<br>
+•	and shall not employ any person under the age of 15</p>
+<p>Our suppliers shall not recruit child labour nor exploit children in any way. If children are found to be working directly or indirectly for the supplier, the latter shall seek a sensitive and satisfactory solution that puts the best interests of the child first.</p>
+</li><li>3. Freedom of association and effective recognition of the right to collective bargaining
+<p>Workers have the right to join or form trade unions of their own choosing and to bargain collectively, without prior authorization from suppliers’ management. Our suppliers shall not interfere with, obstruct or prevent such legitimate activities</p>
+</li><li>4. Discrimination, harassment and abuse
+<p>Our suppliers shall respect equal opportunities in terms of recruitment, compensation, access to training, promotion, termination or retirement.</p>
+<p>Our Suppliers shall not engage in, support  or tolerate discrimination in employment including recruitment, hiring, training, working conditions, job assignments, pay, benefits, promotions, discipline, termination or retirement on the basis of –<br>
+•	gender<br>
+•	age<br>
+•	religion<br>
+•	marital status<br>
+•	race<br>
+•	caste<br>
+•	social background<br>
+•	diseases<br>
+•	disability<br>
+•	pregnancy<br>
+•	ethnic and national origin<br>
+•	nationality<br>
+•	membership in worker organizations including unions<br>
+•	political affiliation<br>
+•	sexual orientation</p>
+<p>Our suppliers shall not engage in or tolerate bullying, harassment or abuse of any kind.</p>
+</li><li>5. Health and safety
+<p>Our suppliers shall provide safe and clean conditions in all work and residential facilities and shall establish and follow a clear set of procedures regulating occupational health and safety.</p>
+<p>Our suppliers shall provide all workers with access to clean toilet facilities and to drinkable water and, if applicable, sanitary facilities for food preparation and storage.</p>
+<p>Our suppliers shall assign the responsibility for health and safety to a senior management representative.</p>
+<p>Our suppliers shall provide regular and recorded health and safety training to workers and management, and such training shall be repeated for all new or reassigned workers and management.</p>
+<p>Our suppliers shall under take sufficient training of workers and management in waste management, handling and disposal of chemicals and other dangerous materials.</p>
+</li><li>6. Wages, benefits and terms of employment
+<p>Work performed must be on the basis of a recognised employment relationship established in compliance with national legislation and practice and international labour standards, whichever affords the greater protection.</p>
+<p>Our suppliers shall provide all workers with written and understandable information about their employment conditions, including wages, before they enter into employment; and about details of their wages for the pay period concerned each time that they are paid.</p>
+<p>Our suppliers shall provide all legally required benefits, including paid leave, to all workers</p>
+</li><li>7. Working hours
+<p>Our suppliers shall set working hours that comply with national laws or benchmark industry standards or relevant international standards, whichever affords greater protection to ensure the health, safety and welfare of workers.</p>
+<p>Implementation of our Code of Conduct<br>
+While we expect all our suppliers to meet our Code of Conduct, we recognize that this can be a work in progress.</p>
+</li></ul>
+<h4>Animal Welfare Policy:</h4>
+<ul>
+SENSO (Kim Meller Imports PTY LTD) is committed to conducting business in an ethical and legal manner that protects all animals.<p></p>
+<p>When sourcing leathers, materials, and trims we ensure our suppliers adhere to the Five Freedoms outlined by the GFG’s Animal Welfare Policy.  </p>
+<li> Five Freedoms<br>
+1. Freedom from hunger and thirst;<br>
+2. Freedom from discomfort;<br>
+3. Freedom from pain, injury and disease;<br>
+4. Freedom to express normal behaviour;<br>
+5. Freedom from fear and distress.<p></p>
+</li><li>Leather and Skins:<br>
+Our products are manufactured using cow, sheep, goat or pig leather which has been sourced as a by-product of the meat industry and from producers with good animal husbandry.  <p></p>
+<p>The leather or skins used in our products must not be obtained whilst the animal is still alive.  </p>
+<p>The leather or skins used in our products are not sourced from animal who are kept in confinement in veal or sow crates.  </p>
+<p>We do not use leather or skins from wild-caught animals, exotic animals or vulnerable/ endangered species.  </p>
+</li><li>Other Animal Hair:
+<p>Our products only contain cow hair and sheep skin from producers with good husbandry. </p>
+</li><li>Faux Leather and Other Animal Hair Products:
+<p>All synthetic products which are made to look like animal products are clearly labelled as faux on the product description and care label to avoid confusion. </p>
+</li><li>PETA Certified:
+<p>All our Vegan products are certified by PETA.  </p>
+<p>For more information, please email enquiries@senso.com.au  </p>
+</li></ul>
+<h4>Chemical Compliance Policy :</h4>
+<ul>
+<p>SENSO (Kim Meller Imports PTY LTD) is committed to conducting business in an ethical and legal manner that protects their community and the environment from harmful chemicals.  </p>
+<p>Our suppliers, manufactures and sub-contractors are aware of and adhere to the REACH and Prop 65 legislations. A range of tests have been completed to ensure compliance.
+  </p></ul>8:X
+d:X
+d:C
+0:{"buildId":"g4e4EpIgiqjW54_k5Dndr","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__page","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__row","children":["$","hr",null,{"className":"ContentPage-module__1hBTUG__clearLine"}]}],["$","section",null,{"className":"ContentPage-module__1hBTUG__contentSection","children":["$","div",null,{"className":"ContentPage-module__1hBTUG__grid","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__main","children":[["$","nav",null,{"aria-label":"Breadcrumb","children":["$","ul",null,{"className":"ContentPage-module__1hBTUG__breadcrumbs","children":[["$","li",null,{"children":["$","$L2",null,{"href":"/","title":"Senso","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Home"}]}],["$","li",null,{"aria-current":"page","children":"Policies"}]]}]}],["$","div",null,{"className":"ContentPage-module__1hBTUG__content","children":[["$","h2",null,{"className":"ContentPage-module__1hBTUG__pageTitle","children":"Policies"}],["$","div",null,{"className":"ContentPage-module__1hBTUG__rich","dangerouslySetInnerHTML":{"__html":"$3"}}]]}]]}],"$L4"]}]}]]}],["$L5"],"$L6"]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":"$L9","isPartial":"$@a","staleTime":"$8","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$8","varyParams":"$d"}],"isUpgradeableISRFallback":false,"a":"$@e","rootVaryParams":null,"needsRuntimeRequest":"$@f"}
+10:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"ViewportBoundary"]
+14:I[97367,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"MetadataBoundary"]
+15:I[27201,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"IconMark"]
+16:I[39756,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+17:I[37457,["/senso-demo/_next/static/chunks/2fqdcpi787rvd.js","/senso-demo/_next/static/chunks/3dkw94kypsyez.js","/senso-demo/_next/static/chunks/38_40h863j_ds.js"],"default"]
+:HL["/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","style"]
+4:["$","div",null,{"className":"ContentPage-module__1hBTUG__aside","children":["$","aside",null,{"className":"ContentPage-module__1hBTUG__sidebar","children":[["$","div",null,{"className":"ContentPage-module__1hBTUG__widget","children":[["$","h4",null,{"className":"ContentPage-module__1hBTUG__widgetTitle","children":"Important Links"}],["$","ul",null,{"className":"ContentPage-module__1hBTUG__widgetList","children":[["$","li","Shipping & returns",{"children":["$","$L2",null,{"href":"/shipping-and-returns/","title":"Shipping & returns","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Shipping & returns"}]}],["$","li","Care instructions",{"children":["$","$L2",null,{"href":"/shipping-and-returns/","title":"Care instructions","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Care instructions"}]}],["$","li","Terms & Conditions",{"children":["$","$L2",null,{"href":"/terms-and-conditions/","title":"Terms & Conditions","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Terms & Conditions"}]}],["$","li","Privacy Policy",{"children":["$","$L2",null,{"href":"/privacy-policy/","title":"Privacy Policy","className":"ContentPage-module__1hBTUG__linkUnderline","children":"Privacy Policy"}]}]]}]]}],["$","div",null,{"aria-hidden":"true","children":" "}]]}]}]
+5:["$","link","0",{"rel":"stylesheet","href":"/senso-demo/_next/static/chunks/1o6_78_fcbvta.css","precedence":"next"}]
+6:["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]
+9:["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Policies - Senso"}],["$","meta","1",{"name":"description","content":"Front-end recreation of the Senso storefront (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/senso-demo/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L15","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+b:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+f:true
+12:null
+8:300
+8:C
+e:0
+a:"$undefined"
+c:"$undefined"
+7:"$undefined"
